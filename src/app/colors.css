@@ -1,0 +1,32 @@
+:root {
+  /* Channels shared by solid colors and translucent layers. */
+  --surface-rgb: 255 255 255;
+  --ink-rgb: 30 29 27;
+  --accent-rgb: 238 95 1;
+  --accent-deep-rgb: 193 8 1;
+  --shadow-rgb: 0 0 0;
+  --scrim-rgb: 12 5 0;
+  --photo-scrim-rgb: 0 42 64;
+}
+
+@theme static {
+  /* Surfaces */
+  --color-canvas: #f5f2f0;
+  --color-surface: rgb(var(--surface-rgb));
+  --color-surface-muted: #f3f0ee;
+  --color-surface-dark: rgb(var(--ink-rgb));
+  --color-surface-glass: rgb(var(--surface-rgb) / 80%);
+  --color-divider: #9b9793;
+
+  /* Text and links */
+  --color-foreground: rgb(var(--ink-rgb));
+  --color-foreground-secondary: #5a5753;
+  --color-foreground-muted: #76716c;
+  --color-foreground-on-dark: rgb(var(--surface-rgb));
+
+  /* Brand and focus */
+  --color-accent: rgb(var(--accent-rgb));
+  --color-accent-deep: rgb(var(--accent-deep-rgb));
+  --color-accent-sand: #d9c3ab;
+  --color-focus: #e95800;
+}
