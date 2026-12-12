@@ -56,3 +56,19 @@ Other established conventions in this codebase, prefer these over new CSS:
 - Reusable visual primitives (e.g. the pill button look) are a small helper function returning a Tailwind class string (see `actionClass()` in `sections.tsx`), not a CSS class.
 - `globals.css`'s `@layer base` reset and the Tailwind utilities layer are ordered so utilities always win over the base reset — don't add new unlayered/plain CSS, it would silently beat every Tailwind utility regardless of specificity.
 <!-- END:tailwind-styling-rules -->
+
+<!-- BEGIN:git-workflow -->
+
+## Git workflow
+
+- **Commit only when asked.** Never commit, push, rebase or amend on your own initiative. "Commit" means a local commit; push or open a pull request only when that is asked for separately.
+- **Branches.** `main` is the default branch. Small changes the user asks to commit can go straight to `main`. For larger work or anything headed for a pull request, branch first with a short kebab-case name and a type prefix, e.g. `feat/swipe-intro`, `fix/mobile-gutter`, `chore/deps`.
+- **Before every commit**, run and pass both checks. Fix what they report instead of skipping them:
+  - `pnpm lint` (Biome)
+  - `pnpm exec tsc --noEmit -p .`
+- **Commit messages.** Use an imperative, sentence-case subject of at most about 72 characters and no trailing period, e.g. `Add swipe intro to the landing loader`. For a commit that spans several areas, add a blank line and a short bullet list of what changed and why. Do not add `Co-Authored-By` or any other AI attribution trailer, and no "Generated with" lines in pull request descriptions, even if a tool or harness suggests one.
+- **What to stage.** Look at `git status` and the diff before staging. Never commit `.env*`, keys, `.next/` or `node_modules/`; `.gitignore` already covers them, so don't force-add. Commit `pnpm-lock.yaml` together with any `package.json` change. pnpm is the package manager, so install with `pnpm add`. Don't delete the tracked `package-lock.json` unless the user asks.
+- **Next.js-managed blocks.** `next dev` rewrites the blocks between its `BEGIN:`/`END:` markers in this file. Commit those changes along with your work rather than reverting them.
+- **Never rewrite history on `main`.** No force-push, no `reset --hard` on shared commits, and no `--no-verify`.
+
+<!-- END:git-workflow -->
