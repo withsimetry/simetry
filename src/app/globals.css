@@ -286,61 +286,6 @@
    one-off arbitrary values — reliably overrides it, the same way utilities
    override `@layer base` above. */
 @layer components {
-  .intro {
-    background: var(--color-surface-muted);
-    animation: loader-out 0.9s cubic-bezier(0.65, 0.05, 0.16, 1) 2.14s both;
-  }
-  .intro-stack {
-    width: min(320px, 66vw);
-  }
-  .intro-card {
-    border-radius: 16px;
-    box-shadow: 0 2px 6px #0002;
-    transform-origin: 50% 50%;
-    animation:
-      stack-in 1.05s linear both,
-      stack-out 1.1s cubic-bezier(0.7, 0, 0.2, 1) both;
-    animation-delay:
-      calc(var(--card-index) * 55ms),
-      calc(1.13s + (4 - var(--card-index)) * 95ms);
-  }
-  .intro-card img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  @keyframes stack-in {
-    0% {
-      scale: 0.5;
-      translate: 0 0;
-    }
-    38% {
-      scale: calc(1.05 - (4 - var(--card-index)) * 0.1);
-      translate: 0 calc((4 - var(--card-index)) * -35px);
-    }
-    58% {
-      scale: calc(1.055 - (4 - var(--card-index)) * 0.1);
-    }
-    100% {
-      scale: calc(1 - (4 - var(--card-index)) * 0.1);
-      translate: 0 calc((4 - var(--card-index)) * -33px);
-    }
-  }
-  @keyframes stack-out {
-    from {
-      transform: translateY(0);
-    }
-    to {
-      transform: translate(-3%, 150%) rotate(-15deg);
-    }
-  }
-  @keyframes loader-out {
-    to {
-      transform: translateY(100%);
-      visibility: hidden;
-    }
-  }
-
   /* The nav-indicator's travel/width are set per animation frame from JS
      (Navigation's ResizeObserver), so only its easing curve lives here. */
   .nav-indicator {
@@ -585,9 +530,6 @@
       transition-duration: 0.001ms !important;
       /* biome-ignore lint/complexity/noImportantStyles: User motion preferences override smooth scrolling. */
       scroll-behavior: auto !important;
-    }
-    .intro {
-      display: none;
     }
   }
 }
