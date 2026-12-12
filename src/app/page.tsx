@@ -1,3 +1,4 @@
+import { CampusAvailability } from "./campus-availability";
 import {
   Activities,
   Closing,
@@ -46,6 +47,7 @@ export default function Home() {
         <Steps />
         <Social />
         <Features />
+        <CampusAvailability />
       </main>
       <Closing />
     </>
