@@ -143,7 +143,7 @@ export function CampusAvailability() {
     <section
       id="campuses"
       aria-labelledby="campuses-title"
-      className="scroll-mt-[72px] px-[var(--gutter)] py-[var(--section-space)] text-center"
+      className="scroll-mt-[72px] overflow-x-clip px-[var(--gutter)] py-[var(--section-space)] text-center"
     >
       <div className="mx-auto max-w-7xl">
         <header>

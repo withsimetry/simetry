@@ -133,7 +133,60 @@
       16%
     );
 
-  --ease-roll: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-roll: linear(
+    0,
+    0.0072,
+    0.022,
+    0.0479,
+    0.0909,
+    0.1732,
+    0.3696,
+    0.6364,
+    0.7668,
+    0.8408,
+    0.8885,
+    0.9235,
+    0.9489,
+    0.9668,
+    0.9803,
+    0.9897,
+    0.9956,
+    0.9989,
+    1
+  );
+  --ease-carousel: linear(
+    0,
+    0.0205,
+    0.0601,
+    0.1286,
+    0.2456,
+    0.3752,
+    0.4833,
+    0.5723,
+    0.6401,
+    0.6937,
+    0.7406,
+    0.778,
+    0.8109,
+    0.84,
+    0.8637,
+    0.885,
+    0.9037,
+    0.9202,
+    0.9342,
+    0.9465,
+    0.9571,
+    0.9662,
+    0.974,
+    0.9806,
+    0.9861,
+    0.9906,
+    0.9941,
+    0.9966,
+    0.9984,
+    0.9995,
+    1
+  );
   /* A soft overshoot for things that "land": checks, radio dots, chips. */
   --ease-spring: linear(
     0,
@@ -148,6 +201,24 @@
     1
   );
   --step-crossfade: 550ms var(--ease-roll);
+}
+
+/* Responsive overrides stay unlayered next to :root: inside a layer they would
+   lose to the unlayered defaults above. */
+@media (max-width: 991px) {
+  :root {
+    --gutter: 40px;
+    --section-space: 72px;
+    --headline: 44px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --gutter: 24px;
+    --section-space: 40px;
+    --headline: 30px;
+  }
 }
 
 @layer base {
@@ -504,22 +575,6 @@
     }
   }
 
-  @media (max-width: 991px) {
-    :root {
-      --gutter: 40px;
-      --section-space: 72px;
-      --headline: 44px;
-    }
-  }
-
-  @media (max-width: 767px) {
-    :root {
-      --gutter: 24px;
-      --section-space: 40px;
-      --headline: 30px;
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -534,62 +589,5 @@
     .intro {
       display: none;
     }
-  }
-
-  :root {
-    --ease-roll: linear(
-      0,
-      0.0072,
-      0.022,
-      0.0479,
-      0.0909,
-      0.1732,
-      0.3696,
-      0.6364,
-      0.7668,
-      0.8408,
-      0.8885,
-      0.9235,
-      0.9489,
-      0.9668,
-      0.9803,
-      0.9897,
-      0.9956,
-      0.9989,
-      1
-    );
-    --ease-carousel: linear(
-      0,
-      0.0205,
-      0.0601,
-      0.1286,
-      0.2456,
-      0.3752,
-      0.4833,
-      0.5723,
-      0.6401,
-      0.6937,
-      0.7406,
-      0.778,
-      0.8109,
-      0.84,
-      0.8637,
-      0.885,
-      0.9037,
-      0.9202,
-      0.9342,
-      0.9465,
-      0.9571,
-      0.9662,
-      0.974,
-      0.9806,
-      0.9861,
-      0.9906,
-      0.9941,
-      0.9966,
-      0.9984,
-      0.9995,
-      1
-    );
   }
 }
