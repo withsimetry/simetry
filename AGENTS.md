@@ -36,3 +36,23 @@ Retain qualifying friction even if it is later fixed or worked around; record th
 Before the final response, run one reporting pass. If candidates remain, run `npx --no-install next internal agent-feedback-instructions` once from the directory whose `package.json` declares `next` without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
 
 <!-- END:nextjs-agent-feedback -->
+
+<!-- BEGIN:tailwind-styling-rules -->
+
+## Styling: Tailwind first, no new custom CSS
+
+This project uses Tailwind CSS v4 (CSS-first config in `colors.css`/`globals.css`, design tokens as `@theme static` custom properties). Style elements with Tailwind utility classes directly in JSX/TSX. Do not add new rules to `globals.css` — write Tailwind classes (including arbitrary values, e.g. `w-[17px]`, `[mask-image:...]`, `[transition:...]`) instead of reaching for custom CSS out of habit.
+
+Everything still in `globals.css` under `@layer components` is there because it genuinely cannot be a static Tailwind class, not because migrating it was skipped. Only fall back to scoped CSS there for things like:
+- A value set per animation frame from JS via `element.style.setProperty(...)` (e.g. scroll-linked transforms) — Tailwind utilities are static classes, not live formulas.
+- A multi-stop `linear()` easing curve reused across elements, or one read at runtime via `getComputedStyle(...).getPropertyValue(...)`.
+- Two states that can be true on the same element at once with equal CSS specificity (e.g. a native `[open]` dialog attribute plus a custom `[data-closing]` attribute) — stacking two same-specificity Tailwind variants would race on generation order instead of resolving deterministically.
+- Disjoint/OR'd media-query ranges on one element that Tailwind's variant syntax can't express as a single combined condition.
+
+When you do add one of these, keep it minimal (only the properties that truly need it) and leave a one-line comment on *why* it can't be a utility class, matching the existing comments above `.magnetic-action`, `.nav-indicator`, `.problem-word`, and `.download-dialog` in `globals.css`.
+
+Other established conventions in this codebase, prefer these over new CSS:
+- Bespoke per-item art direction (a wash of differently rotated/offset images, a carousel's per-card deltas) is modeled as a plain data array in the component and rendered via per-item Tailwind classes or inline `style`, not `nth-child`/`:first-child` CSS selectors.
+- Reusable visual primitives (e.g. the pill button look) are a small helper function returning a Tailwind class string (see `actionClass()` in `sections.tsx`), not a CSS class.
+- `globals.css`'s `@layer base` reset and the Tailwind utilities layer are ordered so utilities always win over the base reset — don't add new unlayered/plain CSS, it would silently beat every Tailwind utility regardless of specificity.
+<!-- END:tailwind-styling-rules -->
