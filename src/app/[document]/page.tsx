@@ -3,11 +3,17 @@ import { notFound } from "next/navigation";
 import { createElement, type ReactNode } from "react";
 import { Footer } from "../sections";
 import documents from "./content.json";
+import { DocumentContents } from "./document-contents";
+import "./document.css";
 
 type DocumentName = keyof typeof documents;
 type TextNode =
   | string
   | { tag: string; id?: string; href?: string; children: TextNode[] };
+type TagClassResolver = (tag: string, index: number) => string | undefined;
+
+const linkClass =
+  "text-foreground underline underline-offset-[calc(4*var(--page-unit))]";
 
 function isDocument(value: string): value is DocumentName {
   return Object.hasOwn(documents, value);
@@ -22,15 +28,26 @@ export async function generateMetadata({
 }: PageProps<"/[document]">): Promise<Metadata> {
   const { document } = await params;
   if (!isDocument(document)) notFound();
-  return { title: `${documents[document].heading}: Good Times` };
+  return { title: `${documents[document].heading}: Simetry` };
 }
 
-function renderText(node: TextNode, index: number): ReactNode {
+function renderText(
+  node: TextNode,
+  index: number,
+  classNameFor?: TagClassResolver,
+): ReactNode {
   if (typeof node === "string") return node;
   return createElement(
     node.tag,
-    { key: index, id: node.id, href: node.href },
-    ...node.children.map(renderText),
+    {
+      key: index,
+      id: node.id,
+      href: node.href,
+      className: classNameFor?.(node.tag, index),
+    },
+    ...node.children.map((child, childIndex) =>
+      renderText(child, childIndex, classNameFor),
+    ),
   );
 }
 
@@ -40,97 +57,218 @@ export default async function DocumentPage({
   const { document } = await params;
   if (!isDocument(document)) notFound();
   const data = documents[document];
+  const isSupport = document === "support";
+  const hasYears = "years" in data;
+
+  // The intro's own paragraph(s) read bigger on the support page and on
+  // the first paragraph of a doc that's followed by a release timeline;
+  // everywhere else a paragraph just inherits the page's body size.
+  const introTagClass: TagClassResolver = (tag, index) => {
+    if (tag === "a") return linkClass;
+    if (tag === "p") {
+      return isSupport || (hasYears && index === 0)
+        ? "text-[calc(18*var(--page-unit))] tracking-[-0.015em]"
+        : "text-inherit tracking-normal";
+    }
+  };
+  const articleTagClass: TagClassResolver = (tag, index) => {
+    if (tag === "a") return linkClass;
+    if (tag === "h2") {
+      return `text-[calc(26*var(--page-unit))] leading-[1.12] tracking-[-0.02em] text-wrap scroll-mt-[calc(40*var(--page-unit))] mb-[calc(19.5*var(--page-unit))]${
+        index > 0 ? " mt-[calc(64*var(--page-unit))]" : ""
+      }`;
+    }
+    if (tag === "p") {
+      return `text-[calc(18*var(--page-unit))] text-foreground-secondary${
+        index > 0 ? " mt-[calc(18*var(--page-unit))]" : ""
+      }`;
+    }
+  };
+  const releaseBodyTagClass: TagClassResolver = (tag) => {
+    if (tag === "a") return linkClass;
+    if (tag === "p") return "text-inherit tracking-normal";
+  };
+
   return (
-    <>
-      <header className="page-header">
+    <div className="subpage text-[calc(16*var(--page-unit))] leading-[1.5]">
+      <header className="pt-[var(--page-header-top)] px-[var(--page-gutter)]">
         <a
-          className="logo grid h-9 w-21 items-center"
+          className="grid w-[calc(84*var(--page-unit))] h-[calc(36*var(--page-unit))] items-center"
           href="/"
-          aria-label="Good Times, home"
+          aria-label="Simetry, home"
         >
-          {/* biome-ignore lint/performance/noImgElement: This logo is a local SVG. */}
-          <img src="/good-times/logo.svg" alt="" width="84" height="36" />
+          <span className="brand-wordmark text-[calc(26*var(--page-unit))]">
+            Simetry
+          </span>
         </a>
       </header>
-      <main className="document mx-auto grid max-w-7xl">
+      <main className="mx-auto grid max-w-[var(--page-width)] gap-[calc(56*var(--page-unit))] pt-[var(--page-top)] px-[var(--page-gutter)] pb-[var(--page-bottom)]">
         <div
-          className={
-            document === "support"
-              ? "document-head support-head grid max-w-3xl justify-items-start"
-              : "document-head grid max-w-3xl justify-items-start"
-          }
+          className={`grid max-w-[calc(768*var(--page-unit))] justify-items-start ${
+            isSupport
+              ? "gap-[calc(24*var(--page-unit))]"
+              : "gap-[calc(12*var(--page-unit))]"
+          }`}
         >
-          <a className="back-home flex items-center gap-2.5" href="/">
-            <span aria-hidden="true">←</span>Back to the home page
+          <a
+            className={`inline-flex items-center gap-[calc(8*var(--page-unit))] rounded-full border border-[rgb(var(--scrim-rgb)/10%)] bg-surface pt-[calc(8*var(--page-unit))] pr-[calc(16*var(--page-unit))] pb-[calc(8*var(--page-unit))] pl-[calc(12*var(--page-unit))] transition-shadow duration-[250ms] ease-[var(--page-ease)] hover:shadow-[var(--glass-shadow)] ${
+              isSupport
+                ? "mb-[calc(8*var(--page-unit))]"
+                : "mb-[calc(20*var(--page-unit))]"
+            }`}
+            href="/"
+          >
+            <svg
+              className="h-[calc(20*var(--page-unit))] w-[calc(20*var(--page-unit))] shrink-0"
+              viewBox="0 0 20 20"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M16 10H4m0 0 5-5m-5 5 5 5"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+            Back to the home page
           </a>
-          <h1>{data.heading}</h1>
-          {data.intro.map(renderText)}
+          <h1
+            className={`text-[var(--page-title)] leading-[1.12] tracking-[-0.03em] ${
+              isSupport
+                ? "mb-0"
+                : "mb-[calc(8*var(--page-unit))] md:mb-[calc(10*var(--page-unit))]"
+            }`}
+          >
+            {data.heading}
+          </h1>
+          {data.intro.map((node, index) =>
+            renderText(node, index, introTagClass),
+          )}
         </div>
         {"cards" in data ? (
-          <ul className="support-grid m-0 grid list-none p-0">
+          <ul className="m-0 grid grid-cols-1 gap-[calc(32*var(--page-unit))] p-0 list-none md:grid-cols-2">
             {data.cards.map((card) => (
-              <li key={card.title}>
+              <li
+                key={card.title}
+                className="grid content-between justify-items-start gap-[calc(32*var(--page-unit))] rounded-[calc(32*var(--page-unit))] border border-[rgb(var(--scrim-rgb)/10%)] bg-surface p-[var(--page-card-padding)]"
+              >
                 <div>
-                  <h2>{card.title}</h2>
-                  {renderText(card.body, 0)}
+                  <h2 className="mb-[calc(12*var(--page-unit))]">
+                    {card.title}
+                  </h2>
+                  {renderText(card.body, 0, (tag) =>
+                    tag === "p"
+                      ? "text-[calc(18*var(--page-unit))] text-foreground-secondary"
+                      : tag === "a"
+                        ? linkClass
+                        : undefined,
+                  )}
                 </div>
-                <a href={card.href} className="support-link">
+                <a
+                  href={card.href}
+                  className="text-[calc(18*var(--page-unit))] tracking-[-0.015em] hover:underline hover:underline-offset-[calc(4*var(--page-unit))]"
+                >
                   {card.label}
                 </a>
               </li>
             ))}
           </ul>
         ) : (
-          <div className="document-columns grid items-start">
-            <aside>
-              <p>On this page</p>
-              <nav aria-label="On this page">
-                {data.contents.map(([href, title]) => (
-                  <a key={href} href={href}>
-                    {title}
-                  </a>
-                ))}
-              </nav>
-            </aside>
-            <article className="document-article">
+          <div className="grid items-start gap-[calc(40*var(--page-unit))] md:[grid-template-columns:calc(220*var(--page-unit))_minmax(0,calc(640*var(--page-unit)))] md:gap-[calc(64*var(--page-unit))]">
+            <DocumentContents links={data.contents} />
+            <article>
               {"article" in data ? (
-                data.article.map(renderText)
+                data.article.map((node, index) =>
+                  renderText(node, index, articleTagClass),
+                )
               ) : (
                 <>
-                  {data.years.map((year) => (
-                    <section key={year.id} className="release-year">
-                      <h2 id={year.id}>{year.heading}</h2>
+                  {data.years.map((year, yearIndex) => (
+                    <section
+                      key={year.id}
+                      className={`release-year${yearIndex > 0 ? " mt-[calc(64*var(--page-unit))]" : ""}`}
+                    >
+                      <h2
+                        id={year.id}
+                        className="text-[calc(26*var(--page-unit))] leading-[1.12] tracking-[-0.02em] text-wrap scroll-mt-[calc(40*var(--page-unit))] mb-[calc(19.5*var(--page-unit))]"
+                      >
+                        {year.heading}
+                      </h2>
                       {year.entries.map((entry, index) => (
                         <details
-                          name={year.id}
                           key={entry.id}
                           id={entry.id}
                           open={year === data.years[0] && index === 0}
+                          className={`group rounded-[calc(20*var(--page-unit))] border border-[rgb(var(--scrim-rgb)/10%)] bg-surface ${
+                            index > 0 ? "mt-[calc(12*var(--page-unit))]" : ""
+                          }`}
                         >
-                          <summary>
-                            <span className="release-meta">
-                              {entry.metadata}
-                              {entry.channel && <span>{entry.channel}</span>}
+                          <summary className="flex cursor-pointer list-none items-center justify-between gap-[calc(16*var(--page-unit))] rounded-[inherit] p-[calc(16*var(--page-unit))] pl-[var(--release-inset)] marker:hidden [&::-webkit-details-marker]:hidden">
+                            <span className="grid gap-[calc(4*var(--page-unit))]">
+                              <span className="flex flex-wrap items-center gap-y-[calc(3.5*var(--page-unit))] gap-x-[calc(7*var(--page-unit))] text-[calc(14*var(--page-unit))] text-foreground-secondary">
+                                {entry.metadata}
+                                {entry.channel && (
+                                  <span className="rounded-[99px] border border-[rgb(var(--scrim-rgb)/10%)] px-[calc(8*var(--page-unit))]">
+                                    {entry.channel}
+                                  </span>
+                                )}
+                              </span>
+                              <span className="text-[calc(18*var(--page-unit))] tracking-[-0.015em]">
+                                {entry.title}
+                              </span>
                             </span>
-                            <span className="release-title">{entry.title}</span>
+                            <span
+                              aria-hidden="true"
+                              className="grid h-[calc(32*var(--page-unit))] w-[calc(32*var(--page-unit))] shrink-0 place-items-center rounded-full bg-surface-muted rotate-180 transition-[transform,background-color] duration-[600ms,250ms] ease-[var(--release-ease),var(--page-ease)] group-hover:bg-accent-soft group-open:rotate-0"
+                            >
+                              <svg
+                                className="w-1/2"
+                                viewBox="0 0 16 16"
+                                fill="none"
+                                aria-hidden="true"
+                              >
+                                <path
+                                  d="m4 10 4-4 4 4"
+                                  stroke="currentColor"
+                                  strokeWidth="1.5"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                />
+                              </svg>
+                            </span>
                           </summary>
-                          <div className="release-body">
-                            {entry.body.map(renderText)}
+                          <div className="px-[var(--release-inset)] pb-[var(--release-inset)] [&_a]:text-foreground [&_a]:underline [&_a]:underline-offset-[calc(4*var(--page-unit))] [&_p]:text-inherit [&_p]:tracking-normal">
+                            {entry.body.map((node, index) =>
+                              renderText(node, index, releaseBodyTagClass),
+                            )}
                           </div>
                         </details>
                       ))}
                     </section>
                   ))}
-                  {renderText(data.end, 0)}
+                  {renderText(data.end, 0, (tag) => {
+                    if (tag === "a") return linkClass;
+                    if (tag === "p") {
+                      return "mt-[calc(56*var(--page-unit))] text-[calc(18*var(--page-unit))] text-foreground-secondary";
+                    }
+                  })}
                 </>
               )}
             </article>
           </div>
         )}
       </main>
-      <div className="document-footer bg-surface-dark">
+      <div
+        className="document-footer pt-[var(--page-top)] px-[var(--page-gutter)] pb-[var(--page-bottom)]"
+        style={{
+          background:
+            "linear-gradient(var(--color-canvas) 0%, var(--color-accent-soft) 24%, var(--color-accent) 62%, var(--color-accent-deep) 88%)",
+        }}
+      >
         <Footer />
       </div>
-    </>
+    </div>
   );
 }

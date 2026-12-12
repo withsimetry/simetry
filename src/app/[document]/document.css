@@ -1,0 +1,96 @@
+/*
+ * What's left here, on purpose, isn't a component stylesheet — it's the
+ * fluid-scaling token system every document page's Tailwind utilities read
+ * from (`--page-unit` re-anchors at each breakpoint, so a single `calc(N *
+ * var(--page-unit))` value scales every spacing/font-size proportionally),
+ * plus two bits with no Tailwind-utility equivalent: a details/summary
+ * open/close transition gated behind a `@supports` feature query, and the
+ * Footer component's own classes, overridden here from the outside for
+ * this page's different proportions.
+ */
+.subpage {
+  --page-unit: max(1px, calc(100vw / 1440));
+  --page-gutter: calc(64 * var(--page-unit));
+  --page-header-top: calc(48 * var(--page-unit));
+  --page-top: calc(112 * var(--page-unit));
+  --page-bottom: calc(48 * var(--page-unit));
+  --page-width: calc(1280 * var(--page-unit));
+  --page-title: calc(40 * var(--page-unit));
+  --page-card-padding: calc(40 * var(--page-unit));
+  --release-inset: calc(24 * var(--page-unit));
+  --page-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --release-ease: cubic-bezier(0.625, 0.05, 0, 1);
+}
+
+@media (max-width: 991px) {
+  .subpage {
+    --page-unit: max(1px, calc(100vw / 834));
+    --page-gutter: calc(40 * var(--page-unit));
+    --page-header-top: var(--page-gutter);
+    --page-top: calc(72 * var(--page-unit));
+    --page-bottom: var(--page-gutter);
+  }
+}
+@media (max-width: 767px) {
+  .subpage {
+    --page-unit: max(1px, calc(100vw / 550));
+    --page-gutter: calc(32 * var(--page-unit));
+    --page-header-top: calc(32 * var(--page-unit));
+    --page-top: calc(52 * var(--page-unit));
+    --page-bottom: calc(32 * var(--page-unit));
+    --page-title: calc(32 * var(--page-unit));
+    --page-card-padding: calc(32 * var(--page-unit));
+    --release-inset: calc(20 * var(--page-unit));
+  }
+}
+@media (max-width: 479px) {
+  .subpage {
+    --page-unit: 1px;
+    --page-gutter: 24px;
+    --page-top: 40px;
+  }
+}
+
+/* `interpolate-size` lets a `<details>` animate open/closed to `auto`
+   height; browsers without it just snap open, so this whole transition is
+   additive progressive enhancement rather than required behavior. */
+@supports selector(details::details-content) and
+  (interpolate-size: allow-keywords) {
+  .release-year details::details-content {
+    interpolate-size: allow-keywords;
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 600ms var(--release-ease),
+      content-visibility 600ms allow-discrete;
+  }
+  .release-year details[open]::details-content {
+    block-size: auto;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .release-year details::details-content {
+      transition: none;
+    }
+  }
+}
+
+/* Footer is a shared component (also used on the main page); these rescale
+   it to the document page's own proportions from the outside. */
+.document-footer .site-footer {
+  max-width: var(--page-width);
+  margin-top: 0;
+}
+.document-footer .footer-wordmark {
+  width: min(calc(648 * var(--page-unit)), 100%);
+  font-size: min(27vw, calc(220 * var(--page-unit)));
+}
+.document-footer .footer-bottom {
+  margin-top: calc(40 * var(--page-unit));
+  gap: calc(16 * var(--page-unit));
+}
+.document-footer .footer-bottom nav {
+  gap: calc(8 * var(--page-unit)) calc(24 * var(--page-unit));
+}
+.document-footer .footer-bottom p {
+  line-height: 1.5;
+}

@@ -1,12 +1,12 @@
 import {
   Activities,
   Closing,
-  DownloadButtons,
   Features,
   HeroImage,
   IdeaWash,
   Intro,
   Navigation,
+  PreviewActions,
   Problem,
   Social,
   Steps,
@@ -19,20 +19,26 @@ export default function Home() {
       <Navigation />
       <main>
         <section
-          className="hero relative isolate h-svh min-h-[550px] overflow-hidden text-center"
+          className="relative isolate h-svh min-h-[550px] overflow-hidden px-[var(--gutter)] pt-[104px] pb-[var(--section-space)] text-center"
           id="top"
         >
           <HeroImage />
-          <div className="hero-content mx-auto max-w-3xl">
-            <h1>Make time for things worth doing</h1>
-            <p>
-              A simple app for you and your friends to help you do more
-              activities in your life that you actually enjoy.
+          <div className="mx-auto max-w-3xl">
+            <h1 className="mb-6 text-[84px] leading-[1.1] tracking-[-0.04em] text-balance max-[991px]:text-[52px] max-[767px]:mb-3 max-[767px]:text-[40px] max-[767px]:tracking-[-0.03em]">
+              Meet someone on your campus
+            </h1>
+            <p className="mx-auto mb-8 max-w-[720px]">
+              Simetry is a dating app concept for university students. Meet
+              people who get campus life, find something in common, and start
+              with a hello.
             </p>
-            <DownloadButtons />
+            <PreviewActions />
           </div>
         </section>
-        <div className="idea relative isolate overflow-hidden" id="the-idea">
+        <div
+          className="relative isolate overflow-hidden bg-canvas"
+          id="the-idea"
+        >
           <IdeaWash />
           <Problem />
           <Activities />

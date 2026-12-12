@@ -13,11 +13,26 @@ import {
 } from "react";
 
 const asset = (name: string) => `/good-times/${name}`;
-const appStore = "https://apps.apple.com/app/good-times-timer/id6751048738";
 const navigation = [
-  ["the-idea", "The idea"],
+  ["the-idea", "Why Simetry"],
   ["how-it-works", "How it works"],
   ["features", "Features"],
+  ["campuses", "Campuses"],
+];
+// Five stacked, progressively blurrier backdrop layers (each masked to a
+// different band) fake a gradual blur falloff under the fixed nav.
+const navBlurLayers = [
+  {
+    blur: 1.5,
+    mask: "linear-gradient(transparent 12.5%, black 25% 37.5%, transparent 50%)",
+  },
+  {
+    blur: 3,
+    mask: "linear-gradient(transparent, black 12.5% 25%, transparent 37.5%)",
+  },
+  { blur: 6, mask: "linear-gradient(black 0% 12.5%, transparent 25%)" },
+  { blur: 12, mask: "linear-gradient(black 0% 8%, transparent 18%)" },
+  { blur: 24, mask: "linear-gradient(black 0%, transparent 12%)" },
 ];
 const clamp = (value: number, min = 0, max = 1) =>
   Math.min(max, Math.max(min, value));
@@ -49,10 +64,12 @@ function ResponsiveImage({
   file,
   alt = "",
   className,
+  imgClassName,
 }: {
   file: string;
   alt?: string;
   className: string;
+  imgClassName?: string;
 }) {
   return (
     <picture className={className}>
@@ -60,29 +77,65 @@ function ResponsiveImage({
         media="(max-width: 767px)"
         srcSet={asset(file.replace(".webp", "-mobile.webp"))}
       />
-      <ImageAsset file={file} alt={alt} />
+      <ImageAsset file={file} alt={alt} className={imgClassName} />
     </picture>
   );
 }
 
-function MovingLabel({ children }: { children: string }) {
+export function MovingLabel({ children }: { children: string }) {
+  const labelLine =
+    "block transition-transform duration-[600ms] ease-[var(--ease-roll)] [@media(hover:hover)]:group-hover:-translate-y-full";
   return (
-    <span className="moving-label relative block overflow-hidden">
-      <span>{children}</span>
-      <span aria-hidden="true">{children}</span>
+    <span className="relative block overflow-hidden">
+      <span className={labelLine}>{children}</span>
+      <span
+        aria-hidden="true"
+        className={`absolute top-full left-0 w-full ${labelLine}`}
+      >
+        {children}
+      </span>
     </span>
   );
+}
+
+/** The shared pill-button look used for every primary/secondary call to
+ * action across the site (nav, hero, campus picker, dialogs). `size` can
+ * replace the default min-height/radius/padding for a one-off variant
+ * (the dialog's close action is a touch narrower than the rest). */
+export function actionClass({
+  secondary = false,
+  small = false,
+  size,
+  className = "",
+}: {
+  secondary?: boolean;
+  small?: boolean;
+  size?: string;
+  className?: string;
+} = {}) {
+  return [
+    "group pointer-events-auto relative inline-flex items-center justify-center whitespace-nowrap leading-6 transition-transform duration-[250ms] ease-[var(--ease-roll)] active:scale-[0.97]",
+    size ?? (small ? "min-h-10 rounded-xl px-5" : "min-h-13 rounded-2xl px-8"),
+    secondary
+      ? "bg-surface-glass text-foreground shadow-[inset_0_0_0_1px_rgb(var(--scrim-rgb)/10%),var(--glass-shadow)] backdrop-blur-[8px]"
+      : "bg-action-primary text-foreground-on-dark shadow-[inset_0_0_0_1px_rgb(var(--surface-rgb)/10%),var(--dark-shadow)]",
+    className,
+  ]
+    .filter(Boolean)
+    .join(" ");
 }
 
 function MagneticAction({
   children,
   href,
   small = false,
+  stretch = false,
   onClick,
 }: {
   children: string;
   href: string;
   small?: boolean;
+  stretch?: boolean;
   onClick: (event: MouseEvent<HTMLAnchorElement>) => void;
 }) {
   function followPointer(event: PointerEvent<HTMLSpanElement>) {
@@ -118,7 +171,10 @@ function MagneticAction({
       onPointerCancel={resetPointer}
     >
       <a
-        className={small ? "action small" : "action"}
+        className={actionClass({
+          small,
+          className: stretch ? "max-[767px]:w-full" : undefined,
+        })}
         href={href}
         onClick={onClick}
       >
@@ -132,7 +188,7 @@ export function Intro() {
   const [loading, setLoading] = useState(true);
   useEffect(() => {
     if (
-      sessionStorage.getItem("good-times-intro") ||
+      sessionStorage.getItem("simetry-intro") ||
       window.location.hash ||
       window.scrollY > 0 ||
       matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -141,7 +197,7 @@ export function Intro() {
       return;
     }
     const timeout = window.setTimeout(() => {
-      sessionStorage.setItem("good-times-intro", "seen");
+      sessionStorage.setItem("simetry-intro", "seen");
       setLoading(false);
     }, 3380);
     return () => window.clearTimeout(timeout);
@@ -168,26 +224,26 @@ export function Intro() {
   );
 }
 
+function scrollToSection(event: MouseEvent<HTMLAnchorElement>) {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  const hash = event.currentTarget.hash;
+  const section = document.getElementById(hash.slice(1));
+  const scroller = Lenis.get(document.documentElement);
+  if (!section || !scroller) return;
+  event.preventDefault();
+  if (location.hash !== hash) history.pushState(null, "", hash);
+  scroller.scrollTo(section, {
+    immediate: matchMedia("(prefers-reduced-motion: reduce)").matches,
+  });
+}
+
 export function Navigation() {
   const [active, setActive] = useState("");
   const [linksVisible, setLinksVisible] = useState(true);
-  const lenis = useRef<Lenis | null>(null);
   const navLinks = useRef<HTMLDivElement>(null);
-
-  function scrollToSection(event: MouseEvent<HTMLAnchorElement>) {
-    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)
-      return;
-    const hash = event.currentTarget.hash;
-    const section = document.getElementById(hash.slice(1));
-    if (!section || !lenis.current) return;
-    event.preventDefault();
-    if (location.hash !== hash) history.pushState(null, "", hash);
-    lenis.current.scrollTo(section);
-  }
 
   useEffect(() => {
     const scroller = new Lenis({ autoRaf: true, stopInertiaOnNavigate: true });
-    lenis.current = scroller;
     let previousY = window.scrollY;
     const update = () => {
       const y = window.scrollY;
@@ -210,7 +266,6 @@ export function Navigation() {
 
     return () => {
       scroller.destroy();
-      lenis.current = null;
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
@@ -247,40 +302,50 @@ export function Navigation() {
 
   return (
     <>
-      <div className="nav-blur" aria-hidden="true">
-        {[1, 2, 3, 4, 5].map((layer) => (
-          <div key={layer} />
+      <div
+        className="pointer-events-none fixed inset-x-0 top-0 z-[9] h-36"
+        aria-hidden="true"
+      >
+        {navBlurLayers.map(({ blur, mask }) => (
+          <div
+            key={blur}
+            className="absolute inset-0"
+            style={{ backdropFilter: `blur(${blur}px)`, maskImage: mask }}
+          />
         ))}
       </div>
       <nav
-        className="navigation pointer-events-none fixed top-0 left-0 z-10 h-18 w-full"
+        className="pointer-events-none fixed top-0 left-0 z-10 h-18 w-full px-[var(--gutter)] py-4"
         aria-label="Main navigation"
       >
-        <div className="navigation-inner relative mx-auto flex w-full max-w-7xl items-center justify-between">
+        <div className="relative mx-auto flex w-full max-w-7xl items-center justify-between">
           {/* biome-ignore lint/a11y/useValidAnchor: The fragment link scrolls to an existing section and updates the URL. */}
           <a
-            className="logo grid h-9 w-21 items-center"
+            className="pointer-events-auto grid h-9 w-21 items-center"
             href="#top"
-            aria-label="Good Times, back to top"
+            aria-label="Simetry, back to top"
             onClick={scrollToSection}
           >
-            <ImageAsset file="logo.svg" eager />
+            <span className="text-[26px] leading-none tracking-[-0.07em] text-foreground">
+              Simetry
+            </span>
           </a>
           <div
-            className="nav-links flex whitespace-nowrap"
+            className="absolute top-1/2 left-1/2 flex -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full p-[3px] [border:var(--glass-line)] bg-[rgb(var(--surface-rgb)/72%)] shadow-[var(--glass-shadow)] backdrop-blur-[8px] max-[991px]:fixed max-[991px]:top-auto max-[991px]:bottom-[calc(16px+env(safe-area-inset-bottom))] max-[991px]:translate-y-0 max-[991px]:transition-[transform,opacity] max-[991px]:duration-[400ms] max-[991px]:ease-[var(--ease-roll)] max-[991px]:data-[visible=false]:not-has-[:focus-visible]:translate-y-[calc(100%+32px)] max-[991px]:data-[visible=false]:not-has-[:focus-visible]:opacity-0"
             data-visible={linksVisible}
             ref={navLinks}
           >
             <div
-              className="nav-indicator-track pointer-events-none absolute inset-0 overflow-hidden"
+              className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]"
               aria-hidden="true"
             >
-              <span className="nav-indicator" />
+              <span className="nav-indicator absolute top-[3px] left-0 h-8 w-[var(--nav-indicator-width,34px)] translate-x-[var(--nav-indicator-x,-31px)] rounded-[32px] [border:var(--glass-line)] bg-surface shadow-[var(--glass-shadow)] transition-[transform,width] duration-[1120ms] ease-[var(--nav-indicator-ease)]" />
             </div>
             {navigation.map(([id, label]) => (
               <a
                 key={id}
                 href={`#${id}`}
+                className="group pointer-events-auto relative h-8 rounded-full px-3 text-sm leading-8 text-foreground-secondary max-[420px]:px-1.5 max-[365px]:px-1 max-[365px]:text-[13px] aria-[current]:text-foreground"
                 onClick={scrollToSection}
                 aria-current={active === id ? "location" : undefined}
               >
@@ -289,7 +354,7 @@ export function Navigation() {
             ))}
           </div>
           <MagneticAction small href="#bottom" onClick={scrollToSection}>
-            Get the app
+            See the preview
           </MagneticAction>
         </div>
       </nav>
@@ -297,19 +362,15 @@ export function Navigation() {
   );
 }
 
-export function DownloadButtons() {
+export function PreviewActions() {
   const dialog = useRef<HTMLDialogElement>(null);
   const titleId = useId();
-  const [androidHint, setAndroidHint] = useState(false);
   const opened = useRef(false);
 
-  function openDownload(event: MouseEvent<HTMLAnchorElement>) {
-    if (navigator.maxTouchPoints > 0 && matchMedia("(pointer: coarse)").matches)
-      return;
-    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)
-      return;
-    event.preventDefault();
-    dialog.current?.showModal();
+  function openStatus() {
+    const element = dialog.current;
+    if (!element || element.open) return;
+    element.showModal();
     opened.current = true;
   }
 
@@ -340,43 +401,23 @@ export function DownloadButtons() {
   }
 
   return (
-    <div className="actions">
-      <MagneticAction href={appStore} onClick={openDownload}>
-        Download for iPhone
+    <div className="flex flex-col justify-center gap-4 max-[767px]:w-full md:flex-row">
+      <MagneticAction stretch href="#how-it-works" onClick={scrollToSection}>
+        See how it works
       </MagneticAction>
-      <div
-        className="android"
-        onPointerMove={(event) => {
-          if (event.pointerType === "touch") return;
-          const bounds = event.currentTarget.getBoundingClientRect();
-          event.currentTarget.style.setProperty(
-            "--hint-x",
-            `${event.clientX - bounds.left + 8}px`,
-          );
-          event.currentTarget.style.setProperty(
-            "--hint-y",
-            `${event.clientY - bounds.top + 16}px`,
-          );
-        }}
+      <button
+        className={actionClass({
+          secondary: true,
+          className: "max-[767px]:w-full",
+        })}
+        type="button"
+        onClick={openStatus}
       >
-        <button
-          className="action secondary"
-          type="button"
-          aria-label="Download for Android, coming soon"
-          onClick={() => setAndroidHint((value) => !value)}
-          onBlur={() => setAndroidHint(false)}
-          onPointerLeave={() => setAndroidHint(false)}
-        >
-          <MovingLabel>Download for Android</MovingLabel>
-        </button>
-        {androidHint && <output className="android-hint">Coming soon</output>}
-        <span className="android-pointer" aria-hidden="true">
-          Coming soon
-        </span>
-      </div>
+        <MovingLabel>Release status</MovingLabel>
+      </button>
       <dialog
         ref={dialog}
-        className="download-dialog"
+        className="download-dialog max-h-[calc(100dvh-20px)] max-w-[calc(100vw-32px)] overflow-visible border-0 bg-transparent p-0 text-inherit"
         data-lenis-prevent
         aria-labelledby={titleId}
         onCancel={(event) => {
@@ -387,24 +428,37 @@ export function DownloadButtons() {
           if (event.target === event.currentTarget) void closeDownload();
         }}
       >
-        <div className="download-card relative w-80 max-w-full rounded-[32px] bg-surface text-center">
+        <div className="download-card relative w-80 max-w-full rounded-[32px] bg-surface px-7 pt-[42px] pb-8 text-center shadow-[var(--glass-shadow)]">
           <button
-            className="download-close"
+            className="absolute top-5 right-5 grid h-[27px] w-[27px] place-items-center rounded-[7px] hover:bg-surface-muted"
             type="button"
             aria-label="Close"
             onClick={() => void closeDownload()}
           >
-            <span aria-hidden="true" />
+            <span
+              aria-hidden="true"
+              className="relative before:absolute before:h-px before:w-5 before:bg-current before:![transform:translate(-50%,-50%)_rotate(45deg)] before:content-[''] after:absolute after:h-px after:w-5 after:bg-current after:![transform:translate(-50%,-50%)_rotate(-45deg)] after:content-['']"
+            />
           </button>
-          <ImageAsset file="app-qr.svg" />
-          <h2 id={titleId}>Scan to download</h2>
-          <p>
-            Point your iPhone camera at the code to get Good Times from the App
-            Store.
+          <h2
+            id={titleId}
+            className="mt-[10px] text-[26px] leading-[1.12] tracking-[-0.02em]"
+          >
+            Still in the works
+          </h2>
+          <p className="mt-3 mb-5 text-base leading-6">
+            You’re looking at a concept preview of Simetry. Campus sign-ups and
+            app downloads aren’t open yet.
           </p>
-          <a href={appStore} className="action">
-            View in the App Store
-          </a>
+          <button
+            type="button"
+            className={actionClass({
+              size: "min-h-[50px] min-w-0 rounded-2xl px-[25px]",
+            })}
+            onClick={() => void closeDownload()}
+          >
+            Back to the preview
+          </button>
         </div>
       </dialog>
     </div>
@@ -414,12 +468,16 @@ export function DownloadButtons() {
 export function HeroImage() {
   return (
     <>
-      <picture className="hero-image">
+      <picture className="absolute inset-x-0 top-0 -z-2 h-[120%]">
         <source media="(max-width: 767px)" srcSet={asset("hero-mobile.webp")} />
-        <ImageAsset file="hero-bg.webp" eager />
+        <ImageAsset
+          file="hero-bg.webp"
+          className="h-full w-full object-cover"
+          eager
+        />
       </picture>
-      <div className="hero-leak top" />
-      <div className="hero-leak warm" />
+      <div className="hero-leak absolute inset-0 -z-1 pointer-events-none top" />
+      <div className="hero-leak absolute inset-0 -z-1 pointer-events-none warm" />
     </>
   );
 }
@@ -476,7 +534,7 @@ function BackgroundVideo({
   );
 }
 
-const problemWords = ["meditate", "write", "journal", "stretch"];
+const problemWords = ["the library", "a lecture", "the café", "a club fair"];
 
 function ProblemHeadline({ rotation }: { rotation: number }) {
   const headline = useRef<HTMLHeadingElement>(null);
@@ -536,16 +594,25 @@ function ProblemHeadline({ rotation }: { rotation: number }) {
   }, [current]);
 
   return (
-    <h2 className="problem-heading" ref={headline}>
-      <span data-word-shift>You meant to</span>{" "}
+    <h2
+      className="mx-auto max-w-[min(832px,calc(100%-2*var(--gutter)))] text-center text-wrap max-[767px]:max-w-none"
+      ref={headline}
+    >
+      <span className="inline-block" data-word-shift>
+        You met at
+      </span>{" "}
       <br className="problem-break before-word" />
-      <span className="problem-word" ref={slot} data-word-shift>
-        <span className="problem-word-sizer" aria-hidden="true">
+      <span
+        className="problem-word relative inline-block text-accent [clip-path:inset(-0.02em_-2em_-0.1em)]"
+        ref={slot}
+        data-word-shift
+      >
+        <span className="invisible whitespace-nowrap" aria-hidden="true">
           {problemWords[0]}
         </span>
         {problemWords.map((word, index) => (
           <span
-            className="problem-word-value"
+            className="invisible absolute top-0 left-0 w-max whitespace-nowrap data-[state]:visible data-[state=entering]:animate-[problem-word-in_600ms_var(--word-in)_both] data-[state=leaving]:animate-[problem-word-out_600ms_var(--word-out)_both]"
             data-state={
               index === current
                 ? rotation === 0
@@ -566,33 +633,129 @@ function ProblemHeadline({ rotation }: { rotation: number }) {
         ))}
       </span>{" "}
       <br className="problem-break after-word" />
-      <span data-word-shift>but</span>{" "}
+      <span className="inline-block" data-word-shift>
+        but
+      </span>{" "}
       <br className="problem-break after-but" />
-      <span data-word-shift>you&apos;re</span>{" "}
+      <span className="inline-block" data-word-shift>
+        you
+      </span>{" "}
       <br className="problem-break after-youre" />
-      watching reels <br className="problem-break after-reels" />
-      instead. <br className="problem-break after-instead" />
-      Again.
+      never said hi. <br className="problem-break after-instead" />
+      Next time?
     </h2>
   );
 }
 
+// Six decorative wash shapes behind "the idea" section, each a differently
+// sized/rotated/blended copy of a vector or ellipse asset. The numbers are
+// bespoke art direction (not a formula), so they live as per-shape data
+// instead of `nth-child` CSS.
+const ideaWashShapes: Array<{
+  id: string;
+  file: string;
+  width: string;
+  ratio: number;
+  left: string;
+  offset: string;
+  rotate: number;
+  flipY: boolean;
+  blend?: "screen" | "color-dodge" | "lighten";
+}> = [
+  {
+    id: "left",
+    file: "vector22.webp",
+    width: "167.41vw",
+    ratio: 2410.7 / 1365.44,
+    left: "-56.07%",
+    offset: "146.22vw",
+    rotate: -157.91,
+    flipY: true,
+  },
+  {
+    id: "right",
+    file: "vector22.webp",
+    width: "167.41vw",
+    ratio: 2410.7 / 1365.44,
+    left: "118.86%",
+    offset: "173.56vw",
+    rotate: 22.91,
+    flipY: false,
+  },
+  {
+    id: "center",
+    file: "ellipse5.webp",
+    width: "87.01vw",
+    ratio: 1,
+    left: "57.55%",
+    offset: "168.88vw",
+    rotate: 0,
+    flipY: false,
+    blend: "screen",
+  },
+  {
+    id: "lower",
+    file: "ellipse1.webp",
+    width: "81.6vw",
+    ratio: 1,
+    left: "58.72%",
+    offset: "156.66vw",
+    rotate: 0,
+    flipY: false,
+    blend: "color-dodge",
+  },
+  {
+    id: "upper",
+    file: "ellipse2.webp",
+    width: "82.89vw",
+    ratio: 1,
+    left: "58.45%",
+    offset: "192.04vw",
+    rotate: 0,
+    flipY: false,
+    blend: "lighten",
+  },
+  {
+    id: "outer",
+    file: "ellipse4.webp",
+    width: "87.01vw",
+    ratio: 1,
+    left: "95.36%",
+    offset: "216.59vw",
+    rotate: 0,
+    flipY: false,
+    blend: "screen",
+  },
+];
+
 export function IdeaWash() {
-  const shapes = [
-    ["left", "vector22.webp"],
-    ["right", "vector22.webp"],
-    ["center", "ellipse5.webp"],
-    ["lower", "ellipse1.webp"],
-    ["upper", "ellipse2.webp"],
-    ["outer", "ellipse4.webp"],
-  ];
   return (
-    <div className="idea-wash" aria-hidden="true">
-      {shapes.map(([position, file]) => (
-        <div key={position}>
-          <ImageAsset file={file} />
-        </div>
-      ))}
+    <div
+      className="pointer-events-none absolute inset-0 -z-1 overflow-hidden"
+      aria-hidden="true"
+    >
+      {ideaWashShapes.map(
+        ({ id, file, width, ratio, left, offset, rotate, flipY, blend }) => (
+          <div
+            key={id}
+            className="absolute -translate-x-1/2 translate-y-1/2"
+            style={{
+              width,
+              aspectRatio: ratio,
+              left,
+              top: `calc(100% - ${offset})`,
+              rotate: rotate ? `${rotate}deg` : undefined,
+              scale: flipY ? "1 -1" : undefined,
+              mixBlendMode: blend,
+            }}
+          >
+            <ImageAsset
+              file={file}
+              className="h-full w-full max-w-none [filter:var(--art-tint)]"
+            />
+          </div>
+        ),
+      )}
     </div>
   );
 }
@@ -660,14 +823,27 @@ export function Problem() {
   }, [section]);
 
   return (
-    <section className="problem relative" ref={section}>
-      <div className="problem-intro relative flex flex-col items-center justify-center gap-12">
+    <section
+      className="relative h-[200svh] max-[767px]:h-auto motion-reduce:min-[768px]:h-[100svh]"
+      ref={section}
+    >
+      <div className="relative flex h-[100svh] flex-col items-center justify-center gap-12 max-[767px]:h-auto max-[767px]:gap-8 max-[767px]:px-[var(--gutter)] max-[767px]:py-10">
         <ProblemHeadline rotation={rotation} />
-        <div className="problem-small" ref={small} />
+        <div
+          className="w-[320px] aspect-[720/404.4] max-[767px]:w-full max-[767px]:aspect-[4/3]"
+          ref={small}
+        />
       </div>
-      <div className="problem-large" ref={large} />
-      <div className="problem-video absolute overflow-hidden" ref={video}>
+      <div
+        className="absolute top-[75%] left-1/2 w-[min(calc(100%-2*var(--gutter)-48px),1232px)] aspect-[720/404.4] -translate-x-1/2 -translate-y-1/2 max-[767px]:hidden motion-reduce:min-[768px]:hidden"
+        ref={large}
+      />
+      <div
+        className="absolute overflow-hidden rounded-4xl max-[767px]:rounded-3xl"
+        ref={video}
+      >
         <BackgroundVideo
+          className="block h-full w-full object-cover"
           visible={visible}
           file="doomscrolling.mp4"
           poster="doomscrolling-poster.webp"
@@ -678,21 +854,21 @@ export function Problem() {
 }
 
 const activities = [
-  ["Open something you saved", "01-open-something-you-saved"],
-  ["Pick up a book", "02-pick-up-a-book"],
-  ["Check-in with your finances", "03-check-in-with-your-finances"],
-  ["Create your soundtrack", "04-create-your-soundtrack"],
-  ["Sit and breathe", "03-sit-and-breathe", "05-sit-and-breathe"],
-  ["Send a “thank you”", "06-send-a-thank-you"],
-  ["Do a quick stretch", "01-do-a-quick-stretch", "07-do-a-quick-stretch"],
-  ["Do a 5-minute workout", "08-do-a-5-minute-workout"],
+  ["Swap reading lists", "01-open-something-you-saved"],
+  ["Meet at the library", "02-pick-up-a-book"],
+  ["Find a student-budget café", "03-check-in-with-your-finances"],
+  ["Make a shared playlist", "04-create-your-soundtrack"],
+  ["Take a study break", "03-sit-and-breathe", "05-sit-and-breathe"],
+  ["Leave a handwritten note", "06-send-a-thank-you"],
+  ["Try a campus yoga class", "01-do-a-quick-stretch", "07-do-a-quick-stretch"],
+  ["Meet at the rec centre", "08-do-a-5-minute-workout"],
   [
-    "Return to your writing",
+    "Trade writing prompts",
     "02-return-to-your-writing",
     "09-return-to-your-writing",
   ],
-  ["Reach out to a friend", "10-reach-out-to-a-friend"],
-  ["Clear a corner now", "05-clear-a-corner", "11-clear-a-corner"],
+  ["Call after class", "10-reach-out-to-a-friend"],
+  ["Browse a campus market", "05-clear-a-corner", "11-clear-a-corner"],
 ];
 
 export function Activities() {
@@ -709,25 +885,47 @@ export function Activities() {
       }),
     );
   }
+  // Per-blur-layer mask (fades the photo into the label gradient) and the
+  // height each layer's image is cropped to, as a fraction of the card
+  // height. Bespoke per-layer art direction, kept inline rather than as
+  // `.blur-1/2/3` CSS modifier classes.
+  const blurLayers = [
+    {
+      maskClass: "[mask-image:linear-gradient(transparent_50%,black_75%)]",
+      heightClass: "h-[calc(var(--card-height)*0.55)]",
+    },
+    {
+      maskClass: "[mask-image:linear-gradient(transparent_70%,black_90%)]",
+      heightClass: "h-[calc(var(--card-height)*0.35)]",
+    },
+    {
+      maskClass: "[mask-image:linear-gradient(transparent_85%,black_100%)]",
+      heightClass: "h-[calc(var(--card-height)*0.2)]",
+    },
+  ];
+
   return (
     <section
-      className="activities text-center"
+      className="py-[var(--section-space)] text-center"
       aria-roledescription="carousel"
-      aria-label="Things worth doing"
+      aria-label="Campus date ideas"
     >
-      <div className="activities-head mx-auto max-w-3xl">
-        <h2>What if things worth doing were just as easy to reach?</h2>
+      <div className="mx-auto max-w-3xl px-[var(--gutter)]">
+        <h2 className="mx-auto mb-6 max-w-[640px] max-[767px]:mb-3">
+          First dates between classes
+        </h2>
         <p>
-          Open the app and see the things you actually wanted to spend time on.
+          Start with something you both like. Even a free hour on campus can be
+          a first date.
         </p>
       </div>
-      <div className="slider relative touch-pan-y">
-        <div className="slide-track relative mx-auto">
+      <div className="relative touch-pan-y pt-20 max-[991px]:pt-12 max-[767px]:pt-8 [--angle-step:18deg] [--card-height:420px] [--card-width:320px] [--pivot:1575px] max-[767px]:[--angle-step:12deg] max-[767px]:[--card-height:315px] max-[767px]:[--card-width:240px] max-[767px]:[--pivot:1496.25px]">
+        <div className="relative mx-auto h-[var(--card-height)] w-[var(--card-width)]">
           {activities.map(([title, file, blur = file], item) => (
             <article
               key={file}
               aria-hidden={item !== index}
-              className="slide absolute inset-0 flex items-end overflow-hidden text-left text-foreground-on-dark"
+              className="absolute inset-0 flex items-end overflow-hidden rounded-[20px] bg-surface-dark text-left text-foreground-on-dark shadow-none [transform-origin:center_var(--pivot)] [transform:rotate(calc(var(--angle)*var(--angle-step)))] [transition:transform_var(--slide-duration)_var(--ease-carousel)_-28ms] after:absolute after:inset-0 after:content-[''] after:bg-[linear-gradient(transparent,rgb(var(--shadow-rgb)/64%))]"
               style={
                 {
                   "--angle": angles[item],
@@ -736,28 +934,46 @@ export function Activities() {
                 } as CSSProperties
               }
             >
-              <ResponsiveImage className="slide-image" file={`${file}.webp`} />
-              <div className="slide-label">
-                {[1, 2, 3].map((layer) => (
-                  <div className={`slide-blur blur-${layer}`} key={layer}>
-                    <ImageAsset file={`${blur}-blur${layer}.webp`} />
+              <ResponsiveImage
+                className="absolute inset-0 h-full w-full"
+                imgClassName="block h-full w-full object-cover"
+                file={`${file}.webp`}
+              />
+              <div className="relative z-[1] w-full before:absolute before:inset-0 before:z-[1] before:content-[''] before:bg-[linear-gradient(transparent,rgb(var(--shadow-rgb)/72%))]">
+                {blurLayers.map(({ maskClass, heightClass }, index) => (
+                  <div
+                    className={`absolute inset-x-0 bottom-0 h-full overflow-visible ${maskClass}`}
+                    key={maskClass}
+                  >
+                    <ImageAsset
+                      file={`${blur}-blur${index + 1}.webp`}
+                      className={`absolute bottom-0 w-full object-fill ${heightClass}`}
+                    />
                   </div>
                 ))}
-                <h3>{title}</h3>
+                <h3 className="relative z-[1] p-8 text-[26px] leading-[1.12] tracking-[-0.02em]">
+                  {title}
+                </h3>
               </div>
             </article>
           ))}
         </div>
-        <div className="slider-controls relative flex justify-center gap-4">
+        <div className="relative mt-12 mb-20 flex justify-center gap-4 max-[991px]:mb-0 max-[767px]:mt-6">
           <button
             type="button"
-            aria-label="Previous slide"
+            aria-label="Previous date idea"
+            className="grid h-10 w-10 place-items-center rounded-full bg-surface-glass shadow-[var(--glass-shadow)] [border:var(--glass-line)] transition-[scale] duration-[250ms] ease-[var(--ease-roll)] hover:scale-[1.06] active:scale-[0.94]"
             onClick={() => move(-1)}
           >
-            <ImageAsset file="previous.svg" />
+            <ImageAsset className="h-5 w-5" file="previous.svg" />
           </button>
-          <button type="button" aria-label="Next slide" onClick={() => move(1)}>
-            <ImageAsset file="next.svg" />
+          <button
+            type="button"
+            aria-label="Next date idea"
+            className="grid h-10 w-10 place-items-center rounded-full bg-surface-glass shadow-[var(--glass-shadow)] [border:var(--glass-line)] transition-[scale] duration-[250ms] ease-[var(--ease-roll)] hover:scale-[1.06] active:scale-[0.94]"
+            onClick={() => move(1)}
+          >
+            <ImageAsset className="h-5 w-5" file="next.svg" />
           </button>
         </div>
       </div>
@@ -765,35 +981,47 @@ export function Activities() {
   );
 }
 
-const stepData = [
-  [
-    "Add meaningful actions",
-    "Create cards for things worth doing.",
-    "add-your-actions.webp",
-    "The app's My Actions screen before anything has been added, with a button to create your first action.",
-  ],
-  [
-    "Browse your stack",
-    "When the time comes, pick one based on mood and energy.",
-    "pick-one-moment.webp",
-    "A list of saved actions, each with a photograph, the time spent all time and this week, and a progress ring.",
-  ],
-  [
-    "Start the timer",
-    "Even a few minutes count. Sessions quickly add up over time.",
-    "start-small-session.webp",
-    "A running session for a quick stretch, showing a timer at one minute fourteen and a pause button.",
-  ],
-];
+const steps = [
+  {
+    image: "add-your-actions.webp",
+    alt: "Phone mockup showing the empty My Actions screen.",
+    title: "Make it yours",
+    description:
+      "Show your campus, interests and what you’d actually like to do on a first date.",
+  },
+  {
+    image: "pick-one-moment.webp",
+    alt: "Phone mockup showing a list of saved activities.",
+    title: "Meet someone on campus",
+    description:
+      "Discover students with something in common, from societies to favourite study spots.",
+  },
+  {
+    image: "start-small-session.webp",
+    alt: "Phone mockup showing a running timer.",
+    title: "Say hi when you both match",
+    description:
+      "Start with a shared interest, then see if you’d like to meet.",
+  },
+] as const;
 
 export function Steps() {
   const [active, setActive] = useState(0);
   return (
-    <section className="steps" id="how-it-works">
-      <div className="steps-layout mx-auto grid max-w-[1112px] gap-x-14">
-        <h2>Just three simple steps</h2>
-        <div className="step-list" role="tablist" aria-label="How it works">
-          {stepData.map(([title, description], index) => (
+    <section
+      className="px-[var(--gutter)] py-[var(--section-space)]"
+      id="how-it-works"
+    >
+      <div className="mx-auto grid max-w-[1112px] grid-cols-[1fr_minmax(0,520px)] grid-rows-[auto_1fr] gap-x-14 max-[991px]:flex max-[991px]:flex-col">
+        <h2 className="col-start-1 row-start-1 text-wrap">
+          From campus to first date
+        </h2>
+        <div
+          className="col-start-1 row-start-2 min-h-[347px] w-[min(100%,480px)] self-end max-[991px]:mt-8 max-[991px]:w-full max-[991px]:self-stretch min-[768px]:max-[991px]:mt-12 min-[768px]:max-[991px]:min-h-[320px] min-[768px]:max-[991px]:pb-0 max-[767px]:min-h-[330px]"
+          role="tablist"
+          aria-label="How it works"
+        >
+          {steps.map(({ title, description }, index) => (
             <button
               key={title}
               type="button"
@@ -803,31 +1031,47 @@ export function Steps() {
               aria-controls={`step-panel-${index + 1}`}
               tabIndex={active === index ? 0 : -1}
               onClick={() => setActive(index)}
+              className="group relative block w-full px-0 pt-6 pb-[31px] text-left text-foreground-muted [border-bottom:var(--glass-line)] aria-selected:text-foreground"
             >
-              <span className="step-title">
-                <span className="step-number">0{index + 1}</span>
+              <span className="flex items-start gap-4 text-[32px] leading-[1.12] tracking-[-0.03em] max-[767px]:min-h-[30px] max-[767px]:text-2xl">
+                <span className="grid h-[30px] flex-[0_0_30px] place-items-center rounded-full bg-surface-muted text-center text-[14px] leading-[30px] tracking-[-0.04em] shadow-[var(--glass-shadow)] [font-family:'Geist_Mono',monospace]">
+                  0{index + 1}
+                </span>
                 {title}
               </span>
-              <span className="step-description">{description}</span>
+              <span className="grid max-h-0 overflow-hidden pl-[46px] text-[18px] leading-[27px] tracking-[-0.015em] text-foreground-secondary opacity-0 [transition:max-height_0.5s_var(--ease-roll),opacity_0.35s] group-aria-selected:max-h-40 group-aria-selected:pt-[18px] group-aria-selected:opacity-100 max-[767px]:group-aria-selected:pt-[15px]">
+                {description}
+              </span>
             </button>
           ))}
         </div>
-        <div className="step-stage relative isolate aspect-[520/636] overflow-hidden rounded-[32px]">
-          <div className="step-wash" aria-hidden="true">
-            <ImageAsset file="steps-wash.webp" />
-            <ImageAsset file="steps-wash.webp" />
+        <div className="relative isolate col-start-2 row-span-2 row-start-1 aspect-[520/636] overflow-hidden rounded-[32px] border-2 border-[rgb(var(--surface-rgb)/45%)] bg-surface-muted @container max-[991px]:order-[-1] max-[991px]:mb-12 max-[991px]:w-[min(100%,416px)] max-[991px]:self-center max-[767px]:mb-10 max-[767px]:w-full">
+          <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
+            <ImageAsset
+              file="steps-wash.webp"
+              className="absolute top-[128.19%] left-[105.17%] h-[168.87%] w-[337.32%] max-w-none -translate-x-1/2 -translate-y-1/2 rotate-[-157.91deg] [filter:var(--art-tint)] [scale:1_-1]"
+            />
+            <ImageAsset
+              file="steps-wash.webp"
+              className="absolute top-[23.79%] left-[166.17%] h-[168.87%] w-[337.32%] max-w-none -translate-x-1/2 -translate-y-1/2 rotate-[22.91deg] [filter:var(--art-tint)]"
+            />
           </div>
-          {stepData.map(([title, , file, alt], index) => (
+          {steps.map(({ title, image, alt }, index) => (
             <div
               key={title}
-              className="step-panel absolute inset-0 grid place-items-center"
+              className="absolute inset-0 grid place-items-center opacity-0 transition-opacity [transition-duration:var(--step-crossfade)] data-[active=true]:opacity-100"
               role="tabpanel"
               id={`step-panel-${index + 1}`}
               aria-labelledby={`step-tab-${index + 1}`}
               aria-hidden={active !== index}
               data-active={active === index}
             >
-              <ResponsiveImage className="step-phone" file={file} alt={alt} />
+              <ResponsiveImage
+                className="w-[83.33%] [height:calc(83.33cqw*1.224)] motion-safe:min-[768px]:animate-[phone-float_14s_ease-in-out_infinite]"
+                imgClassName="block h-full w-full object-fill"
+                file={image}
+                alt={alt}
+              />
             </div>
           ))}
         </div>
@@ -837,11 +1081,20 @@ export function Steps() {
 }
 
 const notifications = [
-  "Ada just started stretching",
-  "Sam is reading, 20 minutes in",
-  "Mia just finished a session",
-  "Theo started a quick workout",
+  "You and Jamie matched",
+  "Alex sent you a message",
+  "You and Riley both like live music",
+  "Morgan replied to your message",
 ];
+// How far back in the stack a notification sits (0 = front). Bespoke art
+// direction per depth, not a formula, so it's data rather than
+// `[data-depth]` CSS attribute selectors.
+const notificationDepthStyle = [
+  { x: 8, y: 0, scale: 1, opacity: 1, dim: false },
+  { x: 30, y: 39, scale: 0.8833, opacity: 1, dim: true },
+  { x: 65, y: 76, scale: 0.6976, opacity: 1, dim: true },
+  { x: 65, y: 76, scale: 0.6976, opacity: 0, dim: true },
+] as const;
 
 export function Social() {
   const [section, visible] = useVisibility<HTMLElement>();
@@ -865,51 +1118,63 @@ export function Social() {
   }, [visible]);
 
   return (
-    <section className="social" ref={section} id="features">
-      <div className="social-frame relative isolate mx-auto aspect-[8/5] max-w-7xl overflow-hidden rounded-[32px] bg-surface-dark text-foreground-on-dark">
+    <section
+      className="px-[var(--gutter)] py-[var(--section-space)] max-[767px]:px-0"
+      ref={section}
+    >
+      <div className="relative isolate mx-auto aspect-[8/5] max-w-7xl overflow-hidden rounded-[32px] bg-surface-dark text-foreground-on-dark before:absolute before:inset-0 before:-z-1 before:content-[''] before:[background:linear-gradient(rgb(var(--photo-scrim-rgb)/55%)_0%_30%,rgb(var(--photo-scrim-rgb)/0%)_55%)] after:absolute after:inset-0 after:-z-2 after:pointer-events-none after:content-[''] after:[background:radial-gradient(80%_128%_at_50%_100%,rgb(var(--photo-scrim-rgb)/0%)_50%,rgb(var(--photo-scrim-rgb)/50%)_75%,rgb(var(--photo-scrim-rgb))_100%)] max-[767px]:rounded-none max-[767px]:aspect-auto max-[767px]:before:[background:linear-gradient(rgb(var(--photo-scrim-rgb)/68%)_0%_62%,rgb(var(--photo-scrim-rgb)/0%)_88%)]">
         <BackgroundVideo
-          className="social-video"
+          className="absolute inset-0 -z-2 h-full w-full object-cover"
           visible={visible}
           file={mobile ? "social-bg-mobile.mp4" : "social-bg.mp4"}
           poster="social-bg-poster.webp"
         />
-        <div className="social-content grid">
+        <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,393px)] gap-4 p-16 max-[991px]:grid-cols-1 max-[991px]:gap-7 max-[991px]:p-10 max-[767px]:gap-10 max-[767px]:p-6 max-[767px]:pt-10 max-[767px]:pb-12">
           <div>
-            <h2>You don&apos;t have to do it alone</h2>
-            <p>
-              Invite friends, family or teammates to an action. See when others
-              are adding time. No likes or follower counts. Just nudges towards
-              a meaningful goal.
+            <h2 className="mt-[3.59375px] mb-4 text-[40px] leading-[1.12] text-wrap max-[991px]:mt-0 max-[767px]:text-[28px]">
+              Something in common from the start
+            </h2>
+            <p className="max-w-[607.5px]">
+              A shared society, a favourite café, or that lecture you both have
+              on Tuesday. Simetry is designed to give students a natural reason
+              to say hello.
             </p>
           </div>
-          <div className="notifications relative h-[122px]" aria-hidden="true">
-            {notifications.map((text, index) => (
-              <div
-                className="notification absolute inset-x-0 top-0 flex items-center"
-                key={text}
-                data-depth={
-                  (index - message + notifications.length) %
-                  notifications.length
-                }
-                style={
-                  {
-                    "--depth":
-                      (index - message + notifications.length) %
-                      notifications.length,
-                  } as CSSProperties
-                }
-              >
-                <span className="notification-icon">
-                  <ImageAsset file="app-icon-glyph.svg" />
-                </span>
-                <div>
-                  <b>Good Times</b>
-                  <br />
-                  {text}
+          <div
+            className="relative mr-4 h-[122px] max-[991px]:w-[min(393px,calc(100%-16px))]"
+            aria-hidden="true"
+          >
+            {notifications.map((text, index) => {
+              const depth =
+                (index - message + notifications.length) % notifications.length;
+              const { x, y, scale, opacity, dim } =
+                notificationDepthStyle[depth];
+              return (
+                <div
+                  className={`absolute inset-x-0 top-0 flex items-center gap-1.5 rounded-3xl px-[14px] py-[13px] text-[15px] leading-5 tracking-[-0.4px] text-foreground shadow-[inset_0_0_0_0.5px_#fffa,2px_2px_4px_#0001] [backdrop-filter:blur(20px)_saturate(1.8)] [transition:transform_0.6s_var(--ease-roll),opacity_0.6s] ${dim ? "bg-[rgb(var(--surface-rgb)/44%)]" : "bg-[rgb(var(--surface-rgb)/62%)]"}`}
+                  key={text}
+                  style={{
+                    zIndex: 4 - depth,
+                    minHeight: "66px",
+                    transformOrigin: "0 0",
+                    transform: `translate(${x}px, ${y}px) scale(${scale})`,
+                    opacity,
+                  }}
+                >
+                  <span className="grid h-[38px] w-[38px] shrink-0 place-items-center rounded-[8.5px] bg-[radial-gradient(52.48px_at_99%_99%,var(--color-accent-soft)_0%,rgb(var(--glow-rgb))_33%,var(--color-accent)_66%,var(--color-accent-deep)_100%)] text-[24px] tracking-[-0.06em] text-foreground-on-dark">
+                    <span aria-hidden="true">S</span>
+                  </span>
+                  <div>
+                    <b className="font-medium">Simetry</b>
+                    <br />
+                    {text}
+                  </div>
+                  <span className="mr-0 ml-auto self-start pr-1 text-[13px] opacity-55">
+                    now
+                  </span>
                 </div>
-                <span className="notification-time">now</span>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>
@@ -918,22 +1183,22 @@ export function Social() {
 }
 
 const features = [
-  [
-    "Three kinds of timers",
-    "Stopwatch, countdown and intervals help you stay focused.",
-    "phone-timer.webp",
-  ],
-  [
-    "Simple actions",
-    "Add a title and background image, done.",
-    "phone-activities.webp",
-  ],
-  [
-    "Time adds up",
-    "With every session you reclaim agency over your life.",
-    "phone-time.webp",
-  ],
-];
+  {
+    title: "Campus-first discovery",
+    body: "Find fellow students with shared interests and familiar places.",
+    phone: "phone-timer.webp",
+  },
+  {
+    title: "Profiles with a starting point",
+    body: "Put a favourite campus spot or a first-date idea on your profile.",
+    phone: "phone-activities.webp",
+  },
+  {
+    title: "Chat after a mutual match",
+    body: "When you both want to connect, start a conversation at your own pace.",
+    phone: "phone-time.webp",
+  },
+] as const;
 
 export function Features() {
   const frame = useRef<HTMLDivElement>(null);
@@ -965,32 +1230,60 @@ export function Features() {
     };
   }, []);
 
+  const landscapeClass =
+    "absolute top-[-101.52%] h-[303.03%] w-full max-w-none object-fill [filter:var(--art-tint)]";
+  // Each card's phone mockup sits at a slightly different offset and (for
+  // cards 2-3) counter-scrolls against --travel; bespoke art direction, so
+  // it stays per-index data rather than `nth-child` CSS.
+  const featurePhoneClass = (index: number) =>
+    index === 0
+      ? "absolute top-[-45.4%] left-[10.45%] w-[96%] max-w-none [translate:0_var(--travel)]"
+      : index === 1
+        ? "absolute top-[-5.46%] left-[-9.42%] w-[102.39%] max-w-none [translate:0_calc(-1*var(--travel))]"
+        : "absolute top-[10.16%] left-[-3.6%] w-[93.52%] max-w-none [translate:0_calc(-1*var(--travel))]";
+  const featureCopyBg =
+    "bg-[linear-gradient(transparent,var(--color-surface)_42%)]";
+  const featureCopyBgReversed =
+    "bg-[linear-gradient(var(--color-surface)_58%,transparent)]";
+
   return (
-    <section className="features text-center" id="features-section">
-      <div className="features-head">
-        <h2>Actually, it&apos;s very simple</h2>
-        <p>Just enough features to help you on your journey.</p>
+    <section
+      className="px-[var(--gutter)] py-[var(--section-space)] text-center"
+      id="features"
+    >
+      <div className="mx-auto mb-20 max-w-[768px] min-[768px]:max-[991px]:mb-12 max-[767px]:mb-8">
+        <h2 className="mb-6 max-[767px]:mb-3">Dating that fits campus life</h2>
+        <p className="text-foreground-secondary">
+          A look at what we’re designing for Simetry.
+        </p>
       </div>
-      <div className="feature-grid mx-auto grid max-w-7xl" ref={frame}>
-        {features.map(([title, body, phone], index) => (
+      <div
+        className="mx-auto grid max-w-7xl grid-cols-3 gap-8 max-[991px]:grid-cols-1 max-[991px]:gap-6"
+        ref={frame}
+      >
+        {features.map(({ title, body, phone }, index) => (
           <article
-            className="feature isolate flex flex-col overflow-hidden text-left"
+            className={`isolate flex flex-col overflow-hidden rounded-[32px] border border-surface bg-surface text-left shadow-[var(--glass-shadow)] ${index === 1 ? "flex-col-reverse" : ""}`}
             key={title}
           >
-            <div className="feature-media relative">
+            <div className="relative aspect-[403.33/392.05]">
               <ImageAsset
-                className="feature-landscape"
+                className={landscapeClass}
                 file={`card${index + 1}-bg.webp`}
               />
-              <ImageAsset className="feature-phone" file={phone} />
+              <ImageAsset className={featurePhoneClass(index)} file={phone} />
               <ImageAsset
-                className="feature-landscape foreground"
+                className={landscapeClass}
                 file={`card${index + 1}-fg.webp`}
               />
             </div>
-            <div className="feature-copy relative">
-              <h3>{title}</h3>
-              <p>{body}</p>
+            <div
+              className={`relative min-h-[165.84px] px-8 pt-8 pb-2 min-[768px]:max-[991px]:min-h-[138.83px] max-[767px]:min-h-[159.11px] ${index === 1 ? featureCopyBgReversed : featureCopyBg}`}
+            >
+              <h3 className="mb-3 text-[32px] leading-[1.12] tracking-[-0.03em] max-[767px]:text-[26px]">
+                {title}
+              </h3>
+              <p className="text-foreground-secondary">{body}</p>
             </div>
           </article>
         ))}
@@ -1003,23 +1296,41 @@ export function Footer() {
   const [year, setYear] = useState(2026);
   useEffect(() => setYear(new Date().getFullYear()), []);
   return (
-    <footer className="site-footer mx-auto mt-20 max-w-7xl text-left text-foreground-on-dark">
-      <ImageAsset className="footer-wordmark" file="good-times-wordmark.svg" />
-      <div className="footer-bottom mt-10 flex items-center justify-between">
-        <nav aria-label="Footer">
-          <a href="/privacy">Privacy policy</a>
-          <a href="/terms">Terms of service</a>
-          <a href="/support">Support</a>
-          <a href="/changelog">Changelog</a>
+    <footer className="mx-auto mt-20 max-w-7xl text-left text-foreground-on-dark">
+      <div className="mx-auto grid aspect-[648/320] w-[min(648px,100%)] place-items-center text-[clamp(64px,15vw,220px)] leading-none tracking-[-0.075em]">
+        Simetry
+      </div>
+      <div className="mt-10 flex items-center justify-between gap-4 max-[991px]:flex-col max-[991px]:items-start min-[768px]:max-[991px]:gap-4.5 max-[767px]:gap-5">
+        <nav
+          className="flex gap-6 max-[767px]:[grid-template-columns:auto_auto] max-[767px]:grid max-[767px]:gap-x-6 max-[767px]:gap-y-2"
+          aria-label="Footer"
+        >
+          <a className="hover:underline" href="/privacy">
+            Privacy notice
+          </a>
+          <a className="hover:underline" href="/terms">
+            Community guide
+          </a>
+          <a className="hover:underline" href="/support">
+            Support
+          </a>
+          <a className="hover:underline" href="/changelog">
+            Updates
+          </a>
         </nav>
-        <p>
-          © {year} Achim Rothe,{" "}
-          <a href="https://mateo.works">Mateo Szymkowicz</a>
-        </p>
+        <p className="text-base">© {year} Simetry</p>
       </div>
     </footer>
   );
 }
+
+// The two closing-wash accent layers, each a differently sized/rotated/
+// blended copy of the wash image. Bespoke art direction (not a formula),
+// so it's per-layer data instead of `nth-child`/`:first-child` CSS.
+const closingWashLayers = [
+  "absolute aspect-square w-[885.05px] left-[calc(50%+32px)] top-[calc(100%-1221.84px)] -translate-x-1/2 translate-y-1/2 rotate-[44.15deg] [mix-blend-mode:color-dodge] max-[767px]:w-[548.72px] max-[767px]:left-[calc(50%+19.83px)] max-[767px]:top-[calc(100%-757.53px)]",
+  "absolute aspect-square w-[897.05px] left-[calc(50%+188px)] top-[381.8px] -translate-x-1/2 -translate-y-1/2 rotate-[-135.85deg] [mix-blend-mode:lighten] max-[767px]:w-[556.17px] max-[767px]:left-[calc(50%+116.55px)] max-[767px]:top-[236.72px]",
+];
 
 export function Closing() {
   const region = useRef<HTMLDivElement>(null);
@@ -1050,34 +1361,42 @@ export function Closing() {
   }, []);
   return (
     <div
-      className="closing relative isolate overflow-hidden text-center"
+      className="relative -mt-px overflow-x-hidden px-[var(--gutter)] pt-[calc(var(--section-space)+1px)] pb-12 text-center bg-[linear-gradient(var(--color-canvas)_0%,var(--color-accent-soft)_31.049%,var(--color-accent)_84.072%,var(--color-accent-deep)_99.358%)] max-[991px]:pb-28 max-[767px]:pb-26 max-[767px]:bg-[linear-gradient(var(--color-canvas)_0%,var(--color-accent-soft)_26%,var(--color-accent)_60%,var(--color-accent-deep)_82%)]"
       id="bottom"
       ref={region}
     >
-      <div className="closing-wash" aria-hidden="true">
-        {[1, 2].map((layer) => (
-          <div key={layer}>
+      <div className="absolute inset-0 -z-1 opacity-[0.87]" aria-hidden="true">
+        {closingWashLayers.map((layerClassName, layer) => (
+          <div className={layerClassName} key={layerClassName}>
             <picture>
               <source
                 media="(max-width: 767px)"
-                srcSet={asset(`closing-wash-${layer}-phone.webp`)}
+                srcSet={asset(`closing-wash-${layer + 1}-phone.webp`)}
               />
-              <ImageAsset file={`closing-wash-${layer}.webp`} />
+              <ImageAsset
+                file={`closing-wash-${layer + 1}.webp`}
+                className="absolute -top-1/4 -left-1/4 h-[150%] w-[150%] max-w-none [filter:var(--art-tint)] max-[767px]:-top-[40%] max-[767px]:-left-[40%] max-[767px]:h-[180%] max-[767px]:w-[180%]"
+              />
             </picture>
           </div>
         ))}
       </div>
-      <div className="closing-floor" aria-hidden="true" />
-      <ImageAsset className="closing-mark" file="closing-mark.svg" />
-      <section className="closing-cta mx-auto max-w-3xl">
-        <h2>Start your first session right away</h2>
-        <p>
-          Give it a try with something you want to do but struggle to follow
-          through on.
-          <br />
-          Add the action. Start the timer. Make it happen.
+      <div
+        className="pointer-events-none max-[767px]:absolute max-[767px]:-z-1 max-[767px]:inset-x-0 max-[767px]:bottom-0 max-[767px]:h-64 max-[767px]:bg-[linear-gradient(to_top,var(--color-accent-deep),rgb(var(--accent-deep-rgb)/92%)_70%,transparent)]"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute top-[58.74px] left-1/2 -z-2 aspect-square w-[815.156px] max-w-none rounded-full [border:clamp(24px,6vw,80px)_solid_rgb(var(--surface-rgb)/36%)] [transform:translate(-50%,var(--mark-offset,0%))_rotate(var(--mark-rotation,0deg))] max-[767px]:top-[224.01px] max-[767px]:w-[505.39px]"
+        aria-hidden="true"
+      />
+      <section className="mx-auto max-w-3xl p-16 max-[991px]:p-10 max-[767px]:px-0 max-[767px]:py-6">
+        <h2 className="text-wrap">See who’s on your campus</h2>
+        <p className="mx-auto mt-6 mb-8 max-[767px]:mt-3">
+          Simetry is a dating app concept for university students. Take a look
+          at how an introduction could go from a shared interest to a coffee
+          after class.
         </p>
-        <DownloadButtons />
+        <PreviewActions />
       </section>
       <Footer />
     </div>

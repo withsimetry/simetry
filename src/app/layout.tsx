@@ -3,10 +3,9 @@ import "lenis/dist/lenis.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Good Times: make time for things worth doing",
+  title: "Simetry — Campus dating for university students",
   description:
-    "A simple app for you and your friends to help you do more activities in your life that you actually enjoy.",
-  icons: { icon: "/good-times/favicon.svg" },
+    "A campus dating app concept for university students. See how shared interests can turn into a first date.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
