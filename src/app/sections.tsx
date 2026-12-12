@@ -1090,6 +1090,36 @@ const activities = [
 export function Activities() {
   const [angles, setAngles] = useState([0, 1, 2, 3, 4, 5, -5, -4, -3, -2, -1]);
   const [index, setIndex] = useState(0);
+  const fan = useRef<HTMLDivElement>(null);
+  // Scrolling past the section turns the whole fan around the same pivot,
+  // about 2.5 cards from entering to leaving the viewport. The current card
+  // is centred when the section is centred, so the buttons still line up.
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let pending = 0;
+    function update() {
+      const element = fan.current;
+      const section = element?.closest("section");
+      if (!element || !section) return;
+      const rect = section.getBoundingClientRect();
+      const progress = clamp(
+        (innerHeight - rect.top) / (innerHeight + rect.height),
+      );
+      element.style.setProperty("--scroll-turn", `${(progress - 0.5) * 2.5}`);
+    }
+    const schedule = () => {
+      cancelAnimationFrame(pending);
+      pending = requestAnimationFrame(update);
+    };
+    update();
+    addEventListener("scroll", schedule, { passive: true });
+    addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(pending);
+      removeEventListener("scroll", schedule);
+      removeEventListener("resize", schedule);
+    };
+  }, []);
   function move(direction: number) {
     setIndex(
       (value) => (value + direction + activities.length) % activities.length,
@@ -1136,7 +1166,10 @@ export function Activities() {
         </p>
       </div>
       <div className="relative touch-pan-y pt-20 max-[991px]:pt-12 max-[767px]:pt-8 [--angle-step:18deg] [--card-height:420px] [--card-width:320px] [--pivot:1575px] max-[767px]:[--angle-step:12deg] max-[767px]:[--card-height:315px] max-[767px]:[--card-width:240px] max-[767px]:[--pivot:1496.25px]">
-        <div className="relative mx-auto h-[var(--card-height)] w-[var(--card-width)]">
+        <div
+          ref={fan}
+          className="relative mx-auto h-[var(--card-height)] w-[var(--card-width)] [transform-origin:center_var(--pivot)] [transform:rotate(calc(var(--scroll-turn,0)*var(--angle-step)*-1))]"
+        >
           {activities.map(([title, file, blur = file], item) => (
             <article
               key={file}
