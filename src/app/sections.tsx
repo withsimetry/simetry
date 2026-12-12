@@ -12,6 +12,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { CommonGround } from "./common-ground";
 
 const asset = (name: string) => `/good-times/${name}`;
 const navigation = [
@@ -1329,25 +1330,8 @@ export function Steps() {
   );
 }
 
-const notifications = [
-  "You and Jamie matched",
-  "Alex sent you a message",
-  "You and Riley both like live music",
-  "Morgan replied to your message",
-];
-// How far back in the stack a notification sits (0 = front). Bespoke art
-// direction per depth, not a formula, so it's data rather than
-// `[data-depth]` CSS attribute selectors.
-const notificationDepthStyle = [
-  { x: 8, y: 0, scale: 1, opacity: 1, dim: false },
-  { x: 30, y: 39, scale: 0.8833, opacity: 1, dim: true },
-  { x: 65, y: 76, scale: 0.6976, opacity: 1, dim: true },
-  { x: 65, y: 76, scale: 0.6976, opacity: 0, dim: true },
-] as const;
-
 export function Social() {
   const [section, visible] = useVisibility<HTMLElement>();
-  const [message, setMessage] = useState(0);
   const [mobile, setMobile] = useState(false);
   useEffect(() => {
     const query = matchMedia("(max-width: 767px)");
@@ -1356,29 +1340,20 @@ export function Social() {
     query.addEventListener("change", update);
     return () => query.removeEventListener("change", update);
   }, []);
-  useEffect(() => {
-    if (!visible || matchMedia("(prefers-reduced-motion: reduce)").matches)
-      return;
-    const timer = window.setInterval(
-      () => setMessage((value) => (value + 1) % notifications.length),
-      2800,
-    );
-    return () => window.clearInterval(timer);
-  }, [visible]);
 
   return (
     <section
       className="px-[var(--gutter)] py-[var(--section-space)] max-[767px]:px-0"
       ref={section}
     >
-      <div className="relative isolate mx-auto aspect-[8/5] max-w-7xl overflow-hidden rounded-[32px] bg-surface-dark text-foreground-on-dark before:absolute before:inset-0 before:-z-1 before:content-[''] before:[background:linear-gradient(rgb(var(--photo-scrim-rgb)/55%)_0%_30%,rgb(var(--photo-scrim-rgb)/0%)_55%)] after:absolute after:inset-0 after:-z-2 after:pointer-events-none after:content-[''] after:[background:radial-gradient(80%_128%_at_50%_100%,rgb(var(--photo-scrim-rgb)/0%)_50%,rgb(var(--photo-scrim-rgb)/50%)_75%,rgb(var(--photo-scrim-rgb))_100%)] max-[767px]:rounded-none max-[767px]:aspect-auto max-[767px]:before:[background:linear-gradient(rgb(var(--photo-scrim-rgb)/68%)_0%_62%,rgb(var(--photo-scrim-rgb)/0%)_88%)]">
+      <div className="relative isolate mx-auto aspect-[8/5] max-w-7xl overflow-hidden rounded-[32px] bg-surface-dark text-foreground-on-dark before:absolute before:inset-0 before:-z-1 before:content-[''] before:[background:linear-gradient(rgb(var(--photo-scrim-rgb)/55%)_0%_30%,rgb(var(--photo-scrim-rgb)/0%)_55%)] after:absolute after:inset-0 after:-z-2 after:pointer-events-none after:content-[''] after:[background:radial-gradient(80%_128%_at_50%_100%,rgb(var(--photo-scrim-rgb)/0%)_50%,rgb(var(--photo-scrim-rgb)/50%)_75%,rgb(var(--photo-scrim-rgb))_100%)] max-[991px]:aspect-auto max-[767px]:rounded-none max-[767px]:before:[background:linear-gradient(rgb(var(--photo-scrim-rgb)/68%)_0%_62%,rgb(var(--photo-scrim-rgb)/0%)_88%)]">
         <BackgroundVideo
           className="absolute inset-0 -z-2 h-full w-full object-cover"
           visible={visible}
           file={mobile ? "social-bg-mobile.mp4" : "social-bg.mp4"}
           poster="social-bg-poster.webp"
         />
-        <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,393px)] gap-4 p-16 max-[991px]:grid-cols-1 max-[991px]:gap-7 max-[991px]:p-10 max-[767px]:gap-10 max-[767px]:p-6 max-[767px]:pt-10 max-[767px]:pb-12">
+        <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,480px)] items-start gap-4 p-16 max-[991px]:grid-cols-1 max-[991px]:gap-7 max-[991px]:p-10 max-[767px]:gap-10 max-[767px]:p-6 max-[767px]:pt-10 max-[767px]:pb-12">
           <div>
             <h2 className="mt-[3.59375px] mb-4 text-[40px] leading-[1.12] text-wrap max-[991px]:mt-0 max-[767px]:text-[28px]">
               Something in common from the start
@@ -1389,42 +1364,7 @@ export function Social() {
               to say hello.
             </p>
           </div>
-          <div
-            className="relative mr-4 h-[122px] max-[991px]:w-[min(393px,calc(100%-16px))]"
-            aria-hidden="true"
-          >
-            {notifications.map((text, index) => {
-              const depth =
-                (index - message + notifications.length) % notifications.length;
-              const { x, y, scale, opacity, dim } =
-                notificationDepthStyle[depth];
-              return (
-                <div
-                  className={`absolute inset-x-0 top-0 flex items-center gap-1.5 rounded-3xl px-[14px] py-[13px] text-[15px] leading-5 tracking-[-0.4px] text-foreground shadow-[inset_0_0_0_0.5px_#fffa,2px_2px_4px_#0001] [backdrop-filter:blur(20px)_saturate(1.8)] [transition:transform_0.6s_var(--ease-roll),opacity_0.6s] ${dim ? "bg-[rgb(var(--surface-rgb)/44%)]" : "bg-[rgb(var(--surface-rgb)/62%)]"}`}
-                  key={text}
-                  style={{
-                    zIndex: 4 - depth,
-                    minHeight: "66px",
-                    transformOrigin: "0 0",
-                    transform: `translate(${x}px, ${y}px) scale(${scale})`,
-                    opacity,
-                  }}
-                >
-                  <span className="grid h-[38px] w-[38px] shrink-0 place-items-center rounded-[8.5px] bg-[radial-gradient(52.48px_at_99%_99%,var(--color-accent-soft)_0%,rgb(var(--glow-rgb))_33%,var(--color-accent)_66%,var(--color-accent-deep)_100%)] text-[24px] tracking-[-0.06em] text-foreground-on-dark">
-                    <span aria-hidden="true">S</span>
-                  </span>
-                  <div>
-                    <b className="font-medium">Simetry</b>
-                    <br />
-                    {text}
-                  </div>
-                  <span className="mr-0 ml-auto self-start pr-1 text-[13px] opacity-55">
-                    now
-                  </span>
-                </div>
-              );
-            })}
-          </div>
+          <CommonGround active={visible} />
         </div>
       </div>
     </section>
