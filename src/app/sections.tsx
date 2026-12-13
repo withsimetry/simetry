@@ -1353,7 +1353,7 @@ export function Social() {
           file={mobile ? "social-bg-mobile.mp4" : "social-bg.mp4"}
           poster="social-bg-poster.webp"
         />
-        <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,480px)] items-start gap-4 p-16 max-[991px]:grid-cols-1 max-[991px]:gap-7 max-[991px]:p-10 max-[767px]:gap-10 max-[767px]:p-6 max-[767px]:pt-10 max-[767px]:pb-12">
+        <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,420px)] items-start gap-4 p-16 min-[992px]:h-full max-[991px]:grid-cols-1 max-[991px]:gap-7 max-[991px]:p-10 max-[767px]:gap-10 max-[767px]:p-6 max-[767px]:pt-10 max-[767px]:pb-12">
           <div>
             <h2 className="mt-[3.59375px] mb-4 text-[40px] leading-[1.12] text-wrap max-[991px]:mt-0 max-[767px]:text-[28px]">
               Something in common from the start
