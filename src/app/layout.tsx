@@ -3,14 +3,14 @@ import "lenis/dist/lenis.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Simetry — Campus dating for university students",
+  title: "Simetry — Kenalan dekat kampus",
   description:
-    "A campus dating app concept for university students. See how shared interests can turn into a first date.",
+    "Temukan teman kencan satu kampus lewat minat yang sama. Buat koneksi baru bersama Simetry.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en">
+    <html lang="id">
       <body className="m-0 bg-canvas font-sans text-[16px] font-medium text-foreground">
         {children}
       </body>

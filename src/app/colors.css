@@ -27,6 +27,13 @@
   --color-foreground-on-dark: rgb(var(--surface-rgb));
 
   /* Brand and focus */
+  /* One soft wash per Plans category (app). */
+  --color-plan-concert: #f7cbdd;
+  --color-plan-study: #e6d6f2;
+  --color-plan-sport: #ffe0c2;
+  --color-plan-food: #ffd9cf;
+  --color-plan-trip: #d9e8dc;
+  --color-plan-hangout: #d8e3f5;
   --color-action-primary: #7e2253;
   --color-accent: rgb(var(--accent-rgb));
   --color-accent-deep: rgb(var(--accent-deep-rgb));
