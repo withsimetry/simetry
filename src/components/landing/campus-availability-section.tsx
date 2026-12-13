@@ -2,8 +2,10 @@
 
 import Image from "next/image";
 import { type KeyboardEvent, useEffect, useRef, useState } from "react";
-import { campusRollout } from "./campus-rollout";
-import { actionClass, MovingLabel } from "./sections";
+import { MovingLabel } from "@/components/common/moving-label";
+import { campusRollout } from "@/data/campus-rollout";
+import { actionClass } from "@/lib/action-class";
+import { prefersReducedMotion } from "@/lib/motion";
 
 const countryViews = campusRollout.map(({ universities, ...country }) => ({
   ...country,
@@ -22,7 +24,7 @@ const campusViews = [
   ...countryViews,
 ];
 
-export function CampusAvailability() {
+export function CampusAvailabilitySection() {
   const [selected, setSelected] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
   const [menuAbove, setMenuAbove] = useState(false);
@@ -34,8 +36,7 @@ export function CampusAvailability() {
 
   useEffect(() => {
     const strip = logos.current;
-    if (!strip || matchMedia("(prefers-reduced-motion: reduce)").matches)
-      return;
+    if (!strip || prefersReducedMotion()) return;
     if (strip.getBoundingClientRect().top < window.innerHeight) return;
 
     strip.dataset.reveal = "waiting";

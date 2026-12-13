@@ -12,7 +12,7 @@ import {
   SparklesIcon,
 } from "lucide-react";
 import type * as React from "react";
-import { MovingLabel } from "@/app/sections";
+import { MovingLabel } from "@/components/common/moving-label";
 import { Badge, BadgeDot } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Kbd, KbdGroup } from "@/components/ui/kbd";

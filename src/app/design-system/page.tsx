@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DesignSystemShell } from "./shell";
+import { DesignSystemShell } from "./_components/shell";
 
 export const metadata: Metadata = {
   title: "Design system — Simetry",

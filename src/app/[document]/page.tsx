@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { createElement, type ReactNode } from "react";
-import { Footer } from "../sections";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { DocumentContents } from "./_components/document-contents";
 import documents from "./content.json";
-import { DocumentContents } from "./document-contents";
 import "./document.css";
 
 type DocumentName = keyof typeof documents;
@@ -267,7 +267,7 @@ export default async function DocumentPage({
             "linear-gradient(var(--color-canvas) 0%, var(--color-accent-soft) 24%, var(--color-accent) 62%, var(--color-accent-deep) 88%)",
         }}
       >
-        <Footer />
+        <SiteFooter />
       </div>
     </div>
   );

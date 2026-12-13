@@ -2,6 +2,7 @@
 
 import { Heart, MessageCircle } from "lucide-react";
 import { useEffect, useState } from "react";
+import { prefersReducedMotion } from "@/lib/motion";
 
 // One profile at a time. Interests that the visitor shares light up one by
 // one, then the card suggests what to say first. `shared` must be a subset
@@ -73,7 +74,7 @@ export function CommonGround({ active }: { active: boolean }) {
   useEffect(() => {
     if (!active) return;
     const shared = people[index].shared.length;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (prefersReducedMotion()) {
       setLit(shared);
       return;
     }

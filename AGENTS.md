@@ -53,11 +53,30 @@ When you do add one of these, keep it minimal (only the properties that truly ne
 
 Other established conventions in this codebase, prefer these over new CSS:
 - Bespoke per-item art direction (a wash of differently rotated/offset images, a carousel's per-card deltas) is modeled as a plain data array in the component and rendered via per-item Tailwind classes or inline `style`, not `nth-child`/`:first-child` CSS selectors.
-- Reusable visual primitives (e.g. the pill button look) are a small helper function returning a Tailwind class string (see `actionClass()` in `sections.tsx`), not a CSS class.
+- Reusable visual primitives (e.g. the pill button look) are a small helper function returning a Tailwind class string (see `actionClass()` in `src/lib/action-class.ts`), not a CSS class.
 - `globals.css`'s `@layer base` reset and the Tailwind utilities layer are ordered so utilities always win over the base reset — don't add new unlayered/plain CSS, it would silently beat every Tailwind utility regardless of specificity.
 <!-- END:tailwind-styling-rules -->
 
 <!-- BEGIN:git-workflow -->
+
+## Project structure and naming
+
+`src/app/` is for routing only: `page.tsx`, `layout.tsx`, route CSS and content. Code that only one route uses goes in a private `_components/` folder next to it (e.g. `app/design-system/_components/`). Everything shared lives outside `app/`:
+
+- `src/components/ui/`: shadcn/ui primitives. Managed by the shadcn CLI, don't restructure.
+- `src/components/common/`: small site-wide building blocks (`ImageAsset`, `MovingLabel`, `MagneticAction`, `BackgroundVideo`).
+- `src/components/layout/`: page chrome shared across routes (`SiteHeader`, `SiteFooter`).
+- `src/components/landing/`: one file per landing-page section, plus the pieces only those sections use.
+- `src/hooks/`: React hooks, one per file, named `use-*.ts`.
+- `src/lib/`: plain helpers with no JSX (`cn`, `clamp`, `asset`, `prefersReducedMotion`, `scrollToSection`, `actionClass`).
+- `src/data/`: static content and config shared by more than one file (`sectionLinks`, `campusRollout`).
+
+Naming:
+- File and folder names are kebab-case; a file is named after its main export (`SiteHeader` → `site-header.tsx`).
+- Components are PascalCase named exports; only Next special files (`page`, `layout`) use `export default`. Landing sections end in `Section` (`StepsSection`).
+- Hooks are `useCamelCase`; constants, helpers and data are `camelCase`.
+- Import across folders with the `@/` alias; use relative `./` imports only within the same folder.
+- Add `"use client"` only to files that need state, effects or browser APIs, so presentational components stay server-renderable.
 
 ## Git workflow
 

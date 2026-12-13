@@ -8,7 +8,7 @@ import {
   SlidersHorizontalIcon,
 } from "lucide-react";
 import { useState } from "react";
-import { MovingLabel } from "@/app/sections";
+import { MovingLabel } from "@/components/common/moving-label";
 import {
   Avatar,
   AvatarBadge,

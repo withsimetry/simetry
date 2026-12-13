@@ -1,55 +1,36 @@
-import { CampusAvailability } from "./campus-availability";
-import {
-  Activities,
-  Closing,
-  Features,
-  HeroImage,
-  IdeaWash,
-  Intro,
-  Navigation,
-  PreviewActions,
-  Problem,
-  Social,
-  Steps,
-} from "./sections";
+import { ActivitiesSection } from "@/components/landing/activities-section";
+import { CampusAvailabilitySection } from "@/components/landing/campus-availability-section";
+import { ClosingSection } from "@/components/landing/closing-section";
+import { FeaturesSection } from "@/components/landing/features-section";
+import { HeroSection } from "@/components/landing/hero-section";
+import { IdeaWash } from "@/components/landing/idea-wash";
+import { IntroLoader } from "@/components/landing/intro-loader";
+import { ProblemSection } from "@/components/landing/problem-section";
+import { SocialSection } from "@/components/landing/social-section";
+import { StepsSection } from "@/components/landing/steps-section";
+import { SiteHeader } from "@/components/layout/site-header";
 
-export default function Home() {
+export default function HomePage() {
   return (
     <>
-      <Intro />
-      <Navigation />
+      <IntroLoader />
+      <SiteHeader />
       <main>
-        <section
-          className="relative isolate h-svh min-h-[550px] overflow-hidden px-[var(--gutter)] pt-[104px] pb-[var(--section-space)] text-center"
-          id="top"
-        >
-          <HeroImage />
-          <div className="mx-auto max-w-3xl">
-            <h1 className="mb-6 text-[84px] leading-[1.1] tracking-[-0.04em] text-balance max-[991px]:text-[52px] max-[767px]:mb-3 max-[767px]:text-[40px] max-[767px]:tracking-[-0.03em]">
-              Meet someone on your campus
-            </h1>
-            <p className="mx-auto mb-8 max-w-[720px]">
-              Simetry is a dating app concept for university students. Meet
-              people who get campus life, find something in common, and start
-              with a hello.
-            </p>
-            <PreviewActions />
-          </div>
-        </section>
+        <HeroSection />
         <div
           className="relative isolate overflow-hidden bg-canvas"
           id="the-idea"
         >
           <IdeaWash />
-          <Problem />
-          <Activities />
+          <ProblemSection />
+          <ActivitiesSection />
         </div>
-        <Steps />
-        <Social />
-        <Features />
-        <CampusAvailability />
+        <StepsSection />
+        <SocialSection />
+        <FeaturesSection />
+        <CampusAvailabilitySection />
       </main>
-      <Closing />
+      <ClosingSection />
     </>
   );
 }
