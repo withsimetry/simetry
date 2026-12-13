@@ -1487,7 +1487,7 @@ export function Footer() {
   return (
     <footer className="mx-auto mt-20 max-w-7xl text-left text-foreground-on-dark">
       <div className="mx-auto grid aspect-[648/320] w-[min(648px,100%)] place-items-center text-[clamp(64px,15vw,220px)] leading-none tracking-[-0.075em]">
-        Simetry
+        {/* Simetry */}
       </div>
       <div className="mt-10 flex items-center justify-between gap-4 max-[991px]:flex-col max-[991px]:items-start min-[768px]:max-[991px]:gap-4.5 max-[767px]:gap-5">
         <nav
