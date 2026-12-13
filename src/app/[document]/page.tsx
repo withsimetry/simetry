@@ -19,6 +19,10 @@ function isDocument(value: string): value is DocumentName {
   return Object.hasOwn(documents, value);
 }
 
+// These pages are only reached through plain <a> links, never a client-side
+// navigation, so there is no shared shell to keep instant.
+export const instant = false;
+
 export function generateStaticParams() {
   return Object.keys(documents).map((document) => ({ document }));
 }
