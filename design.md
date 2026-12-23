@@ -68,7 +68,7 @@ The footer links to **Privacy notice** at `/privacy`, **Community guidelines** a
 
 ### Languages
 
-The site is in English, Bahasa Indonesia and Bahasa Melayu. English keeps the plain address; the others sit under `/id` and `/ms`. A visitor without a choice gets the language their browser asks for, and the pill beside **Get the app** (a globe and `EN`, `ID` or `MS`) changes it; only that choice is remembered, in a cookie for a year. Every page names its twins for search engines, and so does the sitemap. Short words live in [dictionaries](src/i18n/dictionaries), one file per language, and the written pages in one folder per language. `pnpm check:i18n` fails when a phrase or sentence is missing or still English. The glossary is in the app's `docs/localization.md`. The bold names quoted in this document are the English ones. The phone screenshots and the share image are still in English.
+The site is in English, Bahasa Indonesia and Bahasa Melayu. English keeps the plain address; the others sit under `/id` and `/ms`. Every visitor gets English, whatever their browser or country, until they pick another; the pill beside **Get the app** (a globe and `EN`, `ID` or `MS`) changes it; only that choice is remembered, in a cookie for a year. Every page names its twins for search engines, and so does the sitemap. Short words live in [dictionaries](src/i18n/dictionaries), one file per language, and the written pages in one folder per language. `pnpm check:i18n` fails when a phrase or sentence is missing or still English. The glossary is in the app's `docs/localization.md`. The bold names quoted in this document are the English ones. The phone screenshots are still in English.
 
 ### Campus rollout
 

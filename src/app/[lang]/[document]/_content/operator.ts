@@ -19,6 +19,9 @@ export const operator = {
 
 export type OperatorField = keyof typeof operator;
 
+/** The same day for the sitemap. Change both together. */
+export const lastUpdatedOn = "2026-12-24";
+
 /** The day the pages were last changed, shown under each title. */
 export const lastUpdated = {
   en: "24 December 2026",

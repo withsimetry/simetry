@@ -490,12 +490,12 @@ export const privacy: DocumentPage = {
         <P>
           This website has no accounts or forms. It remembers in your browser’s
           session storage that you have seen the opening animation, so it does
-          not play again in the same tab. It shows the language your browser
-          asks for. If you choose a language yourself, one cookie remembers that
-          choice for a year. We set no other cookies and use no analytics or
-          advertising. Our web host may keep ordinary server logs, such as your
-          network address and browser type. The people and conversations in
-          pictures on this site are examples.
+          not play again in the same tab. It is in English unless you choose
+          another language, and then one cookie remembers that choice for a
+          year. We set no other cookies and use no analytics or advertising. Our
+          web host may keep ordinary server logs, such as your network address
+          and browser type. The people and conversations in pictures on this
+          site are examples.
         </P>
       </Section>
 

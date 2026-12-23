@@ -512,8 +512,8 @@ export const privacy: DocumentPage = {
         <P>
           Laman web ini tiada akaun atau borang. Ia mengingati dalam storan sesi
           pelayar anda bahawa anda telah melihat animasi pembukaan, supaya tidak
-          dimainkan semula dalam tab yang sama. Ia dipaparkan dalam bahasa yang
-          diminta pelayar anda. Jika anda memilih bahasa sendiri, satu kuki
+          dimainkan semula dalam tab yang sama. Ia dipaparkan dalam bahasa
+          Inggeris melainkan anda memilih bahasa lain; satu kuki kemudian
           mengingati pilihan itu selama setahun. Kami tidak menetapkan kuki lain
           dan tidak menggunakan analitik atau iklan. Penyedia hos web kami
           mungkin menyimpan log pelayan biasa, seperti alamat rangkaian dan

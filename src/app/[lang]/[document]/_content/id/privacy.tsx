@@ -503,11 +503,11 @@ export const privacy: DocumentPage = {
           Situs ini tidak punya akun atau formulir. Situs mengingat di
           penyimpanan sesi browsermu bahwa kamu sudah melihat animasi pembuka,
           supaya tidak diputar lagi di tab yang sama. Situs tampil dalam bahasa
-          yang diminta browsermu. Kalau kamu memilih bahasa sendiri, satu cookie
-          mengingat pilihan itu selama satu tahun. Kami tidak memasang cookie
-          lain dan tidak memakai analitik atau iklan. Penyedia hosting situs
-          kami mungkin menyimpan log server biasa, seperti alamat jaringan dan
-          jenis browsermu. Orang dan percakapan dalam gambar di situs ini hanya
+          Inggris kecuali kamu memilih bahasa lain; satu cookie lalu mengingat
+          pilihan itu selama satu tahun. Kami tidak memasang cookie lain dan
+          tidak memakai analitik atau iklan. Penyedia hosting situs kami mungkin
+          menyimpan log server biasa, seperti alamat jaringan dan jenis
+          browsermu. Orang dan percakapan dalam gambar di situs ini hanya
           contoh.
         </P>
       </Section>

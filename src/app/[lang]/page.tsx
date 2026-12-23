@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/common/json-ld";
 import { ActivitiesSection } from "@/components/landing/activities-section";
 import { CampusAvailabilitySection } from "@/components/landing/campus-availability-section";
 import { ClosingSection } from "@/components/landing/closing-section";
@@ -10,16 +11,33 @@ import { ProblemSection } from "@/components/landing/problem-section";
 import { SocialSection } from "@/components/landing/social-section";
 import { StepsSection } from "@/components/landing/steps-section";
 import { SiteHeader } from "@/components/layout/site-header";
-import { alternates } from "@/i18n/config";
-import { getLocale } from "@/i18n/server";
+import { getDictionary, getLocale } from "@/i18n/server";
+import { pageMetadata } from "@/lib/page-metadata";
+import { homeData } from "@/lib/structured-data";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { alternates: alternates(await getLocale(), "/") };
+  const { meta } = await getDictionary();
+  return pageMetadata({
+    locale: await getLocale(),
+    path: "/",
+    title: meta.title,
+    description: meta.description,
+    imageAlt: meta.shareImageAlt,
+  });
 }
 
-export default function HomePage() {
+export default async function HomePage() {
+  const { meta } = await getDictionary();
   return (
     <>
+      <JsonLd
+        data={homeData({
+          locale: await getLocale(),
+          path: "/",
+          title: meta.title,
+          description: meta.description,
+        })}
+      />
       <IntroLoader />
       <SiteHeader />
       <main>

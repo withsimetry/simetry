@@ -4,7 +4,8 @@ export const ms: Dictionary = {
   meta: {
     title: "Simetry — Aplikasi dating untuk kampus anda",
     description:
-      "Simetry ialah aplikasi dating untuk pelajar universiti. Sahkan kampus anda, like seseorang, dan sembang apabila dia like balik.",
+      "Simetry ialah aplikasi dating untuk pelajar di Indonesia, Singapura, Malaysia dan Australia. Sahkan kampus anda, like seseorang, sembang bila dia like balik.",
+    shareImageAlt: "Simetry: kenali seseorang di kampus anda",
   },
   language: "Bahasa",
   header: {
@@ -63,6 +64,20 @@ export const ms: Dictionary = {
       writing: "Tukar idea penulisan",
       call: "Telefon selepas kelas",
       market: "Ronda bazar kampus",
+    },
+    alts: {
+      readingLists: "Pelajar membaca bersama di tangga perpustakaan.",
+      library: "Seorang pelajar memegang buku di celah rak perpustakaan.",
+      cafe: "Seorang pelajar dengan kopi ais di meja kafe.",
+      playlist:
+        "Seorang pelajar memakai fon kepala sambil menulis dalam buku nota.",
+      studyBreak: "Seorang pelajar duduk di taman kampus yang hijau.",
+      note: "Seorang pelajar menulis nota dengan pensel merah.",
+      yoga: "Seorang pelajar berlatih yoga di luar.",
+      recCentre: "Seorang pelajar melompat memukul bulu tangkis.",
+      writing: "Dua sahabat mengintai dari sebalik buku mereka.",
+      call: "Seorang pelajar tersenyum sambil bercakap di telefon.",
+      market: "Pasar terbuka yang meriah dengan gerai makanan dan kraf.",
     },
     when: {
       tuesday: "Sel 10.00",
@@ -179,6 +194,7 @@ export const ms: Dictionary = {
     choose: "Pilih negara",
     inCountry: "Universiti di {name}",
     allUniversities: "Semua universiti",
+    logoAlt: "Logo {name}",
     countries: {
       ID: "Indonesia",
       SG: "Singapura",
@@ -188,6 +204,7 @@ export const ms: Dictionary = {
   },
   match: {
     title: "Maya like anda.",
+    cardAlt: "Maya, contoh profil: pelajar Psikologi di Universitas Indonesia.",
     body: "Leret kadnya ke kanan untuk like balik.",
     like: "Like",
     pass: "Langkau",
@@ -199,6 +216,11 @@ export const ms: Dictionary = {
     sayHello: "Tegur dia",
     keepLooking: "Terus melihat",
     yourPhoto: "Gambar anda di sini",
+  },
+  notFound: {
+    title: "Halaman tidak dijumpai",
+    body: "Halaman ini sudah berpindah atau memang tidak wujud.",
+    home: "Ke halaman utama",
   },
   documents: {
     pages: {

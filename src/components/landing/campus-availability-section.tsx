@@ -257,8 +257,9 @@ export function CampusAvailabilitySection() {
                             width={160}
                             height={64}
                             className="block h-full w-full object-contain"
-                            alt=""
-                            unoptimized
+                            // The button's label names it for screen
+                            // readers; this is for image search.
+                            alt={fill(words.logoAlt, { name })}
                           />
                         ) : (
                           <span className="text-base font-medium">{short}</span>

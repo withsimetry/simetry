@@ -5,7 +5,8 @@ export const en = {
   meta: {
     title: "Simetry — The dating app for your campus",
     description:
-      "Simetry is a dating app for university students. Verify your campus, like someone, and chat when they like you back.",
+      "Simetry is a dating app for students in Indonesia, Singapore, Malaysia and Australia. Verify your campus, like someone, and chat when they like you back.",
+    shareImageAlt: "Simetry: meet someone on your campus",
   },
   language: "Language",
   header: {
@@ -66,6 +67,19 @@ export const en = {
       writing: "Trade writing prompts",
       call: "Call after class",
       market: "Browse a campus market",
+    },
+    alts: {
+      readingLists: "Students reading together on the library steps.",
+      library: "A student holding a book between library shelves.",
+      cafe: "A student with an iced coffee at a café table.",
+      playlist: "A student in headphones writing in a notebook.",
+      studyBreak: "A student sitting in a green campus garden.",
+      note: "A student writing a note with a red pencil.",
+      yoga: "A student practising yoga outdoors.",
+      recCentre: "A student jumping to hit a badminton shuttle.",
+      writing: "Two friends peeking out from behind their books.",
+      call: "A student smiling while talking on the phone.",
+      market: "A busy outdoor market with food and craft stalls.",
     },
     when: {
       tuesday: "Tue 10:00",
@@ -182,6 +196,7 @@ export const en = {
     choose: "Choose a country",
     inCountry: "Universities in {name}",
     allUniversities: "All universities",
+    logoAlt: "{name} logo",
     countries: {
       ID: "Indonesia",
       SG: "Singapore",
@@ -191,6 +206,8 @@ export const en = {
   },
   match: {
     title: "Maya liked you.",
+    cardAlt:
+      "Maya, a sample profile: a Psychology student at Universitas Indonesia.",
     body: "Swipe her card right to like her back.",
     like: "Like",
     pass: "Pass",
@@ -202,6 +219,11 @@ export const en = {
     sayHello: "Say hello",
     keepLooking: "Keep looking",
     yourPhoto: "Your photo here",
+  },
+  notFound: {
+    title: "Page not found",
+    body: "This page has moved or never existed.",
+    home: "Go to the home page",
   },
   documents: {
     pages: {

@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/common/json-ld";
+import { DocumentHeader } from "@/components/layout/document-header";
 import { SiteFooter } from "@/components/layout/site-footer";
-import { alternates } from "@/i18n/config";
-import { getLocale } from "@/i18n/server";
+import { getDictionary, getLocale } from "@/i18n/server";
+import { pageMetadata } from "@/lib/page-metadata";
+import { documentData } from "@/lib/structured-data";
 import { card } from "./_components/blocks";
 import { DocumentContents } from "./_components/document-contents";
-import { DocumentHeader } from "./_components/document-header";
 import { documents } from "./_content";
 import { type DocumentName, documentNames } from "./_content/names";
 
@@ -28,11 +30,14 @@ export async function generateMetadata({
   if (!isDocument(document)) notFound();
   const locale = await getLocale();
   const { title, description } = documents[locale][document];
-  return {
+  const { meta } = await getDictionary();
+  return pageMetadata({
+    locale,
+    path: `/${document}`,
     title: `${title}: Simetry`,
     description,
-    alternates: alternates(locale, `/${document}`),
-  };
+    imageAlt: meta.shareImageAlt,
+  });
 }
 
 export default async function Page({
@@ -40,13 +45,24 @@ export default async function Page({
 }: PageProps<"/[lang]/[document]">) {
   const { document } = await params;
   if (!isDocument(document)) notFound();
-  const { title, lead, status, top, contents, body } =
-    documents[await getLocale()][document];
+  const locale = await getLocale();
+  const { documents: words } = await getDictionary();
+  const { title, description, lead, status, top, contents, body } =
+    documents[locale][document];
   const hasContents = contents.length > 0;
 
   return (
     <>
-      <DocumentHeader current={document} />
+      <JsonLd
+        data={documentData({
+          locale,
+          path: `/${document}`,
+          title,
+          description,
+          crumb: words.pages[document],
+        })}
+      />
+      <DocumentHeader locale={locale} current={document} />
       <main className="mx-auto max-w-[calc(1280px+2*var(--gutter))] px-[var(--gutter)] pt-[var(--section-space)] pb-[var(--section-space)] max-[767px]:pt-10">
         <div className="max-w-3xl">
           <h1 className="m-0 text-[length:var(--headline)] leading-[1.08] tracking-[-0.03em] max-[767px]:text-[34px]">

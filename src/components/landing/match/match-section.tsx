@@ -65,7 +65,7 @@ export function MatchSection() {
         <img
           className="size-full object-cover"
           src="/good-times/step-maya.webp"
-          alt="Maya"
+          alt={words.cardAlt}
           draggable={false}
         />
         <span className="absolute inset-x-0 bottom-0 flex items-center gap-3 bg-linear-to-t from-black/75 to-transparent px-4 pt-16 pb-4 text-left text-foreground-on-dark">

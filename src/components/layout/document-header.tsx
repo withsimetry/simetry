@@ -1,13 +1,26 @@
+import {
+  type DocumentName,
+  documentNames,
+} from "@/app/[lang]/[document]/_content/names";
 import { BrandLogo } from "@/components/common/brand-logo";
 import { LanguagePicker } from "@/components/common/language-picker";
-import { localePath } from "@/i18n/config";
-import { getDictionary, getLocale } from "@/i18n/server";
+import { type Locale, localePath } from "@/i18n/config";
+import { dictionaries } from "@/i18n/dictionaries";
 import { actionClass } from "@/lib/action-class";
-import { type DocumentName, documentNames } from "../_content/names";
 
-export async function DocumentHeader({ current }: { current: DocumentName }) {
-  const locale = await getLocale();
-  const { documents, header } = await getDictionary();
+/**
+ * The header of the written pages and the 404. It takes the language as a prop,
+ * because the 404 has no `[lang]` to read it from. Without `current`, no tab is
+ * marked and switching language goes home.
+ */
+export function DocumentHeader({
+  locale,
+  current,
+}: {
+  locale: Locale;
+  current?: DocumentName;
+}) {
+  const { documents, header } = dictionaries[locale];
   return (
     <header className="px-[var(--gutter)] pt-4">
       <div className="relative mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-y-4">
@@ -34,7 +47,7 @@ export async function DocumentHeader({ current }: { current: DocumentName }) {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <LanguagePicker to={`/${current}`} />
+          <LanguagePicker to={current ? `/${current}` : "/"} />
           <a
             href={localePath(locale, "/#bottom")}
             className={actionClass({ small: true })}

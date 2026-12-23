@@ -1,15 +1,32 @@
 import { type NextRequest, NextResponse } from "next/server";
+import { documentNames } from "@/app/[lang]/[document]/_content/names";
 import {
   defaultLocale,
   isLocale,
+  type Locale,
   languageCookie,
-  preferredLocale,
+  languageHeader,
 } from "@/i18n/config";
 
+// Every page there is, without its language. A new page goes here too.
+const pages = new Set<string>(["", "design-system", ...documentNames]);
+const isPage = (segments: string[]) => pages.has(segments.join("/"));
+
+// No route matches this, so Next answers with a real 404 (`global-not-found`).
+// Its own `notFound()` would answer 200, because the page streams. That page
+// has no `[lang]`, so the language goes with the request.
+function missing(request: NextRequest, locale: Locale) {
+  const url = request.nextUrl.clone();
+  url.pathname = "/_/missing/page";
+  const headers = new Headers(request.headers);
+  headers.set(languageHeader, locale);
+  return NextResponse.rewrite(url, { request: { headers } });
+}
+
 /**
- * Picks the language of a plain address: the visitor's own choice, else the
- * browser's. `/id` and `/ms` are served as they are, so a shared link and a
- * search engine always get the language in the address.
+ * A plain address is in English, whatever the browser speaks, unless the
+ * visitor picked another language. `/id` and `/ms` are served as they are, so a
+ * shared link and a search engine always get the language in the address.
  */
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -26,18 +43,21 @@ export function proxy(request: NextRequest) {
     });
     return response;
   }
-  if (isLocale(first)) return;
+  if (isLocale(first)) {
+    if (isPage(pathname.split("/").slice(2).filter(Boolean))) return;
+    return missing(request, first);
+  }
 
   const chosen = request.cookies.get(languageCookie)?.value;
-  const locale = isLocale(chosen)
-    ? chosen
-    : preferredLocale(request.headers.get("accept-language"));
+  const locale = isLocale(chosen) ? chosen : defaultLocale;
+  if (!isPage(pathname.split("/").filter(Boolean)))
+    return missing(request, locale);
   url.pathname = `/${locale}${pathname === "/" ? "" : pathname}`;
   const response =
     locale === defaultLocale
       ? NextResponse.rewrite(url)
       : NextResponse.redirect(url);
-  response.headers.set("Vary", "Accept-Language, Cookie");
+  response.headers.set("Vary", "Cookie");
   return response;
 }
 

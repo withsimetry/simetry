@@ -166,6 +166,7 @@ export function ActivitiesSection() {
                 className="absolute inset-0 h-full w-full"
                 imgClassName="block h-full w-full object-cover"
                 file={`${file}.webp`}
+                alt={words.alts[title]}
               />
               <span className="absolute top-4 left-4 z-[2] rounded-full bg-surface px-3.5 py-1.5 text-sm text-foreground">
                 {words.when[when]}

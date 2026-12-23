@@ -83,12 +83,14 @@ function ProblemHeadline({ rotation }: { rotation: number }) {
         ref={slot}
         data-word-shift
       >
-        <span className="invisible whitespace-nowrap" aria-hidden="true">
-          {problemWords[0]}
-        </span>
+        <span
+          className="invisible whitespace-nowrap before:content-[attr(data-word)]"
+          data-word={problemWords[0]}
+          aria-hidden="true"
+        />
         {problemWords.map((word, index) => (
           <span
-            className="invisible absolute top-0 left-0 w-max whitespace-nowrap data-[state]:visible data-[state=entering]:animate-[problem-word-in_600ms_var(--word-in)_both] data-[state=leaving]:animate-[problem-word-out_600ms_var(--word-out)_both]"
+            className="invisible absolute top-0 left-0 w-max whitespace-nowrap before:content-[attr(data-word)] data-[state]:visible data-[state=entering]:animate-[problem-word-in_600ms_var(--word-in)_both] data-[state=leaving]:animate-[problem-word-out_600ms_var(--word-out)_both]"
             data-state={
               index === current
                 ? rotation === 0
@@ -102,9 +104,12 @@ function ProblemHeadline({ rotation }: { rotation: number }) {
               words.current[index] = element;
             }}
             aria-hidden={index !== current}
+            // Only the first place is written into the heading. The others
+            // are drawn by CSS, so search engines read one sentence.
+            data-word={index === 0 ? undefined : word}
             key={word}
           >
-            {word}
+            {index === 0 ? word : null}
           </span>
         ))}
       </span>{" "}
@@ -158,14 +163,21 @@ export function ProblemSection() {
       );
       const amount = isMobile || prefersReducedMotion() ? 0 : progress;
       const interpolate = (a: number, b: number) => a + (b - a) * amount;
-      const media = video.current.style;
-      media.left = `${interpolate(start.left, end.left) - origin.left}px`;
       const height = interpolate(start.height, end.height);
       const centered =
         (innerHeight - height) / 2 + Math.min(0, origin.top + innerHeight);
-      media.top = `${(amount > 0 ? centered : start.top) - origin.top}px`;
-      media.width = `${interpolate(start.width, end.width)}px`;
-      media.height = `${height}px`;
+      const left = interpolate(start.left, end.left) - origin.left;
+      const top = (amount > 0 ? centered : start.top) - origin.top;
+      // From 768px the box keeps the large size and is scaled and moved, both
+      // shaped alike. Changing its size on each frame counts as the page
+      // jumping (layout shift), which search ranking measures.
+      const box = isMobile || !end.width ? start : end;
+      const scale = interpolate(start.width, end.width) / box.width;
+      const media = video.current.style;
+      media.width = `${box.width}px`;
+      media.height = `${box.height}px`;
+      media.transform = `translate(${left}px, ${top}px) scale(${scale})`;
+      media.setProperty("--scale", `${scale}`);
     };
     const schedule = () => {
       cancelAnimationFrame(frame);
@@ -198,7 +210,8 @@ export function ProblemSection() {
         ref={large}
       />
       <div
-        className="absolute overflow-hidden rounded-4xl max-[767px]:rounded-3xl"
+        // The radius is divided by the scale, so the corners stay the same.
+        className="absolute top-0 left-0 size-0 origin-top-left overflow-hidden rounded-[calc(var(--radius-4xl)/var(--scale,1))] max-[767px]:rounded-3xl"
         ref={video}
       >
         <BackgroundVideo

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { clamp } from "@/lib/math";
 import { prefersReducedMotion } from "@/lib/motion";
@@ -174,11 +175,15 @@ export function CampusLogos() {
                 } as CSSProperties
               }
             >
-              {/* biome-ignore lint/performance/noImgElement: Small decorative logos, already sized for the site. */}
-              <img
+              {/* Decoration: it loads at once but after what is read. */}
+              <Image
                 className={`size-full object-contain [scale:calc(1+var(--near,0)*0.35)] ${depth < 3 ? "[filter:blur(calc((1-var(--near,0))*(3-var(--depth))*0.8px))] [opacity:calc(0.4+var(--depth)*0.2+var(--near,0))]" : ""}`}
                 src={`/campuses/${name}.png`}
+                width={200}
+                height={200}
                 alt=""
+                loading="eager"
+                fetchPriority="low"
                 draggable={false}
               />
             </span>

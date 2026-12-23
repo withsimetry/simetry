@@ -4,7 +4,8 @@ export const id: Dictionary = {
   meta: {
     title: "Simetry — Aplikasi kencan untuk kampusmu",
     description:
-      "Simetry adalah aplikasi kencan untuk mahasiswa. Verifikasi kampusmu, like seseorang, dan chat kalau dia like balik.",
+      "Simetry adalah aplikasi kencan untuk mahasiswa di Indonesia, Singapura, Malaysia, dan Australia. Verifikasi kampusmu, like seseorang, chat kalau dia like balik.",
+    shareImageAlt: "Simetry: temukan seseorang di kampusmu",
   },
   language: "Bahasa",
   header: {
@@ -63,6 +64,20 @@ export const id: Dictionary = {
       writing: "Tukaran ide tulisan",
       call: "Teleponan habis kelas",
       market: "Jalan-jalan di bazar kampus",
+    },
+    alts: {
+      readingLists: "Mahasiswa membaca bareng di tangga perpustakaan.",
+      library: "Mahasiswi memegang buku di antara rak perpustakaan.",
+      cafe: "Mahasiswi dengan es kopi di meja kafe.",
+      playlist: "Mahasiswi memakai headphone sambil menulis di buku catatan.",
+      studyBreak: "Mahasiswi duduk di taman kampus yang hijau.",
+      note: "Mahasiswi menulis catatan dengan pensil merah.",
+      yoga: "Mahasiswi berlatih yoga di luar ruangan.",
+      recCentre: "Mahasiswa melompat memukul kok bulu tangkis.",
+      writing: "Dua teman mengintip dari balik buku mereka.",
+      call: "Mahasiswi tersenyum sambil teleponan.",
+      market:
+        "Bazar luar ruangan yang ramai dengan stan makanan dan kerajinan.",
     },
     when: {
       tuesday: "Sel 10.00",
@@ -179,6 +194,7 @@ export const id: Dictionary = {
     choose: "Pilih negara",
     inCountry: "Kampus di {name}",
     allUniversities: "Semua kampus",
+    logoAlt: "Logo {name}",
     countries: {
       ID: "Indonesia",
       SG: "Singapura",
@@ -188,6 +204,8 @@ export const id: Dictionary = {
   },
   match: {
     title: "Maya like kamu.",
+    cardAlt:
+      "Maya, contoh profil: mahasiswi Psikologi di Universitas Indonesia.",
     body: "Geser kartunya ke kanan untuk like balik.",
     like: "Like",
     pass: "Lewati",
@@ -199,6 +217,11 @@ export const id: Dictionary = {
     sayHello: "Sapa dulu",
     keepLooking: "Lanjut lihat",
     yourPhoto: "Fotomu di sini",
+  },
+  notFound: {
+    title: "Halaman tidak ditemukan",
+    body: "Halaman ini sudah pindah atau memang tidak ada.",
+    home: "Ke halaman utama",
   },
   documents: {
     pages: {

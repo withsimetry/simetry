@@ -20,6 +20,9 @@ export const regionTags: Record<Locale, string> = {
   ms: "ms-MY",
 };
 
+/** Tells the 404 page its language; set by the proxy. */
+export const languageHeader = "x-language";
+
 /** Remembers the language a visitor picked. */
 export const languageCookie = "lang";
 
@@ -45,25 +48,4 @@ export function alternates(locale: Locale, path: string) {
       "x-default": path,
     },
   };
-}
-
-/** The first of the browser's languages the site has, else English. */
-export function preferredLocale(acceptLanguage: string | null): Locale {
-  const ranked = (acceptLanguage ?? "")
-    .split(",")
-    .map((entry) => {
-      const [tag, ...parameters] = entry.trim().split(";");
-      const quality = parameters
-        .map((parameter) => parameter.trim())
-        .find((parameter) => parameter.startsWith("q="));
-      const code = tag.split("-")[0].toLowerCase();
-      return {
-        // Some browsers still send Indonesian by its old code.
-        code: code === "in" ? "id" : code,
-        quality: quality ? Number(quality.slice(2)) : 1,
-      };
-    })
-    .filter(({ quality }) => quality > 0)
-    .sort((a, b) => b.quality - a.quality);
-  return ranked.map(({ code }) => code).find(isLocale) ?? defaultLocale;
 }
