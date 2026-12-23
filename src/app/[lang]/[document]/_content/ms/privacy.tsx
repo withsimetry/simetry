@@ -1,0 +1,540 @@
+import {
+  A,
+  Fill,
+  H3,
+  Highlights,
+  List,
+  Note,
+  P,
+  Section,
+  Table,
+} from "../../_components/blocks";
+import { lastUpdated } from "../operator";
+import type { DocumentPage } from "../types";
+
+export const privacy: DocumentPage = {
+  title: "Notis privasi",
+  description:
+    "Apa yang Simetry kumpulkan, siapa yang boleh melihatnya, berapa lama disimpan dan pilihan yang anda ada.",
+  lead: "Aplikasi dating menyimpan perkara peribadi tentang anda. Notis ini menerangkan apa yang Simetry kumpulkan, siapa yang boleh melihatnya, berapa lama kami menyimpannya dan apa yang anda boleh buat.",
+  status: (
+    <>
+      Kemas kini terakhir {lastUpdated.ms}. Simetry belum dilancarkan; notis ini
+      berkuat kuasa apabila app dibuka. Halaman ini ialah terjemahan{" "}
+      <A href="/en/privacy">versi bahasa Inggeris</A>.
+    </>
+  ),
+  top: (
+    <Highlights
+      items={[
+        {
+          title: "E-mel anda kekal sulit",
+          body: "Ahli lain tidak pernah nampak alamat e-mel log masuk atau e-mel universiti anda.",
+        },
+        {
+          title: "Tarikh lahir anda tidak disimpan",
+          body: "Kami menggunakannya sekali untuk menyemak anda berumur 18 tahun ke atas, kemudian membuangnya.",
+        },
+        {
+          title: "Tiada iklan atau penjejak",
+          body: "App dan laman ini tiada alat pengiklanan atau analitik, dan kami tidak menjual maklumat anda.",
+        },
+        {
+          title: "Sesetengah jawapan hanya untuk anda",
+          body: "Agama, pandangan politik dan siapa yang anda mahu kenali tidak pernah dipaparkan pada profil anda.",
+        },
+        {
+          title: "Sembang tidak disulitkan hujung ke hujung",
+          body: "Mesej dihantar melalui sambungan yang disulitkan dan disimpan pada pelayan kami.",
+        },
+        {
+          title: "Anda boleh memadam semuanya",
+          body: (
+            <>
+              Padam akaun anda dalam app. Beberapa rekod keselamatan disimpan
+              selama dua tahun.{" "}
+              <A href="#retention">Lihat apa yang disimpan.</A>
+            </>
+          ),
+        },
+      ]}
+    />
+  ),
+  contents: [
+    ["who", "Siapa kami"],
+    ["collect", "Apa yang kami kumpul"],
+    ["sensitive", "Maklumat sensitif"],
+    ["use", "Sebab kami menggunakannya"],
+    ["visibility", "Siapa boleh melihat"],
+    ["moderation", "Laporan dan moderasi"],
+    ["sharing", "Pihak lain yang menerima"],
+    ["transfers", "Tempat penyimpanan"],
+    ["retention", "Tempoh penyimpanan"],
+    ["rights", "Pilihan dan hak anda"],
+    ["countries", "Negara anda"],
+    ["security", "Keselamatan"],
+    ["age", "Umur"],
+    ["website", "Laman web ini"],
+    ["changes", "Perubahan dan hubungan"],
+  ],
+  body: (
+    <>
+      <Section id="who" title="Siapa kami">
+        <P>
+          Simetry ialah aplikasi dating untuk pelajar universiti di Indonesia,
+          Singapura, Malaysia dan Australia. Ia dikendalikan oleh{" "}
+          <Fill field="company" />, <Fill field="address" /> (“Simetry”,
+          “kami”). Kami menentukan bagaimana data peribadi anda digunakan dan
+          bertanggungjawab ke atasnya.
+        </P>
+        <P>
+          Notis ini meliputi aplikasi mudah alih Simetry dan laman web ini.
+          Untuk soalan privasi, e-mel <Fill field="privacyEmail" />. Pegawai
+          perlindungan data kami ialah <Fill field="dpo" />.
+        </P>
+      </Section>
+
+      <Section id="collect" title="Apa yang kami kumpul">
+        <H3>Apa yang anda berikan kepada kami</H3>
+        <Table
+          columns={["Maklumat", "Kandungannya"]}
+          rows={[
+            [
+              "Log masuk",
+              "Alamat e-mel anda. Jika anda memilih Google atau Apple, pengecam yang mereka berikan untuk akaun anda dan alamat e-mel yang mereka kongsikan. Rekod bahawa anda menerima garis panduan komuniti.",
+            ],
+            [
+              "Pengesahan pelajar",
+              "Alamat e-mel universiti anda, yang memberitahu kami universiti anda.",
+            ],
+            [
+              "Semakan umur",
+              "Tarikh lahir anda, disemak apabila anda membuat akaun. Kami tidak menyimpan tarikh itu.",
+            ],
+            [
+              "Profil",
+              "Nama pertama, gambar, jantina, fakulti, apa yang anda cari, bio, jawapan prompt, minat, isu yang diambil berat, kualiti, bahasa, ketinggian, pekerjaan, pendidikan, kampung halaman, senaman, minum, merokok, rancangan keluarga, anak dan zodiak. Banyak daripadanya adalah pilihan.",
+            ],
+            [
+              "Jawapan peribadi",
+              "Siapa yang anda mahu kenali, sama ada anda menggunakan Date, agama anda dan pandangan politik anda.",
+            ],
+            [
+              "Sembang",
+              "Mesej, gambar dan video yang anda hantar, serta bila anda membaca sesuatu perbualan.",
+            ],
+            [
+              "Rancangan Friends",
+              "Tajuk, butiran, tempat yang anda taip, tarikh, gambar muka dan sasaran sesuatu rancangan, serta permintaan sertai berserta nota.",
+            ],
+            [
+              "Permintaan universiti",
+              "Jika universiti anda tiada, nama dan domain e-melnya (bahagian selepas @).",
+            ],
+          ]}
+        />
+        <H3>Apa yang terhasil semasa anda menggunakan Simetry</H3>
+        <Table
+          columns={["Maklumat", "Kandungannya"]}
+          rows={[
+            [
+              "Aktiviti",
+              "Like, langkauan, match, gambar mana yang dipaparkan dahulu semasa seseorang membuat keputusan, penapis dan tetapan keterlihatan anda.",
+            ],
+            [
+              "Keselamatan",
+              "Orang yang anda sekat, laporan yang anda buat dan laporan tentang anda.",
+            ],
+            [
+              "Keahlian",
+              "Untuk Plus dan Prime: nombor transaksi gedung, produk dan bila ia tamat. Apple mengurus pembayaran; kami tidak menerima butiran kad anda.",
+            ],
+            [
+              "Teknikal",
+              "Sesi log masuk, dan alamat rangkaian (IP) anda semasa kami menggunakannya untuk mengehadkan permintaan berulang. Log aplikasi kami tidak merekod kandungan mesej, alamat e-mel atau apa yang anda hantar dalam permintaan.",
+            ],
+          ]}
+        />
+        <P>
+          App hanya meminta gambar dan video yang anda pilih. Ia tidak meminta
+          lokasi, kenalan, kamera atau mikrofon anda, dan buat masa ini tidak
+          menghantar pemberitahuan tolak. Jika itu berubah, kami akan meminta
+          kebenaran anda dan mengemas kini notis ini dahulu.
+        </P>
+        <P>
+          Kami membuang butiran lokasi dan peranti daripada gambar yang anda
+          muat naik. Untuk video, kami membuang medan lokasi dan peranti yang
+          biasa, tetapi sebahagian data yang dirakam di dalam video itu mungkin
+          kekal.
+        </P>
+      </Section>
+
+      <Section id="sensitive" title="Maklumat sensitif">
+        <P>
+          Sebahagian perkara yang anda beritahu kami amat sensitif. Jantina anda
+          bersama dengan siapa yang anda mahu kenali boleh mendedahkan orientasi
+          seksual anda. Agama dan pandangan politik dilindungi undang-undang di
+          beberapa negara yang kami khidmati. Sesetengah jawapan profil, seperti
+          isu yang anda ambil berat, juga boleh membayangkan kepercayaan anda.
+        </P>
+        <P>
+          Kami menerimanya hanya kerana anda memilih jawapan anda dalam app, dan
+          kami menyimpannya berdasarkan persetujuan anda. Untuk agama dan
+          pandangan politik anda boleh pilih “Tidak mahu nyatakan”. Kedua-dua
+          jawapan itu hanya dilihat oleh anda, dan tidak digunakan untuk
+          pemadanan atau penapis.
+        </P>
+        <P>
+          Anda boleh menukar jawapan pada bila-bila masa dalam profil, atau
+          menarik balik persetujuan dengan menghantar e-mel kepada kami atau
+          memadam akaun anda. Tanpa jantina anda dan siapa yang anda mahu
+          kenali, kami tidak boleh menawarkan Date.
+        </P>
+      </Section>
+
+      <Section id="use" title="Sebab kami menggunakannya">
+        <Table
+          columns={["Tujuan", "Maklumat yang digunakan", "Asas undang-undang"]}
+          rows={[
+            [
+              "Mengendalikan akaun anda",
+              "Log masuk, pengesahan pelajar, semakan umur",
+              "Menyediakan perkhidmatan yang anda minta; kewajipan undang-undang untuk menghalang mereka bawah 18 tahun",
+            ],
+            [
+              "Date, sembang dan rancangan",
+              "Profil, jawapan peribadi, aktiviti, sembang, rancangan",
+              "Menyediakan perkhidmatan yang anda minta; persetujuan anda untuk maklumat sensitif",
+            ],
+            [
+              "Menjaga keselamatan ahli",
+              "Laporan, sekatan, had permintaan, keputusan moderasi",
+              "Kepentingan sah kami dan ahli lain terhadap keselamatan, serta kewajipan undang-undang",
+            ],
+            [
+              "Keahlian",
+              "Rekod pembelian",
+              "Menyediakan apa yang anda beli; kewajipan undang-undang",
+            ],
+            [
+              "Membuka universiti baharu",
+              "Permintaan universiti",
+              "Persetujuan anda semasa menghantar permintaan",
+            ],
+            [
+              "Menjawab anda dan mematuhi undang-undang",
+              "Apa-apa yang berkaitan permintaan anda atau perintah yang sah",
+              "Kewajipan undang-undang",
+            ],
+          ]}
+        />
+        <P>
+          Kami tidak menggunakan maklumat anda untuk pengiklanan, dan kami tidak
+          membuat keputusan automatik tentang anda yang mempunyai kesan
+          undang-undang atau kesan seserius itu.
+        </P>
+      </Section>
+
+      <Section id="visibility" title="Siapa boleh melihat">
+        <H3>Orang dalam Date</H3>
+        <P>
+          Apabila profil anda kelihatan, pelajar di mana-mana universiti di
+          Simetry boleh melihatnya, bukan hanya pelajar di universiti anda,
+          selagi pilihan anda berdua sepadan dua hala. Mereka melihat nama
+          pertama, gambar, universiti, fakulti dan butiran profil yang anda
+          tambah. Mereka tidak melihat alamat e-mel anda, siapa yang anda mahu
+          kenali, sama ada anda menggunakan Date, agama atau pandangan politik
+          anda.
+        </P>
+        <H3>Like</H3>
+        <P>
+          Ahli Plus dan Prime boleh melihat profil orang yang menyukai mereka.
+          Ahli percuma melihat bilangannya, gambar yang sangat kabur dan
+          universiti orang itu. Ahli Prime juga melihat jumlah tentang profil
+          mereka sendiri, seperti like bagi setiap gambar dan dari universiti
+          mana like datang. Sesebuah universiti hanya dinamakan selepas ia
+          menyumbang sekurang-kurangnya tiga like.
+        </P>
+        <H3>Match anda</H3>
+        <P>
+          Match boleh bersembang dengan anda, melihat bila anda membaca mesej
+          mereka dan terus melihat profil anda walaupun anda menyembunyikannya
+          atau mematikan Date. Daripada skrin match, sesiapa antara anda boleh
+          berkongsi gambar yang menunjukkan kedua-dua nama pertama, gambar utama
+          dan lambang universiti.
+        </P>
+        <H3>Rancangan Friends</H3>
+        <P>
+          Orang yang dibenarkan melihat sesuatu rancangan boleh melihat nama
+          pertama, gambar utama, universiti, fakulti dan bio hos serta orang di
+          dalamnya, termasuk mereka yang tidak menggunakan Date. Ahli sembang
+          kumpulan rancangan melihat apa yang anda tulis di situ.
+        </P>
+        <H3>Kawalan anda</H3>
+        <List
+          items={[
+            "Matikan “Paparkan saya di Date” supaya tidak lagi muncul kepada orang baharu. Rancangan yang anda anjurkan kekal kelihatan.",
+            "Ahli Prime boleh menghidupkan mod inkognito supaya hanya muncul kepada orang yang mereka sudah like.",
+            "Sekat seseorang supaya anda berdua tidak nampak satu sama lain lagi. Dia tidak diberitahu.",
+          ]}
+        />
+        <Note>
+          Sesiapa yang boleh melihat sesuatu boleh mengambil tangkapan skrinnya.
+          Kongsi hanya apa yang anda rela disimpan orang lain.
+        </Note>
+      </Section>
+
+      <Section id="moderation" title="Laporan dan moderasi">
+        <P>
+          Sesuatu laporan mengandungi sebab yang anda pilih serta nombor akaun
+          dalaman anda dan orang yang dilaporkan. Ia tidak termasuk mesej atau
+          gambar anda. Orang itu tidak diberitahu siapa yang melaporkannya.
+          Moderator yang diberi kuasa boleh menolak laporan, menyembunyikan
+          profil daripada Date atau menggantung akaun.
+        </P>
+        <P>
+          Alat moderasi kami tidak memaparkan mesej peribadi. Mesej tidak
+          disulitkan hujung ke hujung, jadi orang yang menjalankan sistem kami
+          secara teknikal boleh mencapainya; kami hanya membenarkannya apabila
+          perlu untuk memastikan perkhidmatan berfungsi dan selamat, atau
+          apabila dikehendaki undang-undang. Kami tidak mengimbas gambar atau
+          mesej secara automatik.
+        </P>
+      </Section>
+
+      <Section id="sharing" title="Pihak lain yang menerima">
+        <P>
+          Kami tidak menjual atau menyewakan maklumat anda. Selain ahli yang
+          diterangkan di atas, pihak berikut menerima sebahagiannya:
+        </P>
+        <Table
+          columns={["Siapa", "Untuk apa"]}
+          rows={[
+            [
+              "Pengehosan",
+              <>
+                <Fill field="hosting" />, yang menjalankan pelayan dan pangkalan
+                data kami.
+              </>,
+            ],
+            [
+              "Storan gambar",
+              <>
+                <Fill field="storage" />, yang menyimpan gambar profil.
+              </>,
+            ],
+            [
+              "Penghantaran e-mel",
+              <>
+                <Fill field="mailer" />, yang menghantar kod log masuk dan
+                pengesahan anda.
+              </>,
+            ],
+            [
+              "Apple",
+              "Log masuk dengan Apple, jika anda menggunakannya, dan pembelian melalui App Store.",
+            ],
+            ["Google", "Log masuk dengan Google, jika anda menggunakannya."],
+            [
+              "Pihak berkuasa",
+              "Polis, mahkamah atau pengawal selia, apabila dikehendaki undang-undang atau untuk melindungi seseorang daripada bahaya serius.",
+            ],
+          ]}
+        />
+        <P>
+          Apple dan Google mengendalikan maklumat di bawah notis privasi mereka
+          sendiri. Jika Simetry digabungkan atau dijual, kami akan memberitahu
+          anda sebelum maklumat anda tertakluk kepada notis yang lain.
+        </P>
+      </Section>
+
+      <Section id="transfers" title="Tempat penyimpanan">
+        <P>
+          Pelayan kami disediakan oleh <Fill field="hosting" />. Kerana kami
+          berkhidmat untuk pelajar di empat negara, maklumat anda berkemungkinan
+          disimpan atau dikendalikan di luar negara tempat anda tinggal. Kami
+          menghantarnya ke luar negara hanya apabila destinasi melindunginya
+          pada tahap yang setanding, apabila kontrak atau perlindungan lain
+          mewajibkannya, atau dengan persetujuan anda, sebagaimana dikehendaki
+          undang-undang negara anda.
+        </P>
+      </Section>
+
+      <Section id="retention" title="Tempoh penyimpanan">
+        <Table
+          columns={["Maklumat", "Disimpan"]}
+          rows={[
+            ["Kod log masuk", "10 minit."],
+            ["Kiraan permintaan kod", "Satu hari."],
+            ["Sesi log masuk", "Tujuh hari, atau sehingga anda log keluar."],
+            [
+              "Profil, gambar dan tetapan",
+              "Sehingga anda menukar atau membuangnya, atau memadam akaun anda.",
+            ],
+            ["Like, langkauan dan match", "Sehingga anda memadam akaun anda."],
+            [
+              "Rancangan Friends",
+              "Sehingga hos memadam akaunnya, termasuk rancangan yang sudah tamat atau dibatalkan. Gambar muka rancangan yang dibatalkan dibuang.",
+            ],
+            [
+              "Sembang",
+              "Sehingga anda atau orang itu memadam akaun. Unmatch atau menyekat membuang sembang daripada kedua-dua skrin tetapi tidak daripada pelayan kami. Anda belum boleh memadam mesej satu demi satu.",
+            ],
+            ["Laporan tentang akaun aktif", "Selagi akaun itu wujud."],
+            [
+              "Sandaran",
+              <>
+                <Fill field="backups" />.
+              </>,
+            ],
+          ]}
+        />
+        <H3>Apabila anda memadam akaun</H3>
+        <P>
+          Alamat log masuk dan universiti anda, pautan Google atau Apple,
+          profil, gambar, like, langkauan, match, sembang, mesej yang anda
+          hantar dalam sembang kumpulan, rancangan yang anda anjurkan,
+          permintaan sertai anda, permintaan universiti dan rekod pembelian
+          dibuang. Sembang satu lawan satu turut hilang bagi orang itu. Ini
+          tidak boleh dibuat asal.
+        </P>
+        <P>
+          Supaya memadam akaun bukan jalan untuk mengelak sekatan atau laporan,
+          kami menyimpan perkara berikut selama <strong>dua tahun</strong>,
+          kemudian memadamnya secara automatik:
+        </P>
+        <List
+          items={[
+            "cap jari berkunci yang dirawakkan bagi alamat universiti anda, yang tidak boleh dibaca semula sebagai alamat itu;",
+            "sekatan yang anda buat dan sekatan terhadap anda, dipautkan kepada nombor akaun dalaman lama anda;",
+            "kaitan antara laporan tentang anda dengan nombor itu.",
+          ]}
+        />
+        <P>
+          Jika anda kembali dalam tempoh dua tahun dengan alamat universiti yang
+          sama, sekatan dan laporan itu, serta sebarang keputusan menyembunyikan
+          profil anda, terpakai pada akaun baharu anda. Selepas dua tahun,
+          laporan yang tinggal mengandungi sebab, keputusan, nombor laporan dan
+          nombor akaun orang yang membuatnya, jika mereka masih ahli. Ia tidak
+          lagi merujuk kepada anda. Kami juga menyimpan nombor akaun dalaman
+          lama anda secara berasingan, sebagai bukti akaun itu telah dipadam.
+        </P>
+      </Section>
+
+      <Section id="rights" title="Pilihan dan hak anda">
+        <P>
+          Dalam app anda boleh mengubah atau membuang gambar dan jawapan,
+          menyembunyikan profil, nyahsekat orang dan memadam akaun (Profil,
+          kemudian Tetapan, kemudian Padam akaun).
+        </P>
+        <P>
+          Bergantung pada tempat tinggal anda, anda juga boleh meminta kami
+          memberi akses atau salinan maklumat anda, membetulkannya, memadamnya,
+          mengehadkan atau menghentikan penggunaannya, memindahkannya ke
+          perkhidmatan lain, atau menarik balik persetujuan anda. E-mel{" "}
+          <Fill field="privacyEmail" /> daripada alamat e-mel Simetry anda. Kami
+          mungkin perlu menyemak bahawa permintaan itu daripada anda, dan ia
+          percuma melainkan undang-undang membenarkan bayaran yang munasabah.
+        </P>
+        <P>
+          Menarik balik persetujuan tidak membatalkan apa yang telah dibuat
+          sebelumnya, dan boleh bermakna kami tidak lagi dapat menyediakan
+          sebahagian perkhidmatan.
+        </P>
+      </Section>
+
+      <Section id="countries" title="Negara anda">
+        <H3>Indonesia</H3>
+        <P>
+          Undang-Undang No. 27 Tahun 2022 tentang Perlindungan Data Peribadi
+          terpakai. Anda berhak mendapat maklumat, akses dan salinan,
+          pembetulan, penamatan pemprosesan dan pemadaman, menarik balik
+          persetujuan, membantah keputusan automatik, sekatan pemprosesan, mudah
+          alih data dan pampasan. Kami bertindak ke atas permintaan akses,
+          pembetulan, sekatan dan penarikan persetujuan dalam 3 × 24 jam. Jika
+          data anda terdedah, kami memaklumkan anda dan pihak berkuasa secara
+          bertulis dalam 3 × 24 jam. Anda boleh membuat aduan kepada Kementerian
+          Komunikasi dan Digital (Komdigi) atau pihak berkuasa perlindungan data
+          peribadi apabila ia mula beroperasi.
+        </P>
+        <H3>Singapura</H3>
+        <P>
+          Personal Data Protection Act 2012 terpakai. Anda boleh meminta akses
+          dan pembetulan, serta menarik balik persetujuan. Kami membalas secepat
+          mungkin; jika kami perlukan lebih daripada 30 hari, kami beritahu bila
+          jawapan boleh dijangka. Anda boleh membuat aduan kepada Personal Data
+          Protection Commission di{" "}
+          <A href="https://www.pdpc.gov.sg">pdpc.gov.sg</A>.
+        </P>
+        <H3>Malaysia</H3>
+        <P>
+          Akta Perlindungan Data Peribadi 2010, seperti yang dipinda pada 2024,
+          terpakai. Anda boleh meminta akses dan pembetulan, yang kami jawab
+          dalam 21 hari, menarik balik persetujuan, meminta kami menghentikan
+          pemprosesan yang menyebabkan kerosakan atau tekanan, dan, jika boleh
+          dari segi teknikal, meminta data anda dihantar ke perkhidmatan lain.
+          Anda boleh membuat aduan kepada Pesuruhjaya Perlindungan Data Peribadi
+          di <A href="https://www.pdp.gov.my">pdp.gov.my</A>.
+        </P>
+        <H3>Australia</H3>
+        <P>
+          Kami mengendalikan maklumat anda selaras dengan Privacy Act 1988 dan
+          Australian Privacy Principles. Anda boleh meminta akses dan
+          pembetulan, serta mengadu kepada kami tentang cara kami mengendalikan
+          maklumat anda; kami membalas dalam 30 hari. Jika anda tidak berpuas
+          hati, anda boleh menghubungi Office of the Australian Information
+          Commissioner di <A href="https://www.oaic.gov.au">oaic.gov.au</A>.
+        </P>
+      </Section>
+
+      <Section id="security" title="Keselamatan">
+        <P>
+          Sambungan ke Simetry disulitkan. Kod log masuk dan kunci sesi disimpan
+          dalam bentuk yang dirawakkan, telefon anda menyimpan log masuk dalam
+          storan selamatnya, dan setiap bahagian sistem kami menyemak apa yang
+          anda dibenarkan lihat. Tiada sistem yang selamat sepenuhnya. Jika
+          sesuatu pencerobohan berkemungkinan memudaratkan anda, kami akan
+          memberitahu anda dan pihak berkuasa berkaitan sebagaimana dikehendaki
+          undang-undang.
+        </P>
+      </Section>
+
+      <Section id="age" title="Umur">
+        <P>
+          Simetry hanya untuk orang berumur 18 tahun ke atas. Jika anda rasa
+          seorang ahli berumur bawah 18 tahun, laporkan dan pilih “Bawah 18
+          tahun”, atau e-mel <Fill field="privacyEmail" />. Kami menggantung
+          akaun milik sesiapa yang berumur bawah 18 tahun.
+        </P>
+      </Section>
+
+      <Section id="website" title="Laman web ini">
+        <P>
+          Laman web ini tiada akaun atau borang. Ia mengingati dalam storan sesi
+          pelayar anda bahawa anda telah melihat animasi pembukaan, supaya tidak
+          dimainkan semula dalam tab yang sama. Ia dipaparkan dalam bahasa yang
+          diminta pelayar anda. Jika anda memilih bahasa sendiri, satu kuki
+          mengingati pilihan itu selama setahun. Kami tidak menetapkan kuki lain
+          dan tidak menggunakan analitik atau iklan. Penyedia hos web kami
+          mungkin menyimpan log pelayan biasa, seperti alamat rangkaian dan
+          jenis pelayar anda. Orang dan perbualan dalam gambar di laman ini
+          hanyalah contoh.
+        </P>
+      </Section>
+
+      <Section id="changes" title="Perubahan dan hubungan">
+        <P>
+          Apabila kami mengubah notis ini, kami mengemas kini tarikh di atas.
+          Jika perubahan itu penting, kami memberitahu anda melalui e-mel atau
+          dalam app sebelum ia terpakai.
+        </P>
+        <P>
+          Soalan atau aduan: <Fill field="privacyEmail" />, atau{" "}
+          <Fill field="company" />, <Fill field="address" />. Lihat juga{" "}
+          <A href="/terms">garis panduan komuniti</A> dan{" "}
+          <A href="/support">Bantuan</A>.
+        </P>
+      </Section>
+    </>
+  ),
+};

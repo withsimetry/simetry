@@ -10,12 +10,14 @@ export function MagneticAction({
   href,
   small = false,
   stretch = false,
+  onAccent = false,
   onClick,
 }: {
   children: string;
   href: string;
   small?: boolean;
   stretch?: boolean;
+  onAccent?: boolean;
   onClick: (event: MouseEvent<HTMLAnchorElement>) => void;
 }) {
   function followPointer(event: PointerEvent<HTMLSpanElement>) {
@@ -53,6 +55,7 @@ export function MagneticAction({
       <a
         className={actionClass({
           small,
+          onAccent,
           className: stretch ? "max-[767px]:w-full" : undefined,
         })}
         href={href}

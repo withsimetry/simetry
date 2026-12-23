@@ -2,13 +2,13 @@
 
 Simetry is a campus dating concept for university students. The site is an English-language marketing and concept preview about meeting someone on your campus, finding something in common, and saying hello.
 
-The live site presents example profiles, matches, and conversations through its copy and notifications. Release status explains that campus sign-ups and app downloads are still closed.
+The live site presents example profiles, matches, and conversations through its copy and notifications. The App Store and Google Play buttons have no link until the listings exist.
 
 ## Visual identity
 
-A blush canvas keeps the page light. Rose draws attention to words and moments of interaction, while deep plum anchors the primary actions, photography overlays, and footer. The Simetry wordmark uses General Sans with tight letter spacing. It appears at the left of the header and at large scale above the footer links.
+The site looks like the Simetry app: a cool near-white canvas, solid white surfaces, charcoal to read and blue to act. Primary buttons are flat charcoal pills and secondary ones white pills with a hairline. Blue marks what is selected or in focus: the rotating phrase, shared-interest chips and the closing panel. White surfaces carry one soft shadow. The logo is the two-hook mark with the name ([public/brand](public/brand)), as in the app; the browser icon is the app icon.
 
-The page uses photography as full-bleed hero media, carousel cards, and section backdrops. Pink and plum treatments come from CSS gradients, scrims, and a tint on decorative artwork. Phone screenshots and photos retain their original image colours.
+Phones show real app screens. The hero has no phones: campus logos are scattered around the headline at three depths, with no discs behind them. The closing panel uses the blue grain of the app's match card, Photos keep their original colours.
 
 ### Colour tokens
 
@@ -16,27 +16,26 @@ The source of truth is [colors.css](src/app/colors.css). The tokens are availabl
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `canvas` | `#FFF5F8` | Page background and light end of the closing gradient |
-| `surface` | `#FFFFFF` | Cards, dialog, and selected navigation indicator |
-| `surface-muted` | `#F7E6EF` | Intro background and soft surfaces |
-| `surface-dark` | `#3D1734` | Dark backdrops, status label, and standalone footer |
-| `surface-glass` | `rgb(255 255 255 / 80%)` | Secondary actions and carousel buttons |
-| `divider` | `#BA9AA9` | Document table-of-contents rule |
-| `foreground` | `#2F192B` | Headings and primary text |
-| `foreground-secondary` | `#604354` | Supporting text and navigation labels |
-| `foreground-muted` | `#745369` | Unselected step labels |
-| `foreground-on-dark` | `#FFFFFF` | Text on primary actions and dark media |
-| `action-primary` | `#7E2253` | Primary buttons and links styled as actions |
-| `accent` | `#AB245D` | Rotating headline phrase and rose gradient stops |
-| `accent-soft` | `#F1C6D9` | Pale rose in gradient fills |
-| `accent-deep` | `#641C48` | Deep end of the closing gradient |
-| `focus` | `#AD2063` | Keyboard focus outline |
+| `canvas` | `#F8F9FB` | Page background |
+| `surface` | `#FFFFFF` | Cards, dialog, secondary buttons and selected navigation indicator |
+| `surface-muted` | `#ECEFF4` | Soft surfaces |
+| `surface-dark` | `#11151B` | Dark media backdrops |
+| `divider` | `#D2D7E1` | Document table-of-contents rule |
+| `foreground` | `#181C25` | Headings and primary text |
+| `foreground-secondary` | `#424957` | Supporting text, navigation labels and footer |
+| `foreground-muted` | `#5B6372` | Quiet labels |
+| `foreground-on-dark` | `#FFFFFF` | Text on buttons, the blue panel and dark media |
+| `action-primary` | `#181C25` | Primary buttons and links styled as actions |
+| `accent` | `#2447FF` | Rotating headline phrase, selected chips and the blue panel |
+| `accent-soft` | `#E7ECFF` | Step panel |
+| `accent-deep` | `#173499` | Deep end of the blue panel |
+| `focus` | `#2447FF` | Keyboard focus outline; white on the blue panel |
 
-Use classes such as `bg-canvas text-foreground`, `bg-action-primary text-foreground-on-dark`, or `text-accent`. In component rules, use the same colours through variables such as `var(--color-accent)`. The RGB channel variables in the palette supply translucent washes, scrims, and shadows.
+Use classes such as `bg-canvas text-foreground`, `bg-action-primary text-foreground-on-dark`, or `text-accent`. In component rules, use the same colours through variables such as `var(--color-accent)`. The RGB channel variables in the palette supply translucent fills, scrims, and shadows.
 
 ### Typography and spacing
 
-**General Sans Medium** is the main typeface. **Geist Mono** appears on the numbered step labels. Body text starts at 16px, and standard descriptive paragraphs use 18px with 27px line height.
+**General Sans Medium** is the main typeface. Body text starts at 16px, and standard descriptive paragraphs use 18px with 27px line height.
 
 | | Desktop, 992px and up | Tablet, 768–991px | Mobile, up to 767px |
 | --- | ---: | ---: | ---: |
@@ -46,58 +45,60 @@ Use classes such as `bg-canvas text-foreground`, `bg-action-primary text-foregro
 | Standard section heading | 60px | 44px | 30px |
 | Feature grid | Three columns | One column | One column |
 
-Wide navigation, feature grids, and comparable content areas cap at 1280px. The hero copy caps at 768px. The hero is at least 550px high and otherwise uses the small viewport height. Step text and imagery sit side by side on desktop. On tablet and mobile the phone panel comes first. Hero and closing actions stack at full width on mobile.
+Wide navigation, feature grids, and comparable content areas cap at 1280px. The hero copy caps at 768px. The hero fills the small viewport height with its copy in the middle, between 580px and 1000px from 992px. Fourteen campus logos sit around it at three depths (nearer ones larger and sharper); below 992px ten of them sit above and below the copy. Logos may pass the hero's lower edge; only sideways is clipped. The three step cards sit in one row on desktop and one column below 992px. Hero and closing actions stack at full width on mobile.
 
-The header uses a translucent pill with 32px-high navigation items. Regular actions have a 52px minimum height and 16px radius. The header action uses a 40px minimum height and 12px radius. Feature cards and the release dialog use 32px corners.
+The header uses a translucent pill with 32px-high navigation items. Buttons are pills: 52px high, or 40px in the header. Feature cards use 32px corners.
 
 ## Page structure
 
 | Section | Content and behaviour |
 | --- | --- |
-| Header | The Simetry wordmark returns to `#top`. **Why Simetry**, **How it works**, **Features**, and **Campuses** navigate to the corresponding sections. **See the preview** goes to the closing section. |
-| Hero · `#top` | **Meet someone on your campus** sits above two actions. **See how it works** leads to the step previews. **Release status** opens the status dialog. |
+| Header | The Simetry logo returns to `#top`. **Why Simetry**, **How it works**, **Features**, and **Campuses** navigate to the corresponding sections. **Get the app** goes to the store buttons in the closing section. |
+| Hero · `#top` | **The dating app for your campus** sits above the **App Store** and **Google Play** buttons, with campus logos around it. **See how it works** below them leads to the three steps. |
 | Why Simetry · `#the-idea` | A rotating headline imagines seeing someone at the library, a lecture, the café, or a club fair. A video expands with scroll on tablet and desktop. |
 | First dates between classes | An 11-card carousel suggests campus date ideas, including swapping reading lists and finding a student-budget café. Previous and next buttons wrap through the cards. |
-| How it works · `#how-it-works` | **From campus to first date** has three selectable steps. Selecting a step expands its description and switches the phone mockup. |
-| Social | **Something in common from the start** pairs a full-width video backdrop with example match and message notifications. |
-| Features · `#features` | **Dating that fits campus life** introduces campus-first discovery, profile conversation starters, and chat after a mutual match. Three illustrated cards pair the copy with phone imagery that shifts on scroll. |
-| Campuses · `#campuses` | **Coming to campus** shows the first ASEAN shortlist by country. The country dropdown uses the same light button style and rolling label as **Release status**. Flags and names identify each choice. The sign-up status links to Updates. |
-| Closing · `#bottom` | **See who’s on your campus** repeats the hero actions over a blush-to-plum gradient and a large decorative ring. The Simetry wordmark and footer links sit below. |
+| How it works · `#how-it-works` | **From campus to first date** shows the three steps as overlapping tilted cards, each with something to play with: a pile of student cards to tap through, a profile photo with interest stickers to drag, and a date ticket whose halves meet and offers two times. On desktop the cards fan out of one stack, take turns playing, and the pointed one lifts and takes the top after its neighbours make room. Below 992px they sit in one column and the card in the middle of the screen plays. With reduced motion everything rests in its finished state. |
+| Social | **Something in common before the first date** sits on a photo of two students at a laptop, with an example profile card. From 992px the copy is at the bottom left, under both faces. Below that the photo has its own block above the copy and card. |
+| Features · `#features` | **Dating that fits campus life** introduces dating people from your campus, profiles that start a chat, and the Friends tab last. Copy across the page leads with dating; friends and plans are secondary. Three illustrated cards pair the copy with phone imagery that shifts on scroll. |
+| Campuses · `#campuses` | **Dating is coming to your campus** shows the first shortlist by country. The country dropdown uses the light button style with a rolling label. Flags and names identify each choice. The sign-up status links to Updates. |
+| Match · last section, before the closing panel | **Maya liked you.** The visitor swipes her card right, or taps the heart, and the app’s match screen plays over the whole window, header included: the blue line paints it, a photo booth strip prints, the heart lock lands, then **it is a match**. The top frame is left as **Your photo here**. **Say hello** closes it and goes to the store buttons; **Keep looking** or Escape closes it and puts the card back. The page behind does not scroll while it is open. Timing follows `AppMotion.match` in the app; reduced motion shows the finished screen. |
+| Closing · `#bottom` | **Ready for a date on campus?** repeats the hero actions on a blue grain panel. The footer links sit below on the canvas. |
 
-The footer links to **Privacy notice** at `/privacy`, **Community guide** at `/terms`, **Support** at `/support`, and **Updates** at `/changelog`. Document content is stored in [content.json](src/app/%5Bdocument%5D/content.json).
+The footer links to **Privacy notice** at `/privacy`, **Community guidelines** at `/terms`, **Support** at `/support`, and **Updates** at `/changelog`. Their copy lives in [_content](src/app/%5Blang%5D/%5Bdocument%5D/_content), one folder per language.
+
+### Languages
+
+The site is in English, Bahasa Indonesia and Bahasa Melayu. English keeps the plain address; the others sit under `/id` and `/ms`. A visitor without a choice gets the language their browser asks for, and the pill beside **Get the app** (a globe and `EN`, `ID` or `MS`) changes it; only that choice is remembered, in a cookie for a year. Every page names its twins for search engines, and so does the sitemap. Short words live in [dictionaries](src/i18n/dictionaries), one file per language, and the written pages in one folder per language. `pnpm check:i18n` fails when a phrase or sentence is missing or still English. The glossary is in the app's `docs/localization.md`. The bold names quoted in this document are the English ones. The phone screenshots and the share image are still in English.
 
 ### Campus rollout
 
-The first shortlist covers 13 universities across Indonesia, Brunei, Malaysia, the Philippines, Singapore, Thailand, and Vietnam. It draws from the 2026 regional rankings and groups universities by country. **All countries** is selected on load and shows all 13 universities with their country names. Each university sits on a white tile with its logo above its name, in five columns on desktop, three on tablet, and two on mobile; a short last row stays centred. The logos are transparent PNGs that retain their original colours and proportions. The country dropdown opens near its trigger and flips upward when space is limited. The logo strip fades in when it enters the viewport. Selecting a country reuses the 550ms crossfade from **How it works**, and reduced motion switches panels instantly. [QS South-Eastern Asia 2026](https://www.topuniversities.com/asia-university-rankings/south-eastern-asia/2026) · [THE Asia University Rankings 2026](https://www.timeshighereducation.com/world-university-rankings/2026/regional-ranking)
+The first shortlist covers 40 universities, ten each in Indonesia, Singapore, Malaysia, and Australia, grouped by country. Singapore has only six autonomous universities, so SIM, LASALLE, NAFA, and MDIS make up its ten. The list, names, and marks are generated from `simetry_be/deploy/local/campuses.json` by `simetry_be/deploy/local/sync_campuses.py`; change the list there. **All countries** is selected on load and shows all 40 universities with their country names. Every mark sits in a box of the same size, so a long wordmark does not outgrow a crest: five to a row on desktop and three on mobile, with a short last row centred. The name and country show on hover or focus. The logos are transparent PNGs that retain their original colours and proportions. The country dropdown opens near its trigger and flips upward when space is limited. The logo strip fades in when it enters the viewport. Selecting a country reuses the 550ms crossfade from **How it works**, and reduced motion switches panels instantly.
 
 ### Subpages
 
-A shared document layout uses the canvas background, a standalone wordmark, a back pill, and a blush-to-plum footer. Privacy, Community, and Updates use a sticky table of contents beside the text on desktop. At 991px and below, the table of contents moves above the article. The active entry follows the section in view.
+The four footer pages share one layout: the logo, a pill that switches between the four pages, **Get the app**, a title with a short lead and the date of the last change, then white cards on the canvas. Privacy, Community guidelines and Support have a table of contents beside one large article card; at 991px and below it becomes a closed **On this page** panel above the card. The active entry follows the section in view. Privacy and Community guidelines open with the points a reader should not miss, and Support with emergency numbers for the four countries. Updates is a list of cards.
 
-Support cards use two columns through tablet and stack at 767px and below. Update entries can expand independently. The panel and chevron transition over 600ms with `cubic-bezier(0.625, 0.05, 0, 1)` where supported. Reduced-motion settings reveal or hide the panel immediately.
+The copy describes what the app and backend do; change it in the same work that changes the behaviour. Company details that are still unknown are set in [operator.ts](src/app/%5Blang%5D/%5Bdocument%5D/_content/operator.ts) and show as marked gaps until filled.
 
-Subpage styles live in [document.css](src/app/%5Bdocument%5D/document.css) and use the shared color tokens.
+### App screens
 
-### Phone artwork
+The phones are the 3D artwork from the first landing-page build with real app screenshots laid onto their screens, one flat image each in [public/app](public/app), shown through [app-phone.tsx](src/components/common/app-phone.tsx). The original artwork stays in `public/good-times`. The screens show example profiles and data. When the app's design changes, the screens have to be laid on again.
 
-Both phone sections use the original illustrations from the first landing-page build alongside the current campus dating copy. The screenshots retain the interface shown in those assets.
-
-| Section | Images in display order |
+| Place | Images in display order |
 | --- | --- |
-| From campus to first date | `add-your-actions.webp`, `pick-one-moment.webp`, `start-small-session.webp` |
-| Dating that fits campus life | `phone-timer.webp`, `phone-activities.webp`, `phone-time.webp` |
+| Dating that fits campus life | `feature-friends`, `feature-profile`, `feature-date` |
 
-All six files live under [public/good-times](public/good-times). The three step images use matching `-mobile.webp` variants up to 767px. Feature images sit between their card’s background and foreground artwork.
+The three feature cards keep the first build's layout: coloured glows behind and in front of the phone, turned blue by `--art-tint`, the middle card with its copy on top, and phones that shift with scroll.
 
 ## Motion and interaction
 
 - **Scrolling and navigation.** Lenis smooths wheel input and in-page links. Touch uses native scrolling. The active pill slides and resizes over 1120ms as the active section changes. At 991px and below, the links move to a bottom pill that hides on downward scroll and returns on upward scroll or keyboard focus.
-- **Primary actions.** On hover-capable devices, the header CTA and the hero and closing **See how it works** actions follow the pointer by up to 25px per axis. The label moves half as far as the button as a whole. The button eases toward the pointer and springs back on exit. Hover rolls the CTA label vertically.
+- **Primary actions.** On hover-capable devices, the header CTA follows the pointer by up to 25px per axis. The label moves half as far as the button as a whole. The button eases toward the pointer and springs back on exit. Hover rolls the CTA label vertically.
 - **Rotating headline.** The campus location advances every 2.5 seconds while its section is in view. The incoming and outgoing phrases slide vertically over 600ms. Adjacent words translate horizontally to follow the width of the new location.
-- **Media and cards.** The original intro uses a stack of photo cards and runs once per tab session. The date carousel rotates around a pivot below the cards. Step mockups crossfade, feature phones shift with scroll, and example social notices rotate every 2.8 seconds while in view.
-- **Release status.** A native dialog opens from either **Release status** button. Close it with Escape, the close button, the backdrop, or **Back to the preview**.
+- **Media and cards.** The intro is the app's logo animation without the name: the two hooks rush in, snap together and settle, 2.2 seconds then a 350ms fade, once per tab session. The date carousel rotates around a pivot below the cards. Its cards fan out of one stack as they come into view and fold back on the way out, each carries a time label, and it turns by itself every 3.5 seconds (held by keyboard focus, off with reduced motion). The how-it-works cards fan out of one stack on desktop and fold back on the way out (off with reduced motion), feature phones shift with scroll, hero logos burst out from the middle (after the intro), drift, move away from the pointer and sharpen as it nears (on touch screens an unseen pointer wanders), and fly past the edges as the page scrolls, all off with reduced motion, and example social notices rotate every 2.8 seconds while in view.
+- **Store buttons.** The site’s own 56px pill, laid out like a store badge: the logo on the left, a small **Download on the** or **Get it on** above the store’s name. Charcoal in the hero, white on the closing panel. The logos are Apple’s paths and Google’s Play icon ([public/stores](public/stores)); both companies allow them only for a released app, so publish the site after the app. Addresses live in [store-links.ts](src/data/store-links.ts); while one is empty its button leads nowhere.
 
-Navigation exposes the active location with `aria-current`. Each step button identifies its associated panel, and the carousel controls have descriptive labels. Keyboard focus uses a visible 2px outline. Reduced-motion mode skips the intro and automatic text and notification rotation, pauses decorative video playback, disables magnetic motion, and makes anchor navigation immediate.
+Navigation exposes the active location with `aria-current`. The steps are an ordered list, and the carousel controls have descriptive labels. Keyboard focus uses a visible 2px outline. Reduced-motion mode skips the intro and automatic text and notification rotation, pauses decorative video playback, disables magnetic motion, and makes anchor navigation immediate.
 
 ## Implementation map
 
@@ -105,11 +106,13 @@ Navigation exposes the active location with `aria-current`. Each step button ide
 | --- | --- |
 | [src/app/colors.css](src/app/colors.css) | Shared colour tokens and artwork tint |
 | [src/app/globals.css](src/app/globals.css) | Typography, component styles, responsive rules, and motion curves |
-| [src/app/page.tsx](src/app/page.tsx) | Landing page composition and hero copy |
-| [src/app/sections.tsx](src/app/sections.tsx) | Navigation, sections, interactive previews, CTA dialog, and footer |
-| [src/app/campus-availability.tsx](src/app/campus-availability.tsx) | Campus logo strip, country dropdown, and launch status |
-| [src/app/campus-rollout.ts](src/app/campus-rollout.ts) | Universities shortlisted for the first ASEAN rollout and their [local logo assets](public/campuses) |
-| [src/app/layout.tsx](src/app/layout.tsx) | English document language, metadata, and global styles |
-| [src/app/[document]/page.tsx](src/app/%5Bdocument%5D/page.tsx) | Shared template for the four footer pages |
+| [src/app/[lang]/page.tsx](src/app/%5Blang%5D/page.tsx) | Landing page composition |
+| [src/components/landing](src/components/landing) | Page sections and intro |
+| [src/components/layout](src/components/layout) | Header and footer |
+| [src/data/campus-rollout.ts](src/data/campus-rollout.ts) | Universities shortlisted for the first rollout (generated) and their [local logo assets](public/campuses) |
+| [src/app/[lang]/layout.tsx](src/app/%5Blang%5D/layout.tsx) | Metadata and global styles |
+| [src/i18n](src/i18n) | Languages, dictionaries, and address helpers |
+| [src/proxy.ts](src/proxy.ts) | Sends a visitor to their language |
+| [src/app/[lang]/[document]/page.tsx](src/app/%5Blang%5D/%5Bdocument%5D/page.tsx) | Shared template for the four footer pages |
 
 Tailwind utilities handle common layout and spacing. Component CSS controls transitions, layering, optical effects, and exact responsive behaviour. Use `npm run dev` for the local preview and `npm run lint` for the project check.

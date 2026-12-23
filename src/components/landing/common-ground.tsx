@@ -2,6 +2,8 @@
 
 import { Heart, MessageCircle } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useI18n } from "@/i18n/client";
+import { fill } from "@/i18n/fill";
 import { prefersReducedMotion } from "@/lib/motion";
 
 // One profile at a time. Interests that the visitor shares light up one by
@@ -10,47 +12,32 @@ import { prefersReducedMotion } from "@/lib/motion";
 const people = [
   {
     name: "Riley",
-    detail: "Psychology, 2nd year",
-    photo: "loader-1.webp",
-    interests: [
-      "Jazz society",
-      "Running club",
-      "Stats, Tue 9am",
-      "Thrifting",
-      "Corner café",
-    ],
-    shared: ["Jazz society", "Stats, Tue 9am", "Corner café"],
-    opener: "the jazz society",
+    major: "psychology",
+    campus: "UI",
+    photo: "face-call.webp",
+    interests: ["running", "coffee", "reading", "cats", "baking"],
+    shared: ["running", "coffee", "reading"],
+    opener: "running",
   },
   {
     name: "Morgan",
-    detail: "Architecture, 3rd year",
-    photo: "loader-2.webp",
-    interests: [
-      "K-dramas",
-      "Film club",
-      "Night market",
-      "Library, 3rd floor",
-      "Sketching",
-    ],
-    shared: ["Film club", "Library, 3rd floor"],
-    opener: "film club",
+    major: "architecture",
+    campus: "ITB",
+    photo: "face-library.webp",
+    interests: ["anime", "journaling", "cooking", "filmAndTv", "chess"],
+    shared: ["filmAndTv", "journaling"],
+    opener: "journaling",
   },
   {
     name: "Sam",
-    detail: "Comp sci, 1st year",
-    photo: "loader-4.webp",
-    interests: [
-      "Badminton",
-      "Indie gigs",
-      "Thrifting",
-      "Corner café",
-      "Board games",
-    ],
-    shared: ["Badminton", "Indie gigs", "Corner café"],
-    opener: "indie gigs",
+    major: "computerScience",
+    campus: "BINUS",
+    photo: "face-cafe.webp",
+    interests: ["badminton", "boardGames", "videoGames", "coffee", "gym"],
+    shared: ["badminton", "videoGames", "coffee"],
+    opener: "badminton",
   },
-];
+] as const;
 
 // Timeline per profile, in ms.
 const firstLightAt = 700;
@@ -66,6 +53,7 @@ const accentFill =
 type Person = (typeof people)[number];
 
 export function CommonGround({ active }: { active: boolean }) {
+  const { social } = useI18n().t;
   const [index, setIndex] = useState(0);
   const [lit, setLit] = useState(0);
   const [leaving, setLeaving] = useState(false);
@@ -106,11 +94,7 @@ export function CommonGround({ active }: { active: boolean }) {
 
   return (
     <div className="relative grid w-full max-w-[420px] pb-4 max-[991px]:mx-auto min-[992px]:self-end">
-      <p className="sr-only">
-        Simetry shows what you already have in common. For example, you and
-        Riley both go to the jazz society, take stats on Tuesday at 9am, and
-        like the corner café.
-      </p>
+      <p className="sr-only">{social.summary}</p>
       {deck.map(({ person, place }) => (
         <ProfileCard
           key={person}
@@ -138,7 +122,9 @@ function ProfileCard({
   place: keyof typeof placeStyle;
   lit: number;
 }) {
-  const done = lit === person.shared.length;
+  const { t } = useI18n();
+  const shared: readonly string[] = person.shared;
+  const done = lit === shared.length;
   return (
     <div
       className={`relative animate-in bg-[rgb(var(--surface-rgb)/62%)] p-5 text-foreground fade-in-0 duration-500 [grid-area:1/1] [transform-origin:50%_100%] [transition:opacity_450ms_ease,translate_600ms_var(--ease-roll),scale_600ms_var(--ease-roll)] ${glass}`}
@@ -163,21 +149,21 @@ function ProfileCard({
               {person.name}
             </b>
             <span className="block text-[13px] text-foreground-secondary leading-5">
-              {person.detail}
+              {t.majors[person.major]}, {person.campus}
             </span>
           </div>
           <span
-            className="ml-auto flex shrink-0 items-center gap-1 rounded-full bg-action-primary px-2.5 py-1 font-medium text-[12px] text-foreground-on-dark [transition:opacity_400ms_ease,scale_400ms_var(--ease-spring)]"
+            className="ml-auto flex shrink-0 items-center gap-1 rounded-full bg-accent px-2.5 py-1 font-medium text-[12px] text-foreground-on-dark [transition:opacity_400ms_ease,scale_400ms_var(--ease-spring)]"
             style={{ opacity: done ? 1 : 0, scale: done ? "1" : "0.85" }}
           >
             <Heart className="size-3" fill="currentColor" />
-            {person.shared.length} in common
+            {fill(t.social.inCommon, { count: shared.length })}
           </span>
         </div>
 
         <ul className="m-0 mt-4 flex list-none flex-wrap gap-1.5 p-0">
           {person.interests.map((interest) => {
-            const order = person.shared.indexOf(interest);
+            const order = shared.indexOf(interest);
             const on = order >= 0 && lit > order;
             return (
               <li
@@ -202,7 +188,7 @@ function ProfileCard({
                       : { width: 0, height: 12, marginRight: 0, opacity: 0 }
                   }
                 />
-                <span className="relative">{interest}</span>
+                <span className="relative">{t.social.interests[interest]}</span>
               </li>
             );
           })}
@@ -216,13 +202,15 @@ function ProfileCard({
               className="[grid-area:1/1] [transition:opacity_400ms_ease]"
               style={{ opacity: done ? 0 : 1 }}
             >
-              Looking for what you share…
+              {t.social.searching}
             </span>
             <span
               className="[grid-area:1/1] [transition:opacity_400ms_ease]"
               style={{ opacity: done ? 1 : 0 }}
             >
-              Say hi about {person.opener}
+              {fill(t.social.sayHi, {
+                topic: t.social.openers[person.opener],
+              })}
             </span>
           </span>
         </p>

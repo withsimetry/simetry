@@ -3,12 +3,17 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { BackgroundVideo } from "@/components/common/background-video";
 import { useVisibility } from "@/hooks/use-visibility";
+import { useI18n } from "@/i18n/client";
 import { clamp } from "@/lib/math";
 import { prefersReducedMotion } from "@/lib/motion";
 
-const problemWords = ["the library", "a lecture", "the café", "a club fair"];
-
 function ProblemHeadline({ rotation }: { rotation: number }) {
+  const { locale, t } = useI18n();
+  const { problem } = t;
+  // The hand-placed line breaks fit the English words only. Other languages
+  // break after the place and balance the rest.
+  const english = locale === "en";
+  const problemWords = problem.places;
   const headline = useRef<HTMLHeadingElement>(null);
   const slot = useRef<HTMLSpanElement>(null);
   const words = useRef<(HTMLSpanElement | null)[]>([]);
@@ -66,13 +71,13 @@ function ProblemHeadline({ rotation }: { rotation: number }) {
 
   return (
     <h2
-      className="mx-auto max-w-[min(832px,calc(100%-2*var(--gutter)))] text-center text-wrap max-[767px]:max-w-none"
+      className={`mx-auto max-w-[min(832px,calc(100%-2*var(--gutter)))] text-center max-[767px]:max-w-none ${english ? "text-wrap" : "text-balance"}`}
       ref={headline}
     >
       <span className="inline-block" data-word-shift>
-        You met at
+        {problem.start}
       </span>{" "}
-      <br className="problem-break before-word" />
+      {english && <br className="problem-break before-word" />}
       <span
         className="problem-word relative inline-block text-accent [clip-path:inset(-0.02em_-2em_-0.1em)]"
         ref={slot}
@@ -103,17 +108,17 @@ function ProblemHeadline({ rotation }: { rotation: number }) {
           </span>
         ))}
       </span>{" "}
-      <br className="problem-break after-word" />
+      <br className={english ? "problem-break after-word" : undefined} />
       <span className="inline-block" data-word-shift>
-        but
+        {problem.but}
       </span>{" "}
-      <br className="problem-break after-but" />
+      {english && <br className="problem-break after-but" />}
       <span className="inline-block" data-word-shift>
-        you
+        {problem.you}
       </span>{" "}
-      <br className="problem-break after-youre" />
-      never said hi. <br className="problem-break after-instead" />
-      Next time?
+      {english && <br className="problem-break after-youre" />}
+      {problem.rest} <br className="problem-break after-instead" />
+      {problem.next}
     </h2>
   );
 }
@@ -199,8 +204,8 @@ export function ProblemSection() {
         <BackgroundVideo
           className="block h-full w-full object-cover"
           visible={visible}
-          file="doomscrolling.mp4"
-          poster="doomscrolling-poster.webp"
+          file="crush-glance.mp4"
+          poster="crush-glance-poster.webp"
         />
       </div>
     </section>

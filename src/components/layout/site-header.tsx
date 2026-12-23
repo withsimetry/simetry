@@ -2,9 +2,12 @@
 
 import Lenis from "lenis";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { BrandLogo } from "@/components/common/brand-logo";
+import { LanguagePicker } from "@/components/common/language-picker";
 import { MagneticAction } from "@/components/common/magnetic-action";
 import { MovingLabel } from "@/components/common/moving-label";
 import { sectionLinks } from "@/data/navigation";
+import { useI18n } from "@/i18n/client";
 import { scrollToSection } from "@/lib/scroll-to-section";
 
 // Five stacked, progressively blurrier backdrop layers (each masked to a
@@ -24,6 +27,7 @@ const navBlurLayers = [
 ];
 
 export function SiteHeader() {
+  const { t } = useI18n();
   const [active, setActive] = useState("");
   const [linksVisible, setLinksVisible] = useState(true);
   const navLinks = useRef<HTMLDivElement>(null);
@@ -78,6 +82,11 @@ export function SiteHeader() {
           : left - width;
       list.style.setProperty("--nav-indicator-x", `${offset}px`);
       list.style.setProperty("--nav-indicator-width", `${width}px`);
+      // Hidden while parked outside, or its edge shows inside the padding.
+      list.style.setProperty(
+        "--nav-indicator-opacity",
+        currentLink ? "1" : "0",
+      );
     };
 
     updateIndicator();
@@ -102,19 +111,17 @@ export function SiteHeader() {
       </div>
       <nav
         className="pointer-events-none fixed top-0 left-0 z-10 h-18 w-full px-[var(--gutter)] py-4"
-        aria-label="Main navigation"
+        aria-label={t.header.mainNavigation}
       >
         <div className="relative mx-auto flex w-full max-w-7xl items-center justify-between">
           {/* biome-ignore lint/a11y/useValidAnchor: The fragment link scrolls to an existing section and updates the URL. */}
           <a
-            className="pointer-events-auto grid h-9 w-21 items-center"
+            className="pointer-events-auto flex h-9 items-center"
             href="#top"
-            aria-label="Simetry, back to top"
+            aria-label={t.header.backToTop}
             onClick={scrollToSection}
           >
-            <span className="text-[26px] leading-none tracking-[-0.07em] text-foreground">
-              Simetry
-            </span>
+            <BrandLogo className="h-[30px] max-[420px]:h-[26px]" />
           </a>
           <div
             className="absolute top-1/2 left-1/2 flex -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full p-[3px] [border:var(--glass-line)] bg-[rgb(var(--surface-rgb)/72%)] shadow-[var(--glass-shadow)] backdrop-blur-[8px] max-[991px]:fixed max-[991px]:top-auto max-[991px]:bottom-[calc(16px+env(safe-area-inset-bottom))] max-[991px]:translate-y-0 max-[991px]:transition-[transform,opacity] max-[991px]:duration-[400ms] max-[991px]:ease-[var(--ease-roll)] max-[991px]:data-[visible=false]:not-has-[:focus-visible]:translate-y-[calc(100%+32px)] max-[991px]:data-[visible=false]:not-has-[:focus-visible]:opacity-0"
@@ -125,9 +132,9 @@ export function SiteHeader() {
               className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]"
               aria-hidden="true"
             >
-              <span className="nav-indicator absolute top-[3px] left-0 h-8 w-[var(--nav-indicator-width,34px)] translate-x-[var(--nav-indicator-x,-31px)] rounded-[32px] [border:var(--glass-line)] bg-surface shadow-[var(--glass-shadow)] transition-[transform,width] duration-[1120ms] ease-[var(--nav-indicator-ease)]" />
+              <span className="nav-indicator absolute top-[3px] left-0 h-8 w-[var(--nav-indicator-width,34px)] translate-x-[var(--nav-indicator-x,-31px)] rounded-[32px] [border:var(--glass-line)] bg-surface opacity-[var(--nav-indicator-opacity,0)] shadow-[var(--glass-shadow)] transition-[transform,width,opacity] duration-[1120ms] ease-[var(--nav-indicator-ease)]" />
             </div>
-            {sectionLinks.map(([id, label]) => (
+            {sectionLinks.map(([id, key]) => (
               <a
                 key={id}
                 href={`#${id}`}
@@ -135,13 +142,16 @@ export function SiteHeader() {
                 onClick={scrollToSection}
                 aria-current={active === id ? "location" : undefined}
               >
-                <MovingLabel>{label}</MovingLabel>
+                <MovingLabel>{t.header[key]}</MovingLabel>
               </a>
             ))}
           </div>
-          <MagneticAction small href="#bottom" onClick={scrollToSection}>
-            See the preview
-          </MagneticAction>
+          <div className="flex items-center gap-2">
+            <LanguagePicker to="/" />
+            <MagneticAction small href="#bottom" onClick={scrollToSection}>
+              {t.header.getApp}
+            </MagneticAction>
+          </div>
         </div>
       </nav>
     </>

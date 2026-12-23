@@ -1,32 +1,57 @@
 "use client";
 
-import { type CSSProperties, useEffect, useRef, useState } from "react";
+import {
+  type CSSProperties,
+  type FocusEvent,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { ImageAsset, ResponsiveImage } from "@/components/common/image-asset";
+import { useVisibility } from "@/hooks/use-visibility";
+import { useI18n } from "@/i18n/client";
 import { clamp } from "@/lib/math";
 import { prefersReducedMotion } from "@/lib/motion";
 
+// Title, when it could happen, and photo.
 const activities = [
-  ["Swap reading lists", "01-open-something-you-saved"],
-  ["Meet at the library", "02-pick-up-a-book"],
-  ["Find a student-budget café", "03-check-in-with-your-finances"],
-  ["Make a shared playlist", "04-create-your-soundtrack"],
-  ["Take a study break", "03-sit-and-breathe", "05-sit-and-breathe"],
-  ["Leave a handwritten note", "06-send-a-thank-you"],
-  ["Try a campus yoga class", "01-do-a-quick-stretch", "07-do-a-quick-stretch"],
-  ["Meet at the rec centre", "08-do-a-5-minute-workout"],
-  [
-    "Trade writing prompts",
-    "02-return-to-your-writing",
-    "09-return-to-your-writing",
-  ],
-  ["Call after class", "10-reach-out-to-a-friend"],
-  ["Browse a campus market", "05-clear-a-corner", "11-clear-a-corner"],
-];
+  ["readingLists", "tuesday", "date-reading-lists"],
+  ["library", "freeHour", "date-library"],
+  ["cafe", "lunch", "date-cafe"],
+  ["playlist", "afterClass", "date-playlist"],
+  ["studyBreak", "wednesday", "date-study-break"],
+  ["note", "beforeLecture", "date-note"],
+  ["yoga", "thursday", "date-yoga"],
+  ["recCentre", "friday", "date-rec-centre"],
+  ["writing", "freeHour", "date-writing"],
+  ["call", "monday", "date-call"],
+  ["market", "saturday", "date-market"],
+] as const;
+
+// How long a card stays in front before the fan turns by itself.
+const turnTime = 3500;
+// The longest a card takes to leave the stack, its wait included.
+const openTime = 1600;
 
 export function ActivitiesSection() {
+  const words = useI18n().t.activities;
   const [angles, setAngles] = useState([0, 1, 2, 3, 4, 5, -5, -4, -3, -2, -1]);
   const [index, setIndex] = useState(0);
   const fan = useRef<HTMLDivElement>(null);
+  const [stage, visible] = useVisibility<HTMLDivElement>(0.35);
+  const [open, setOpen] = useState(false);
+  const [settled, setSettled] = useState(false);
+  const [held, setHeld] = useState(false);
+
+  // The cards fan out of one stack as they come into view, and fold back into
+  // it on the way out.
+  useEffect(() => {
+    setOpen(visible || prefersReducedMotion());
+    setSettled(false);
+    const timer = window.setTimeout(() => setSettled(true), openTime);
+    return () => window.clearTimeout(timer);
+  }, [visible]);
   // Scrolling past the section turns the whole fan around the same pivot,
   // about 2.5 cards from entering to leaving the viewport. The current card
   // is centred when the section is centred, so the buttons still line up.
@@ -56,7 +81,7 @@ export function ActivitiesSection() {
       removeEventListener("resize", schedule);
     };
   }, []);
-  function move(direction: number) {
+  const move = useCallback((direction: number) => {
     setIndex(
       (value) => (value + direction + activities.length) % activities.length,
     );
@@ -66,7 +91,18 @@ export function ActivitiesSection() {
         return next > 5 ? next - 11 : next < -5 ? next + 11 : next;
       }),
     );
-  }
+  }, []);
+  // Turns by itself while on screen. A button starts the wait again, and
+  // keyboard focus on the buttons holds it still.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `index` restarts the wait after a button press.
+  useEffect(() => {
+    if (!visible || !settled || held || prefersReducedMotion()) return;
+    const timer = window.setTimeout(() => move(1), turnTime);
+    return () => window.clearTimeout(timer);
+  }, [index, visible, settled, held, move]);
+  const hold = (event: FocusEvent<HTMLButtonElement>) =>
+    setHeld(event.target.matches(":focus-visible"));
+  const release = () => setHeld(false);
   // Per-blur-layer mask (fades the photo into the label gradient) and the
   // height each layer's image is cropped to, as a fraction of the card
   // height. Bespoke per-layer art direction, kept inline rather than as
@@ -89,33 +125,40 @@ export function ActivitiesSection() {
   return (
     <section
       className="py-[var(--section-space)] text-center"
-      aria-roledescription="carousel"
-      aria-label="Campus date ideas"
+      aria-roledescription={words.carousel}
+      aria-label={words.label}
     >
       <div className="mx-auto max-w-3xl px-[var(--gutter)]">
         <h2 className="mx-auto mb-6 max-w-[640px] max-[767px]:mb-3">
-          First dates between classes
+          {words.title}
         </h2>
-        <p>
-          Start with something you both like. Even a free hour on campus can be
-          a first date.
-        </p>
+        <p>{words.body}</p>
       </div>
-      <div className="relative touch-pan-y pt-20 max-[991px]:pt-12 max-[767px]:pt-8 [--angle-step:18deg] [--card-height:420px] [--card-width:320px] [--pivot:1575px] max-[767px]:[--angle-step:12deg] max-[767px]:[--card-height:315px] max-[767px]:[--card-width:240px] max-[767px]:[--pivot:1496.25px]">
+      <div
+        ref={stage}
+        className="relative touch-pan-y pt-20 max-[991px]:pt-12 max-[767px]:pt-8 [--angle-step:18deg] [--card-height:420px] [--card-width:320px] [--pivot:1575px] max-[767px]:[--angle-step:12deg] max-[767px]:[--card-height:315px] max-[767px]:[--card-width:240px] max-[767px]:[--pivot:1496.25px]"
+      >
         <div
           ref={fan}
           className="relative mx-auto h-[var(--card-height)] w-[var(--card-width)] [transform-origin:center_var(--pivot)] [transform:rotate(calc(var(--scroll-turn,0)*var(--angle-step)*-1))]"
         >
-          {activities.map(([title, file, blur = file], item) => (
+          {activities.map(([title, when, file], item) => (
             <article
               key={file}
               aria-hidden={item !== index}
-              className="absolute inset-0 flex items-end overflow-hidden rounded-[20px] bg-surface-dark text-left text-foreground-on-dark shadow-none [transform-origin:center_var(--pivot)] [transform:rotate(calc(var(--angle)*var(--angle-step)))] [transition:transform_var(--slide-duration)_var(--ease-carousel)_-28ms] after:absolute after:inset-0 after:content-[''] after:bg-[linear-gradient(transparent,rgb(var(--shadow-rgb)/64%))]"
+              className="absolute inset-0 flex items-end overflow-hidden rounded-[20px] bg-surface-dark text-left text-foreground-on-dark shadow-none [transform-origin:center_var(--pivot)] [transform:rotate(calc(var(--angle)*var(--angle-step)*var(--open)))] [transition:transform_var(--slide-duration)_var(--ease-carousel)_var(--delay)] after:absolute after:inset-0 after:content-[''] after:bg-[linear-gradient(transparent,rgb(var(--shadow-rgb)/64%))]"
               style={
                 {
                   "--angle": angles[item],
+                  "--open": open ? 1 : 0,
                   "--slide-duration":
                     Math.abs(angles[item]) >= 5 ? "0ms" : "1000ms",
+                  // One card after another while the fan opens or closes.
+                  "--delay": settled
+                    ? "-28ms"
+                    : `${Math.abs(angles[item]) * 90}ms`,
+                  // The front card stays on top of the closed stack.
+                  zIndex: 6 - Math.abs(angles[item]),
                 } as CSSProperties
               }
             >
@@ -124,6 +167,9 @@ export function ActivitiesSection() {
                 imgClassName="block h-full w-full object-cover"
                 file={`${file}.webp`}
               />
+              <span className="absolute top-4 left-4 z-[2] rounded-full bg-surface px-3.5 py-1.5 text-sm text-foreground">
+                {words.when[when]}
+              </span>
               <div className="relative z-[1] w-full before:absolute before:inset-0 before:z-[1] before:content-[''] before:bg-[linear-gradient(transparent,rgb(var(--shadow-rgb)/72%))]">
                 {blurLayers.map(({ maskClass, heightClass }, index) => (
                   <div
@@ -131,32 +177,36 @@ export function ActivitiesSection() {
                     key={maskClass}
                   >
                     <ImageAsset
-                      file={`${blur}-blur${index + 1}.webp`}
+                      file={`${file}-blur${index + 1}.webp`}
                       className={`absolute bottom-0 w-full object-fill ${heightClass}`}
                     />
                   </div>
                 ))}
                 <h3 className="relative z-[1] p-8 text-[26px] leading-[1.12] tracking-[-0.02em]">
-                  {title}
+                  {words.ideas[title]}
                 </h3>
               </div>
             </article>
           ))}
         </div>
-        <div className="relative mt-12 mb-20 flex justify-center gap-4 max-[991px]:mb-0 max-[767px]:mt-6">
+        <div className="relative z-10 mt-12 mb-20 flex justify-center gap-4 max-[991px]:mb-0 max-[767px]:mt-6">
           <button
             type="button"
-            aria-label="Previous date idea"
+            aria-label={words.previous}
             className="grid h-10 w-10 place-items-center rounded-full bg-surface-glass shadow-[var(--glass-shadow)] [border:var(--glass-line)] transition-[scale] duration-[250ms] ease-[var(--ease-roll)] hover:scale-[1.06] active:scale-[0.94]"
             onClick={() => move(-1)}
+            onFocus={hold}
+            onBlur={release}
           >
             <ImageAsset className="h-5 w-5" file="previous.svg" />
           </button>
           <button
             type="button"
-            aria-label="Next date idea"
+            aria-label={words.following}
             className="grid h-10 w-10 place-items-center rounded-full bg-surface-glass shadow-[var(--glass-shadow)] [border:var(--glass-line)] transition-[scale] duration-[250ms] ease-[var(--ease-roll)] hover:scale-[1.06] active:scale-[0.94]"
             onClick={() => move(1)}
+            onFocus={hold}
+            onBlur={release}
           >
             <ImageAsset className="h-5 w-5" file="next.svg" />
           </button>

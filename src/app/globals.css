@@ -116,22 +116,9 @@
   --section-space: 112px;
   --headline: 60px;
   --glass-line: 1px solid rgb(var(--scrim-rgb) / 10%);
-  --glass-shadow:
-    2px 2px 8px rgb(var(--shadow-rgb) / 5%), 2px 2px 4px rgb(
-      var(--shadow-rgb) /
-      5%
-    ), inset 1.5px 1.5px 6px rgb(var(--shadow-rgb) / 12%), inset -4px -4px 16px rgb(
-      var(--shadow-rgb) /
-      8%
-    );
-  --dark-shadow:
-    2px 2px 4px rgb(var(--shadow-rgb) / 5%), 2px 2px 2px rgb(
-      var(--shadow-rgb) /
-      5%
-    ), inset 1.5px 1.5px 6px rgb(var(--surface-rgb) / 24%), inset -4px -4px 16px rgb(
-      var(--surface-rgb) /
-      16%
-    );
+  /* Flat like the app: one soft shadow under white surfaces, none on buttons. */
+  --glass-shadow: 0 4px 16px rgb(var(--shadow-rgb) / 6%);
+  --dark-shadow: 0 0 #0000;
 
   --ease-roll: linear(
     0,
@@ -361,77 +348,6 @@
     }
   }
 
-  /* The dialog's open/close choreography is driven by two attribute states
-     that can both be present at once (the native `[open]` and a custom
-     `[data-closing]` set by closeDownload() in PreviewActions, which also
-     captures the card's current opacity/translate into
-     --exit-opacity/--exit-offset so the exit can start mid-flight instead
-     of snapping). That rules out two same-specificity Tailwind group
-     variants, which would race for cascade order; this stays scoped CSS. */
-  .download-dialog::backdrop {
-    background: rgb(var(--scrim-rgb) / 20%);
-    animation: backdrop-in 650ms both;
-  }
-  .download-dialog[data-closing]::backdrop {
-    animation: backdrop-out 600ms both;
-  }
-  .download-dialog[open] .download-card {
-    animation: dialog-in 600ms var(--ease-roll) both;
-  }
-  .download-dialog[data-closing] .download-card {
-    animation: dialog-out 600ms var(--ease-roll) both;
-  }
-  @keyframes dialog-in {
-    from {
-      opacity: 0;
-      translate: 0 120.8px;
-    }
-  }
-  @keyframes dialog-out {
-    from {
-      opacity: var(--exit-opacity, 1);
-      translate: var(--exit-offset, 0px 0px);
-    }
-    to {
-      opacity: 0;
-      translate: 0 120.8px;
-    }
-  }
-  @keyframes backdrop-in {
-    from {
-      opacity: 0;
-    }
-  }
-  @keyframes backdrop-out {
-    to {
-      opacity: 0;
-    }
-  }
-
-  /* hero-leak.top/.warm are bespoke per-instance radial-gradient art
-     direction; their shared layout/position lives as Tailwind utilities
-     on the elements themselves (see HeroImage in sections.tsx). */
-  .hero-leak.top {
-    background: radial-gradient(
-      62% 46% at 50% -4%,
-      rgb(var(--surface-rgb) / 98%) 0%,
-      rgb(var(--surface-rgb) / 72%) 30%,
-      rgb(var(--surface-rgb) / 28%) 55%,
-      transparent 78%
-    );
-    transform: translate(-1.2%, -.8%) scale(1.06);
-  }
-  .hero-leak.warm {
-    background: radial-gradient(
-      105% 52% at 50% 106%,
-      rgb(var(--glow-rgb) / 60%) 0%,
-      rgb(var(--glow-rgb) / 36%) 34%,
-      rgb(var(--glow-rgb) / 14%) 58%,
-      transparent 84%
-    );
-    transform: translate(1.5%, .8%) scale(1.08);
-  }
-
   /* --word-in/--word-out are read via getComputedStyle() in
      ProblemHeadline (sections.tsx) to animate the rotating word with the
      same easing curve the CSS fallback keyframes use. */
@@ -482,14 +398,16 @@
   .problem-break {
     display: none;
   }
-  @media (width >= 992px), (600px <= width < 768px) {
-    .problem-break.after-but,
-    .problem-break.after-instead {
+  .problem-break.after-instead {
+    display: initial;
+  }
+  @media (width >= 768px) {
+    .problem-break.after-word {
       display: initial;
     }
   }
-  @media (768px <= width < 992px) {
-    .problem-break.after-youre {
+  @media (600px <= width < 768px) {
+    .problem-break.after-but {
       display: initial;
     }
   }
@@ -507,16 +425,6 @@
     .problem-break.before-word,
     .problem-break.after-youre {
       display: initial;
-    }
-  }
-
-  @keyframes phone-float {
-    0%,
-    100% {
-      transform: translateY(-6px);
-    }
-    50% {
-      transform: translateY(6px);
     }
   }
 

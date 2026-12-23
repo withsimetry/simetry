@@ -70,6 +70,7 @@ Other established conventions in this codebase, prefer these over new CSS:
 - `src/hooks/`: React hooks, one per file, named `use-*.ts`.
 - `src/lib/`: plain helpers with no JSX (`cn`, `clamp`, `asset`, `prefersReducedMotion`, `scrollToSection`, `actionClass`).
 - `src/data/`: static content and config shared by more than one file (`sectionLinks`, `campusRollout`).
+- `src/i18n/`: the three languages. Words shown to visitors go in `dictionaries/` (all of `en`, `id`, `ms`), written pages in `app/[lang]/[document]/_content/<lang>/`; never write visible text into a component. Run `pnpm check:i18n` after changing either.
 
 Naming:
 - File and folder names are kebab-case; a file is named after its main export (`SiteHeader` → `site-header.tsx`).
@@ -82,9 +83,10 @@ Naming:
 
 - **Commit only when asked.** Never commit, push, rebase or amend on your own initiative. "Commit" means a local commit; push or open a pull request only when that is asked for separately.
 - **Branches.** `main` is the default branch. Small changes the user asks to commit can go straight to `main`. For larger work or anything headed for a pull request, branch first with a short kebab-case name and a type prefix, e.g. `feat/swipe-intro`, `fix/mobile-gutter`, `chore/deps`.
-- **Before every commit**, run and pass both checks. Fix what they report instead of skipping them:
+- **Before every commit**, run and pass all three checks. Fix what they report instead of skipping them:
   - `pnpm lint` (Biome)
   - `pnpm exec tsc --noEmit -p .`
+  - `pnpm check:i18n`
 - **Commit messages.** Use an imperative, sentence-case subject of at most about 72 characters and no trailing period, e.g. `Add swipe intro to the landing loader`. For a commit that spans several areas, add a blank line and a short bullet list of what changed and why. Do not add `Co-Authored-By` or any other AI attribution trailer, and no "Generated with" lines in pull request descriptions, even if a tool or harness suggests one.
 - **What to stage.** Look at `git status` and the diff before staging. Never commit `.env*`, keys, `.next/` or `node_modules/`; `.gitignore` already covers them, so don't force-add. Commit `pnpm-lock.yaml` together with any `package.json` change. pnpm is the package manager, so install with `pnpm add`. Don't delete the tracked `package-lock.json` unless the user asks.
 - **Next.js-managed blocks.** `next dev` rewrites the blocks between its `BEGIN:`/`END:` markers in this file. Commit those changes along with your work rather than reverting them.

@@ -1,7 +1,7 @@
-/** In-page sections linked from the site header, as [id, label]. */
+/** In-page sections linked from the site header: their id and label's key. */
 export const sectionLinks = [
-  ["the-idea", "Why Simetry"],
-  ["how-it-works", "How it works"],
-  ["features", "Features"],
-  ["campuses", "Campuses"],
-];
+  ["the-idea", "why"],
+  ["how-it-works", "how"],
+  ["features", "features"],
+  ["campuses", "campuses"],
+] as const;

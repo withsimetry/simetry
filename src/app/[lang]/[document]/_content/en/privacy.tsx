@@ -1,0 +1,516 @@
+import {
+  A,
+  Fill,
+  H3,
+  Highlights,
+  List,
+  Note,
+  P,
+  Section,
+  Table,
+} from "../../_components/blocks";
+import { lastUpdated } from "../operator";
+import type { DocumentPage } from "../types";
+
+export const privacy: DocumentPage = {
+  title: "Privacy notice",
+  description:
+    "What Simetry collects, who can see it, how long it is kept and the choices you have.",
+  lead: "A dating app holds personal things about you. This notice says what Simetry collects, who can see it, how long we keep it and what you can do about it.",
+  status: `Last updated ${lastUpdated.en}. Simetry has not launched yet; this notice takes effect when the app opens.`,
+  top: (
+    <Highlights
+      items={[
+        {
+          title: "Your email stays private",
+          body: "Other members never see your sign-in address or your university address.",
+        },
+        {
+          title: "Your birth date is not kept",
+          body: "We use it once to check that you are 18 or older, then discard it.",
+        },
+        {
+          title: "No ads or trackers",
+          body: "The app and this site have no advertising or analytics tools, and we do not sell your information.",
+        },
+        {
+          title: "Some answers are only yours",
+          body: "Religion, political views and who you want to meet are never shown on your profile.",
+        },
+        {
+          title: "Chats are not end-to-end encrypted",
+          body: "Messages travel over an encrypted connection and are stored on our servers.",
+        },
+        {
+          title: "You can delete everything",
+          body: (
+            <>
+              Delete your account in the app. A few safety records stay for two
+              years. <A href="#retention">See what stays.</A>
+            </>
+          ),
+        },
+      ]}
+    />
+  ),
+  contents: [
+    ["who", "Who we are"],
+    ["collect", "What we collect"],
+    ["sensitive", "Sensitive information"],
+    ["use", "Why we use it"],
+    ["visibility", "Who can see it"],
+    ["moderation", "Reports and moderation"],
+    ["sharing", "Who else receives it"],
+    ["transfers", "Where it is stored"],
+    ["retention", "How long we keep it"],
+    ["rights", "Your choices and rights"],
+    ["countries", "Your country"],
+    ["security", "Security"],
+    ["age", "Age"],
+    ["website", "This website"],
+    ["changes", "Changes and contact"],
+  ],
+  body: (
+    <>
+      <Section id="who" title="Who we are">
+        <P>
+          Simetry is a dating app for university students in Indonesia,
+          Singapore, Malaysia and Australia. It is run by{" "}
+          <Fill field="company" />, <Fill field="address" /> (“Simetry”, “we”).
+          We decide how your personal information is used and are responsible
+          for it.
+        </P>
+        <P>
+          This notice covers the Simetry mobile app and this website. For
+          privacy questions, write to <Fill field="privacyEmail" />. Our data
+          protection officer is <Fill field="dpo" />.
+        </P>
+      </Section>
+
+      <Section id="collect" title="What we collect">
+        <H3>What you give us</H3>
+        <Table
+          columns={["Information", "What it includes"]}
+          rows={[
+            [
+              "Sign-in",
+              "Your email address. If you choose Google or Apple, the identifier they give us for your account and the email address they share. A record that you accepted the community guidelines.",
+            ],
+            [
+              "Student verification",
+              "Your university email address, which tells us your university.",
+            ],
+            [
+              "Age check",
+              "Your birth date, checked when you create an account. We do not store the date.",
+            ],
+            [
+              "Profile",
+              "First name, photos, gender, faculty, what you are looking for, bio, prompt answers, interests, causes, qualities, languages, height, work, education, hometown, exercise, drinking, smoking, family plans, children and star sign. Many of these are optional.",
+            ],
+            [
+              "Private answers",
+              "Who you want to meet, whether you use Date, your religion and your political views.",
+            ],
+            [
+              "Chats",
+              "Messages, photos and videos you send, and when you have read a conversation.",
+            ],
+            [
+              "Friends plans",
+              "The title, details, place you type, date, cover photo and audience of a plan, and requests to join with their notes.",
+            ],
+            [
+              "University requests",
+              "If your university is missing, its name and email domain (the part after the @).",
+            ],
+          ]}
+        />
+        <H3>What is created as you use Simetry</H3>
+        <Table
+          columns={["Information", "What it includes"]}
+          rows={[
+            [
+              "Activity",
+              "Likes, passes, matches, which of your photos was first when someone decided, your filters and visibility settings.",
+            ],
+            [
+              "Safety",
+              "People you block, reports you make and reports about you.",
+            ],
+            [
+              "Membership",
+              "For Plus and Prime: the store’s transaction number, the product and when it ends. Apple handles the payment; we do not receive your card details.",
+            ],
+            [
+              "Technical",
+              "Sign-in sessions, and your network (IP) address while we use it to limit repeated requests. Our application logs do not record message content, email addresses or what you send in a request.",
+            ],
+          ]}
+        />
+        <P>
+          The app asks only for the photos and videos you pick. It does not ask
+          for your location, contacts, camera or microphone, and it does not
+          send push notifications today. If that changes, we will ask for your
+          permission and update this notice first.
+        </P>
+        <P>
+          We remove location and device details from photos you upload. For
+          videos we remove the usual location and device fields, but some data
+          recorded inside the video itself may remain.
+        </P>
+      </Section>
+
+      <Section id="sensitive" title="Sensitive information">
+        <P>
+          Some of what you tell us is especially sensitive. Your gender together
+          with who you want to meet can reveal your sexual orientation. Religion
+          and political views are protected by law in several of the countries
+          we serve. Some profile answers, such as the causes you care about, can
+          also say something about your beliefs.
+        </P>
+        <P>
+          We receive this only because you choose your answers in the app, and
+          we rely on your consent to hold it. For religion and political views
+          you can pick “Prefer not to say”. Those two answers are visible only
+          to you, and are not used for matching or filters.
+        </P>
+        <P>
+          You can change your answers at any time in your profile, or withdraw
+          your consent by writing to us or deleting your account. Without your
+          gender and who you want to meet, we cannot offer Date.
+        </P>
+      </Section>
+
+      <Section id="use" title="Why we use it">
+        <Table
+          columns={["Purpose", "Information used", "Legal basis"]}
+          rows={[
+            [
+              "Run your account",
+              "Sign-in, student verification, age check",
+              "Providing the service you asked for; the legal duty to keep under-18s out",
+            ],
+            [
+              "Dating, chats and plans",
+              "Profile, private answers, activity, chats, plans",
+              "Providing the service you asked for; your consent for sensitive information",
+            ],
+            [
+              "Keep members safe",
+              "Reports, blocks, request limits, moderation decisions",
+              "Our and other members’ legitimate interest in safety, and legal duties",
+            ],
+            [
+              "Memberships",
+              "Purchase records",
+              "Providing what you bought; legal duties",
+            ],
+            [
+              "Open new universities",
+              "University requests",
+              "Your consent when you send the request",
+            ],
+            [
+              "Answer you and the law",
+              "Whatever your request or a lawful order concerns",
+              "Legal duties",
+            ],
+          ]}
+        />
+        <P>
+          We do not use your information for advertising, and we do not make
+          automated decisions about you that have legal or similarly serious
+          effects.
+        </P>
+      </Section>
+
+      <Section id="visibility" title="Who can see it">
+        <H3>People in Date</H3>
+        <P>
+          When your profile is visible, students at any university on Simetry
+          can see it, not only students at yours, as long as your preferences
+          match both ways. They see your first name, photos, university, faculty
+          and the profile details you added. They do not see your email
+          addresses, who you want to meet, whether you use Date, your religion
+          or your political views.
+        </P>
+        <H3>Likes</H3>
+        <P>
+          Plus and Prime members can see the profiles of people who have liked
+          them. Free members see how many there are, a heavily blurred picture
+          and that person’s university. Prime members also see totals about
+          their own profile, such as likes per photo and which universities
+          likes come from. A university is named only once it accounts for at
+          least three likes.
+        </P>
+        <H3>Your matches</H3>
+        <P>
+          Matches can chat with you, see when you have read their messages and
+          keep seeing your profile even if you hide it or turn Date off. From
+          the match screen, either of you can share a picture showing both first
+          names, main photos and university marks.
+        </P>
+        <H3>Friends plans</H3>
+        <P>
+          People a plan is open to can see the first name, main photo,
+          university, faculty and bio of the host and the people in it, even
+          those who do not use Date. Members of a plan’s group chat see what you
+          write there.
+        </P>
+        <H3>Your controls</H3>
+        <List
+          items={[
+            "Turn off “Show me in People” to stop appearing to new people. Plans you host stay visible.",
+            "Prime members can turn on Incognito to appear only to people they have liked.",
+            "Block someone so that you no longer see each other. They are not told.",
+          ]}
+        />
+        <Note>
+          Anyone who can see something can take a screenshot of it. Share only
+          what you are comfortable with another person keeping.
+        </Note>
+      </Section>
+
+      <Section id="moderation" title="Reports and moderation">
+        <P>
+          A report holds the reason you pick and the internal account numbers of
+          you and the person reported. It does not include your messages or
+          photos. The person is not told who reported them. Authorised
+          moderators can dismiss a report, hide a profile from Date or suspend
+          an account.
+        </P>
+        <P>
+          Our moderation tools do not show private messages. Messages are not
+          end-to-end encrypted, so people who run our systems could technically
+          reach them; we allow that only when it is needed to keep the service
+          working and safe, or when the law requires it. We do not automatically
+          scan photos or messages.
+        </P>
+      </Section>
+
+      <Section id="sharing" title="Who else receives it">
+        <P>
+          We do not sell or rent your information. Besides the members described
+          above, these parties receive some of it:
+        </P>
+        <Table
+          columns={["Who", "What for"]}
+          rows={[
+            [
+              "Hosting",
+              <>
+                <Fill field="hosting" />, which runs our servers and database.
+              </>,
+            ],
+            [
+              "Photo storage",
+              <>
+                <Fill field="storage" />, which stores profile photos.
+              </>,
+            ],
+            [
+              "Email delivery",
+              <>
+                <Fill field="mailer" />, which sends your sign-in and
+                verification codes.
+              </>,
+            ],
+            [
+              "Apple",
+              "Sign in with Apple, if you use it, and purchases through the App Store.",
+            ],
+            ["Google", "Sign in with Google, if you use it."],
+            [
+              "Authorities",
+              "Police, courts or regulators, when the law requires it or to protect someone from serious harm.",
+            ],
+          ]}
+        />
+        <P>
+          Apple and Google handle information under their own privacy notices.
+          If Simetry is ever merged or sold, we will tell you before your
+          information comes under a different notice.
+        </P>
+      </Section>
+
+      <Section id="transfers" title="Where it is stored">
+        <P>
+          Our servers are with <Fill field="hosting" />. Because we serve
+          students in four countries, your information is likely to be stored or
+          handled outside the country you live in. We send it abroad only where
+          the destination protects it to a comparable standard, where a contract
+          or other safeguard requires that protection, or with your consent, as
+          the law of your country requires.
+        </P>
+      </Section>
+
+      <Section id="retention" title="How long we keep it">
+        <Table
+          columns={["Information", "Kept"]}
+          rows={[
+            ["Sign-in codes", "10 minutes."],
+            ["Code request counts", "One day."],
+            ["Sign-in sessions", "Seven days, or until you sign out."],
+            [
+              "Profile, photos and settings",
+              "Until you change or remove them, or delete your account.",
+            ],
+            ["Likes, passes and matches", "Until you delete your account."],
+            [
+              "Friends plans",
+              "Until the host deletes their account, including plans that ended or were cancelled. A cancelled plan’s cover photo is removed.",
+            ],
+            [
+              "Chats",
+              "Until you or the other person deletes their account. Unmatching or blocking removes a chat from both screens but not from our servers. You cannot delete single messages yet.",
+            ],
+            ["Reports about an active account", "While the account exists."],
+            [
+              "Backups",
+              <>
+                <Fill field="backups" />.
+              </>,
+            ],
+          ]}
+        />
+        <H3>When you delete your account</H3>
+        <P>
+          Your sign-in and university addresses, Google or Apple link, profile,
+          photos, likes, passes, matches, chats, the messages you sent in group
+          chats, the plans you host, your join requests, university requests and
+          purchase records are removed. A one-to-one chat disappears for the
+          other person too. This cannot be undone.
+        </P>
+        <P>
+          So that deleting an account is not a way past a block or a report, we
+          keep the following for <strong>two years</strong>, then delete it
+          automatically:
+        </P>
+        <List
+          items={[
+            "a scrambled, keyed fingerprint of your university address, from which the address cannot be read;",
+            "blocks you made and blocks against you, linked to your old internal account number;",
+            "the link between reports about you and that number.",
+          ]}
+        />
+        <P>
+          If you come back within two years with the same university address,
+          those blocks and reports, and any decision to hide your profile, apply
+          to your new account. After two years a report that remains has its
+          reason, its outcome, a report number and the account number of the
+          person who made it, if they are still a member. It no longer points to
+          you. We also keep your old internal account number on its own, as
+          proof that the account was deleted.
+        </P>
+      </Section>
+
+      <Section id="rights" title="Your choices and rights">
+        <P>
+          In the app you can edit or remove your photos and answers, hide your
+          profile, unblock people and delete your account (Profile, then
+          Settings, then Delete account).
+        </P>
+        <P>
+          Depending on where you live, you can also ask us to give you access to
+          or a copy of your information, correct it, delete it, limit or stop
+          how we use it, move it to another service, or withdraw your consent.
+          Write to <Fill field="privacyEmail" /> from your Simetry email
+          address. We may need to check that the request is yours, and it costs
+          nothing unless the law allows a reasonable fee.
+        </P>
+        <P>
+          Withdrawing consent does not undo what was done before, and may mean
+          we can no longer provide part of the service.
+        </P>
+      </Section>
+
+      <Section id="countries" title="Your country">
+        <H3>Indonesia</H3>
+        <P>
+          Law No. 27 of 2022 on Personal Data Protection applies. You have the
+          rights to information, access and a copy, correction, ending
+          processing and deletion, withdrawing consent, objecting to automated
+          decisions, restriction, portability and compensation. We act on
+          requests for access, correction, restriction and withdrawal of consent
+          within 3 × 24 hours. If your data is exposed, we tell you and the
+          authority in writing within 3 × 24 hours. You may complain to the
+          Ministry of Communication and Digital Affairs (Komdigi) or the
+          personal data protection authority once it operates.
+        </P>
+        <H3>Singapore</H3>
+        <P>
+          The Personal Data Protection Act 2012 applies. You may ask for access
+          and correction, and withdraw consent. We reply as soon as we can; if
+          we need more than 30 days we tell you when to expect an answer. You
+          may complain to the Personal Data Protection Commission at{" "}
+          <A href="https://www.pdpc.gov.sg">pdpc.gov.sg</A>.
+        </P>
+        <H3>Malaysia</H3>
+        <P>
+          The Personal Data Protection Act 2010, as amended in 2024, applies.
+          You may ask for access and correction, which we answer within 21 days,
+          withdraw consent, ask us to stop processing that causes damage or
+          distress, and, where technically possible, have your data sent to
+          another service. You may complain to the Personal Data Protection
+          Commissioner at <A href="https://www.pdp.gov.my">pdp.gov.my</A>.
+        </P>
+        <H3>Australia</H3>
+        <P>
+          We handle your information in line with the Privacy Act 1988 and the
+          Australian Privacy Principles. You may ask for access and correction,
+          and complain to us about how we handle your information; we respond
+          within 30 days. If you are not satisfied, you may contact the Office
+          of the Australian Information Commissioner at{" "}
+          <A href="https://www.oaic.gov.au">oaic.gov.au</A>.
+        </P>
+      </Section>
+
+      <Section id="security" title="Security">
+        <P>
+          Connections to Simetry are encrypted. Sign-in codes and session keys
+          are stored in scrambled form, your phone keeps your sign-in in its
+          secure storage, and each part of our system checks what you are
+          allowed to see. No system is perfectly secure. If a breach is likely
+          to harm you, we will tell you and the relevant authorities as the law
+          requires.
+        </P>
+      </Section>
+
+      <Section id="age" title="Age">
+        <P>
+          Simetry is only for people aged 18 or older. If you think a member is
+          under 18, report them and choose “Under 18”, or write to{" "}
+          <Fill field="privacyEmail" />. We suspend accounts that belong to
+          anyone under 18.
+        </P>
+      </Section>
+
+      <Section id="website" title="This website">
+        <P>
+          This website has no accounts or forms. It remembers in your browser’s
+          session storage that you have seen the opening animation, so it does
+          not play again in the same tab. It shows the language your browser
+          asks for. If you choose a language yourself, one cookie remembers that
+          choice for a year. We set no other cookies and use no analytics or
+          advertising. Our web host may keep ordinary server logs, such as your
+          network address and browser type. The people and conversations in
+          pictures on this site are examples.
+        </P>
+      </Section>
+
+      <Section id="changes" title="Changes and contact">
+        <P>
+          When we change this notice we update the date above. If a change is
+          important, we tell you by email or in the app before it applies.
+        </P>
+        <P>
+          Questions or complaints: <Fill field="privacyEmail" />, or{" "}
+          <Fill field="company" />, <Fill field="address" />. See also the{" "}
+          <A href="/terms">community guidelines</A> and{" "}
+          <A href="/support">Support</A>.
+        </P>
+      </Section>
+    </>
+  ),
+};

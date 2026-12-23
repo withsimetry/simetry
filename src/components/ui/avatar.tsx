@@ -53,7 +53,7 @@ function AvatarFallback({
   );
 }
 
-/** Presence dot with a soft ping, tinted rose. */
+/** Presence dot with a soft ping, tinted blue. */
 function AvatarBadge({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span

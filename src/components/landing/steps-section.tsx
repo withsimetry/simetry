@@ -1,103 +1,129 @@
 "use client";
 
-import { useState } from "react";
-import { ImageAsset, ResponsiveImage } from "@/components/common/image-asset";
+import { type ReactNode, useEffect, useRef, useState } from "react";
+import { StepPolaroid } from "@/components/landing/step-polaroid";
+import { StepCard, StepStack } from "@/components/landing/step-stack";
+import { StepStudentCards } from "@/components/landing/step-student-cards";
+import { StepTicket } from "@/components/landing/step-ticket";
+import { useVisibility } from "@/hooks/use-visibility";
+import { useI18n } from "@/i18n/client";
+import { prefersReducedMotion } from "@/lib/motion";
 
 const steps = [
   {
-    image: "add-your-actions.webp",
-    alt: "Phone mockup showing the empty My Actions screen.",
-    title: "Make it yours",
-    description:
-      "Show your campus, interests and what you’d actually like to do on a first date.",
+    key: "see",
+    place: "left",
+    className: "bg-surface",
+    Toy: StepStudentCards,
   },
   {
-    image: "pick-one-moment.webp",
-    alt: "Phone mockup showing a list of saved activities.",
-    title: "Meet someone on campus",
-    description:
-      "Discover students with something in common, from societies to favourite study spots.",
+    key: "profile",
+    place: "middle",
+    className:
+      "bg-surface bg-[radial-gradient(var(--color-accent-soft)_1.5px,transparent_1.5px)] bg-[length:16px_16px]",
+    Toy: StepPolaroid,
   },
   {
-    image: "start-small-session.webp",
-    alt: "Phone mockup showing a running timer.",
-    title: "Say hi when you both match",
-    description:
-      "Start with a shared interest, then see if you’d like to meet.",
+    key: "match",
+    place: "right",
+    className: "bg-surface",
+    Toy: StepTicket,
   },
 ] as const;
 
+// The three steps as three tilted cards, each holding something to play with.
+// Side by side they take turns, so the row never moves all at once. In one
+// column the card in the middle of the screen is the one that plays.
 export function StepsSection() {
-  const [active, setActive] = useState(0);
+  const words = useI18n().t.steps;
+  const [section, visible] = useVisibility<HTMLElement>(0.35);
+  const [turn, setTurn] = useState(0);
+  const [held, setHeld] = useState(false);
+  const stacked = useStacked();
+
+  useEffect(() => {
+    if (!visible || held || stacked || prefersReducedMotion()) return;
+    const timer = window.setTimeout(() => setTurn((turn + 1) % 3), 4600);
+    return () => window.clearTimeout(timer);
+  }, [visible, held, stacked, turn]);
+
   return (
     <section
-      className="px-[var(--gutter)] py-[var(--section-space)]"
+      className="overflow-x-clip px-[var(--gutter)] py-[var(--section-space)] text-center"
       id="how-it-works"
+      ref={section}
     >
-      <div className="mx-auto grid max-w-[1112px] grid-cols-[1fr_minmax(0,520px)] grid-rows-[auto_1fr] gap-x-14 max-[991px]:flex max-[991px]:flex-col">
-        <h2 className="col-start-1 row-start-1 text-wrap">
-          From campus to first date
-        </h2>
-        <div
-          className="col-start-1 row-start-2 min-h-[347px] w-[min(100%,480px)] self-end max-[991px]:mt-8 max-[991px]:w-full max-[991px]:self-stretch min-[768px]:max-[991px]:mt-12 min-[768px]:max-[991px]:min-h-[320px] min-[768px]:max-[991px]:pb-0 max-[767px]:min-h-[330px]"
-          role="tablist"
-          aria-label="How it works"
-        >
-          {steps.map(({ title, description }, index) => (
-            <button
-              key={title}
-              type="button"
-              id={`step-tab-${index + 1}`}
-              role="tab"
-              aria-selected={active === index}
-              aria-controls={`step-panel-${index + 1}`}
-              tabIndex={active === index ? 0 : -1}
-              onClick={() => setActive(index)}
-              className="group relative block w-full px-0 pt-6 pb-[31px] text-left text-foreground-muted [border-bottom:var(--glass-line)] aria-selected:text-foreground"
-            >
-              <span className="flex items-start gap-4 text-[32px] leading-[1.12] tracking-[-0.03em] max-[767px]:min-h-[30px] max-[767px]:text-2xl">
-                <span className="grid h-[30px] flex-[0_0_30px] place-items-center rounded-full bg-surface-muted text-center text-[14px] leading-[30px] tracking-[-0.04em] shadow-[var(--glass-shadow)] [font-family:'Geist_Mono',monospace]">
-                  0{index + 1}
-                </span>
-                {title}
-              </span>
-              <span className="grid max-h-0 overflow-hidden pl-[46px] text-[18px] leading-[27px] tracking-[-0.015em] text-foreground-secondary opacity-0 [transition:max-height_0.5s_var(--ease-roll),opacity_0.35s] group-aria-selected:max-h-40 group-aria-selected:pt-[18px] group-aria-selected:opacity-100 max-[767px]:group-aria-selected:pt-[15px]">
-                {description}
-              </span>
-            </button>
-          ))}
-        </div>
-        <div className="relative isolate col-start-2 row-span-2 row-start-1 aspect-[520/636] overflow-hidden rounded-[32px] border-2 border-[rgb(var(--surface-rgb)/45%)] bg-surface-muted @container max-[991px]:order-[-1] max-[991px]:mb-12 max-[991px]:w-[min(100%,416px)] max-[991px]:self-center max-[767px]:mb-10 max-[767px]:w-full">
-          <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
-            <ImageAsset
-              file="steps-wash.webp"
-              className="absolute top-[128.19%] left-[105.17%] h-[168.87%] w-[337.32%] max-w-none -translate-x-1/2 -translate-y-1/2 rotate-[-157.91deg] [filter:var(--art-tint)] [scale:1_-1]"
-            />
-            <ImageAsset
-              file="steps-wash.webp"
-              className="absolute top-[23.79%] left-[166.17%] h-[168.87%] w-[337.32%] max-w-none -translate-x-1/2 -translate-y-1/2 rotate-[22.91deg] [filter:var(--art-tint)]"
-            />
-          </div>
-          {steps.map(({ title, image, alt }, index) => (
-            <div
-              key={title}
-              className="absolute inset-0 grid place-items-center opacity-0 transition-opacity [transition-duration:var(--step-crossfade)] data-[active=true]:opacity-100"
-              role="tabpanel"
-              id={`step-panel-${index + 1}`}
-              aria-labelledby={`step-tab-${index + 1}`}
-              aria-hidden={active !== index}
-              data-active={active === index}
-            >
-              <ResponsiveImage
-                className="w-[83.33%] [height:calc(83.33cqw*1.224)] motion-safe:min-[768px]:animate-[phone-float_14s_ease-in-out_infinite]"
-                imgClassName="block h-full w-full object-fill"
-                file={image}
-                alt={alt}
-              />
+      <h2 className="text-wrap">{words.title}</h2>
+      <StepStack>
+        {steps.map(({ key, place, className, Toy }, index) => (
+          <StepCard
+            key={key}
+            place={place}
+            className={`items-center gap-4 p-7 text-center! max-[1199px]:px-5 ${className}`}
+            onEnter={() => {
+              setHeld(true);
+              setTurn(index);
+            }}
+            onLeave={() => setHeld(false)}
+          >
+            <div>
+              <h3 className="m-0 text-[26px] leading-[1.15] tracking-[-0.03em] max-[1199px]:text-[22px]">
+                {words[key].title}
+              </h3>
+              <p className="mt-1.5 mb-0 text-[15px] leading-5 opacity-80">
+                {words[key].line}
+              </p>
             </div>
-          ))}
-        </div>
-      </div>
+            <Stage turn={visible && turn === index} stacked={stacked}>
+              {(active) => <Toy active={active} />}
+            </Stage>
+          </StepCard>
+        ))}
+      </StepStack>
     </section>
+  );
+}
+
+function useStacked() {
+  const [stacked, setStacked] = useState(false);
+  useEffect(() => {
+    const narrow = matchMedia("(max-width: 991px)");
+    const read = () => setStacked(narrow.matches);
+    read();
+    narrow.addEventListener("change", read);
+    return () => narrow.removeEventListener("change", read);
+  }, []);
+  return stacked;
+}
+
+function Stage({
+  turn,
+  stacked,
+  children,
+}: {
+  turn: boolean;
+  stacked: boolean;
+  children: (active: boolean) => ReactNode;
+}) {
+  const stage = useRef<HTMLDivElement>(null);
+  const [centred, setCentred] = useState(false);
+  useEffect(() => {
+    if (!stage.current) return;
+    // A line across the middle of the screen: only one card can be on it.
+    const observer = new IntersectionObserver(
+      ([entry]) => setCentred(entry.isIntersecting),
+      { rootMargin: "-50% 0px -50% 0px" },
+    );
+    observer.observe(stage.current);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      className="pointer-events-auto my-auto flex w-full flex-col items-center gap-3"
+      ref={stage}
+    >
+      {children(stacked ? centred : turn)}
+    </div>
   );
 }

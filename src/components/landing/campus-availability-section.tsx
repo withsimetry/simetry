@@ -4,27 +4,33 @@ import Image from "next/image";
 import { type KeyboardEvent, useEffect, useRef, useState } from "react";
 import { MovingLabel } from "@/components/common/moving-label";
 import { campusRollout } from "@/data/campus-rollout";
+import { useI18n } from "@/i18n/client";
+import { fill } from "@/i18n/fill";
 import { actionClass } from "@/lib/action-class";
 import { prefersReducedMotion } from "@/lib/motion";
 
-const countryViews = campusRollout.map(({ universities, ...country }) => ({
-  ...country,
-  universities: universities.map((university) => ({
-    ...university,
-    country: country.name,
-  })),
-}));
-
-const campusViews = [
-  {
-    code: null,
-    name: "All countries",
-    universities: countryViews.flatMap(({ universities }) => universities),
-  },
-  ...countryViews,
-];
-
 export function CampusAvailabilitySection() {
+  const words = useI18n().t.campuses;
+  // The list is generated with English country names; ours come by code.
+  const countryViews = campusRollout.map(({ universities, code }) => {
+    const name = words.countries[code as keyof typeof words.countries];
+    return {
+      code,
+      name,
+      universities: universities.map((university) => ({
+        ...university,
+        country: name,
+      })),
+    };
+  });
+  const campusViews = [
+    {
+      code: null,
+      name: words.all,
+      universities: countryViews.flatMap(({ universities }) => universities),
+    },
+    ...countryViews,
+  ];
   const [selected, setSelected] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
   const [menuAbove, setMenuAbove] = useState(false);
@@ -148,9 +154,9 @@ export function CampusAvailabilitySection() {
     >
       <div className="mx-auto max-w-7xl">
         <header>
-          <h2 id="campuses-title">Coming to campus</h2>
+          <h2 id="campuses-title">{words.title}</h2>
           <p className="text-foreground-secondary mx-auto mt-3 max-w-[28rem] text-base md:mt-4 md:text-lg">
-            Explore the universities shortlisted for our first ASEAN rollout.
+            {words.body}
           </p>
         </header>
 
@@ -163,7 +169,7 @@ export function CampusAvailabilitySection() {
             className={actionClass({ secondary: true, className: "gap-2.5" })}
             type="button"
             ref={trigger}
-            aria-label={`Country: ${country.name}`}
+            aria-label={fill(words.countryButton, { name: country.name })}
             aria-haspopup="menu"
             aria-expanded={menuOpen}
             aria-controls="campus-country-menu"
@@ -188,7 +194,7 @@ export function CampusAvailabilitySection() {
             className={`absolute left-1/2 z-[2] max-h-[min(340px,45svh)] w-max min-w-[192px] -translate-x-1/2 overflow-y-auto overscroll-contain rounded-2xl border border-[rgb(var(--scrim-rgb)/10%)] bg-surface p-[5px] shadow-[0_12px_32px_rgb(var(--shadow-rgb)/12%)] transition-[opacity,visibility,translate,scale] duration-300 ease-[var(--ease-roll)] motion-reduce:[transition-delay:0s] ${menuPositionClass} ${menuVisibilityClass}`}
             id="campus-country-menu"
             role="menu"
-            aria-label="Choose a country"
+            aria-label={words.choose}
             inert={!menuOpen}
             data-lenis-prevent
             ref={menu}
@@ -229,29 +235,34 @@ export function CampusAvailabilitySection() {
               key={name}
               className="[grid-area:1/1] grid min-w-0 place-items-center opacity-0 pointer-events-none transition-[opacity] [transition-duration:var(--step-crossfade)] aria-[hidden=true]:absolute aria-[hidden=true]:inset-0 aria-[hidden=false]:z-[1] aria-[hidden=false]:opacity-100 aria-[hidden=false]:pointer-events-auto data-[all=true]:items-start"
               data-all={code === null}
-              aria-label={code ? `Universities in ${name}` : "All universities"}
+              aria-label={
+                code ? fill(words.inCountry, { name }) : words.allUniversities
+              }
               aria-hidden={selected !== index}
             >
-              <ul className="m-0 flex w-full list-none flex-wrap items-center justify-center gap-y-8 gap-x-12 p-0 min-[768px]:gap-y-12 min-[768px]:gap-x-16 min-[992px]:gap-y-20 min-[992px]:gap-x-25">
-                {universities.map(({ name, logo, country, ratio }) => (
-                  <li className="flex min-w-0" key={logo}>
+              <ul className="m-0 flex w-full list-none flex-wrap items-center justify-center gap-x-4 gap-y-7 p-0 min-[768px]:gap-x-10 min-[768px]:gap-y-12">
+                {universities.map(({ id, name, short, logo, country }) => (
+                  <li className="flex min-w-0" key={id}>
                     <button
                       type="button"
                       className="group relative inline-flex items-center justify-center rounded-xl"
                       aria-label={code === null ? `${name}, ${country}` : name}
                     >
-                      <span
-                        className="block h-16 min-w-16 md:h-18 md:min-w-18"
-                        style={{ aspectRatio: ratio }}
-                      >
-                        <Image
-                          src={`/campuses/${logo}.png`}
-                          width={160}
-                          height={80}
-                          className="block h-full w-full object-contain"
-                          alt=""
-                          unoptimized
-                        />
+                      {/* The same box for every mark, so a long wordmark does
+                          not outgrow a crest. */}
+                      <span className="flex h-12 w-24 items-center justify-center md:h-16 md:w-40">
+                        {logo ? (
+                          <Image
+                            src={`/campuses/${logo}.png`}
+                            width={160}
+                            height={64}
+                            className="block h-full w-full object-contain"
+                            alt=""
+                            unoptimized
+                          />
+                        ) : (
+                          <span className="text-base font-medium">{short}</span>
+                        )}
                       </span>
                       <span
                         aria-hidden="true"
@@ -271,16 +282,6 @@ export function CampusAvailabilitySection() {
             </section>
           ))}
         </div>
-
-        <p className="text-foreground-secondary text-sm tracking-normal">
-          Sign-ups aren’t open yet.{" "}
-          <a
-            href="/changelog"
-            className="text-foreground underline underline-offset-[3px]"
-          >
-            Read launch updates
-          </a>
-        </p>
       </div>
     </section>
   );

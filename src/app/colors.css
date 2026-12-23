@@ -1,53 +1,57 @@
 :root {
   /* Channels shared by solid colors and translucent layers. */
   --surface-rgb: 255 255 255;
-  --ink-rgb: 47 25 43;
-  --accent-rgb: 171 36 93;
-  --accent-deep-rgb: 100 28 72;
-  --glow-rgb: 226 104 163;
-  --shadow-rgb: 28 10 26;
-  --scrim-rgb: 45 13 36;
-  --photo-scrim-rgb: 52 20 52;
-  --art-tint: hue-rotate(-48deg) saturate(0.78);
+  --ink-rgb: 24 28 37;
+  --accent-rgb: 36 71 255;
+  --accent-deep-rgb: 23 52 153;
+  --glow-rgb: 143 168 255;
+  --shadow-rgb: 11 11 11;
+  --scrim-rgb: 26 26 26;
+  --photo-scrim-rgb: 17 21 27;
+  /* Turns the orange glows in the feature cards blue. */
+  --art-tint: hue-rotate(200deg) saturate(0.9);
 }
 
+/* The mobile app's palette: charcoal is read, blue marks what is yours or
+   highlighted. Call-to-action buttons on the site are charcoal, like the
+   app's opening screen. */
 @theme static {
   /* Surfaces */
-  --color-canvas: #fff5f8;
+  --color-canvas: #f8f9fb;
   --color-surface: rgb(var(--surface-rgb));
-  --color-surface-muted: #f7e6ef;
-  --color-surface-dark: #3d1734;
+  --color-surface-muted: #eceff4;
+  --color-surface-dark: #11151b;
   --color-surface-glass: rgb(var(--surface-rgb) / 80%);
-  --color-divider: #ba9aa9;
+  --color-divider: #d2d7e1;
 
   /* Text and links */
   --color-foreground: rgb(var(--ink-rgb));
-  --color-foreground-secondary: #604354;
-  --color-foreground-muted: #745369;
+  --color-foreground-secondary: #424957;
+  --color-foreground-muted: #5b6372;
   --color-foreground-on-dark: rgb(var(--surface-rgb));
 
   /* Brand and focus */
   /* One soft wash per Plans category (app). */
-  --color-plan-concert: #f7cbdd;
-  --color-plan-study: #e6d6f2;
+  --color-plan-concert: #dde3ff;
+  --color-plan-study: #f4ebc1;
   --color-plan-sport: #ffe0c2;
   --color-plan-food: #ffd9cf;
   --color-plan-trip: #d9e8dc;
   --color-plan-hangout: #d8e3f5;
-  --color-action-primary: #7e2253;
+  --color-action-primary: rgb(var(--ink-rgb));
   --color-accent: rgb(var(--accent-rgb));
   --color-accent-deep: rgb(var(--accent-deep-rgb));
-  --color-accent-soft: #f1c6d9;
-  --color-focus: #ad2063;
+  --color-accent-soft: #e7ecff;
+  --color-focus: rgb(var(--accent-rgb));
 
   /* shadcn/ui roles, mapped onto the Simetry palette above. `accent` stays
-     the brand rose; component hover fills use `muted` instead. */
+     the brand blue; component hover fills use `muted` instead. */
   --color-background: var(--color-canvas);
   --color-card: var(--color-surface);
   --color-card-foreground: var(--color-foreground);
   --color-popover: var(--color-surface);
   --color-popover-foreground: var(--color-foreground);
-  --color-primary: var(--color-action-primary);
+  --color-primary: var(--color-accent);
   --color-primary-foreground: var(--color-foreground-on-dark);
   --color-secondary: var(--color-surface-muted);
   --color-secondary-foreground: var(--color-foreground);
