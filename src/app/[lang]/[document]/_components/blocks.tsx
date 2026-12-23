@@ -1,8 +1,6 @@
 import type { ReactNode } from "react";
 import { localePath } from "@/i18n/config";
-import { fill } from "@/i18n/fill";
-import { getDictionary, getLocale } from "@/i18n/server";
-import { type OperatorField, operator } from "../_content/operator";
+import { getLocale } from "@/i18n/server";
 
 const linkLook =
   "text-foreground underline decoration-[rgb(var(--scrim-rgb)/30%)] underline-offset-4 hover:decoration-foreground";
@@ -30,19 +28,9 @@ export async function A({
   );
 }
 
-/** A company detail, or a marked gap while it has not been filled in. */
-export async function Fill({ field }: { field: OperatorField }) {
-  const value = operator[field];
-  if (!value) {
-    const { documents } = await getDictionary();
-    return (
-      <mark className="rounded-md border border-dashed border-accent bg-accent-soft px-1.5 text-[0.9em] text-accent-deep">
-        [{fill(documents.toFill, { label: documents.operator[field] })}]
-      </mark>
-    );
-  }
-  if (value.includes("@")) return <A href={`mailto:${value}`}>{value}</A>;
-  return value;
+/** A contact address as a link. */
+export function Mail({ address }: { address: string }) {
+  return <A href={`mailto:${address}`}>{address}</A>;
 }
 
 export function Section({

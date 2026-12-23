@@ -1,15 +1,15 @@
 import {
   A,
-  Fill,
   H3,
   Highlights,
   List,
+  Mail,
   Note,
   P,
   Section,
   Table,
 } from "../../_components/blocks";
-import { lastUpdated } from "../operator";
+import { lastUpdated, operator } from "../operator";
 import type { DocumentPage } from "../types";
 
 export const privacy: DocumentPage = {
@@ -81,16 +81,36 @@ export const privacy: DocumentPage = {
       <Section id="who" title="Siapa kami">
         <P>
           Simetry adalah aplikasi kencan untuk mahasiswa di Indonesia,
-          Singapura, Malaysia, dan Australia. Simetry dijalankan oleh{" "}
-          <Fill field="company" />, <Fill field="address" /> (“Simetry”,
-          “kami”). Kami yang menentukan bagaimana data pribadimu dipakai dan
-          bertanggung jawab atasnya.
+          Singapura, Malaysia, dan Australia.{" "}
+          {operator.company && operator.address
+            ? `Simetry dijalankan oleh ${operator.company}, ${operator.address} (“Simetry”, “kami”).`
+            : "“Kami” berarti pengelola Simetry."}{" "}
+          Kami yang menentukan bagaimana data pribadimu dipakai dan bertanggung
+          jawab atasnya.
         </P>
         <P>
           Pemberitahuan ini mencakup aplikasi ponsel Simetry dan situs ini.
-          Untuk pertanyaan privasi, kirim email ke <Fill field="privacyEmail" />
-          . Pejabat pelindungan data pribadi kami adalah <Fill field="dpo" />.
+          {operator.privacyEmail && (
+            <>
+              {" "}
+              Untuk pertanyaan privasi, kirim email ke{" "}
+              <Mail address={operator.privacyEmail} />.
+            </>
+          )}
+          {operator.dpo &&
+            ` Pejabat pelindungan data pribadi kami adalah ${operator.dpo}.`}
         </P>
+        {!(
+          operator.company &&
+          operator.address &&
+          operator.privacyEmail &&
+          operator.dpo
+        ) && (
+          <P>
+            Data lengkap perusahaan dan kontak kami akan dicantumkan di sini
+            sebelum app dibuka.
+          </P>
+        )}
       </Section>
 
       <Section id="collect" title="Yang kami kumpulkan">
@@ -100,7 +120,7 @@ export const privacy: DocumentPage = {
           rows={[
             [
               "Masuk",
-              "Alamat emailmu. Kalau kamu memilih Google atau Apple, pengenal yang mereka berikan untuk akunmu dan alamat email yang mereka bagikan. Catatan bahwa kamu menyetujui pedoman komunitas.",
+              "Alamat emailmu. Kalau kamu memilih Google, Apple, Microsoft, atau LinkedIn, pengenal yang mereka berikan untuk akunmu dan alamat email yang mereka bagikan. Catatan bahwa kamu menyetujui pedoman komunitas.",
             ],
             [
               "Verifikasi mahasiswa",
@@ -306,29 +326,30 @@ export const privacy: DocumentPage = {
           rows={[
             [
               "Hosting",
-              <>
-                <Fill field="hosting" />, yang menjalankan server dan basis data
-                kami.
-              </>,
+              operator.hosting
+                ? `${operator.hosting}, yang menjalankan server dan basis data kami.`
+                : "Penyedia hosting yang menjalankan server dan basis data kami.",
             ],
             [
               "Penyimpanan foto",
-              <>
-                <Fill field="storage" />, yang menyimpan foto profil.
-              </>,
+              operator.storage
+                ? `${operator.storage}, yang menyimpan foto profil.`
+                : "Penyedia penyimpanan untuk foto profil.",
             ],
             [
               "Pengiriman email",
-              <>
-                <Fill field="mailer" />, yang mengirim kode masuk dan
-                verifikasimu.
-              </>,
+              operator.mailer
+                ? `${operator.mailer}, yang mengirim kode masuk dan verifikasimu.`
+                : "Layanan email yang mengirim kode masuk dan verifikasimu.",
             ],
             [
               "Apple",
               "Masuk dengan Apple, kalau kamu memakainya, dan pembelian lewat App Store.",
             ],
             ["Google", "Masuk dengan Google, kalau kamu memakainya."],
+            ["Microsoft", "Masuk dengan Microsoft, kalau kamu memakainya."],
+            ["LinkedIn", "Masuk dengan LinkedIn, kalau kamu memakainya."],
+            ["Vercel", "Menjalankan hosting situs ini."],
             [
               "Pihak berwenang",
               "Polisi, pengadilan, atau regulator, bila diwajibkan hukum atau untuk melindungi seseorang dari bahaya serius.",
@@ -336,21 +357,24 @@ export const privacy: DocumentPage = {
           ]}
         />
         <P>
-          Apple dan Google mengelola informasi berdasarkan pemberitahuan privasi
-          mereka sendiri. Kalau Simetry suatu saat digabung atau dijual, kami
-          akan memberi tahumu sebelum informasimu berada di bawah pemberitahuan
-          yang berbeda.
+          {!(operator.hosting && operator.storage && operator.mailer) &&
+            "Nama penyedia hosting, penyimpanan, dan email kami akan dicantumkan di sini sebelum app dibuka. "}
+          Apple, Google, Microsoft, LinkedIn, dan Vercel mengelola informasi
+          berdasarkan pemberitahuan privasi mereka sendiri. Kalau Simetry suatu
+          saat digabung atau dijual, kami akan memberi tahumu sebelum
+          informasimu berada di bawah pemberitahuan yang berbeda.
         </P>
       </Section>
 
       <Section id="transfers" title="Tempat penyimpanan">
         <P>
-          Server kami ada pada <Fill field="hosting" />. Karena kami melayani
-          mahasiswa di empat negara, informasimu kemungkinan disimpan atau
-          diproses di luar negara tempat tinggalmu. Kami mengirimnya ke luar
-          negeri hanya bila tempat tujuan melindunginya dengan standar yang
-          setara, bila kontrak atau pengaman lain mewajibkan perlindungan itu,
-          atau dengan persetujuanmu, sesuai yang diwajibkan hukum negaramu.
+          {operator.hosting && `Server kami ada pada ${operator.hosting}. `}
+          Karena kami melayani mahasiswa di empat negara, informasimu
+          kemungkinan disimpan atau diproses di luar negara tempat tinggalmu.
+          Kami mengirimnya ke luar negeri hanya bila tempat tujuan melindunginya
+          dengan standar yang setara, bila kontrak atau pengaman lain mewajibkan
+          perlindungan itu, atau dengan persetujuanmu, sesuai yang diwajibkan
+          hukum negaramu.
         </P>
       </Section>
 
@@ -377,19 +401,19 @@ export const privacy: DocumentPage = {
             ["Laporan tentang akun aktif", "Selama akunnya ada."],
             [
               "Cadangan",
-              <>
-                <Fill field="backups" />.
-              </>,
+              operator.backupDays
+                ? `Paling lama ${operator.backupDays} hari.`
+                : "Lamanya akan dicantumkan di sini sebelum app dibuka.",
             ],
           ]}
         />
         <H3>Saat kamu menghapus akun</H3>
         <P>
-          Alamat masuk dan kampusmu, tautan Google atau Apple, profil, foto,
-          like, lewati, match, chat, pesan yang kamu kirim di grup chat, rencana
-          yang kamu adakan, permintaan gabungmu, pengajuan kampus, dan catatan
-          pembelian dihapus. Chat pribadi juga hilang bagi lawan bicaramu. Ini
-          tidak bisa dibatalkan.
+          Alamat masuk dan kampusmu, tautan ke Google, Apple, Microsoft, atau
+          LinkedIn, profil, foto, like, lewati, match, chat, pesan yang kamu
+          kirim di grup chat, rencana yang kamu adakan, permintaan gabungmu,
+          pengajuan kampus, dan catatan pembelian dihapus. Chat pribadi juga
+          hilang bagi lawan bicaramu. Ini tidak bisa dibatalkan.
         </P>
         <P>
           Supaya menghapus akun tidak menjadi cara lolos dari blokir atau
@@ -424,10 +448,17 @@ export const privacy: DocumentPage = {
           Tergantung tempat tinggalmu, kamu juga bisa meminta kami memberi akses
           atau salinan informasimu, mengoreksinya, menghapusnya, membatasi atau
           menghentikan pemakaiannya, memindahkannya ke layanan lain, atau
-          mencabut persetujuanmu. Kirim email ke <Fill field="privacyEmail" />{" "}
-          dari alamat email Simetry-mu. Kami mungkin perlu memastikan permintaan
-          itu memang darimu, dan tidak ada biaya kecuali hukum mengizinkan biaya
-          yang wajar.
+          mencabut persetujuanmu.{" "}
+          {operator.privacyEmail ? (
+            <>
+              Kirim email ke <Mail address={operator.privacyEmail} /> dari
+              alamat email Simetry-mu.
+            </>
+          ) : (
+            "Alamat untuk permintaan ini akan dicantumkan di sini sebelum app dibuka."
+          )}{" "}
+          Kami mungkin perlu memastikan permintaan itu memang darimu, dan tidak
+          ada biaya kecuali hukum mengizinkan biaya yang wajar.
         </P>
         <P>
           Mencabut persetujuan tidak membatalkan hal yang sudah dilakukan
@@ -492,9 +523,14 @@ export const privacy: DocumentPage = {
       <Section id="age" title="Usia">
         <P>
           Simetry hanya untuk orang berusia 18 tahun atau lebih. Kalau menurutmu
-          ada anggota di bawah 18 tahun, laporkan dan pilih “Di bawah 18 tahun”,
-          atau kirim email ke <Fill field="privacyEmail" />. Kami menangguhkan
-          akun milik siapa pun yang berusia di bawah 18 tahun.
+          ada anggota di bawah 18 tahun, laporkan dan pilih “Di bawah 18 tahun”
+          {operator.privacyEmail && (
+            <>
+              , atau kirim email ke <Mail address={operator.privacyEmail} />
+            </>
+          )}
+          . Kami menangguhkan akun milik siapa pun yang berusia di bawah 18
+          tahun.
         </P>
       </Section>
 
@@ -505,10 +541,10 @@ export const privacy: DocumentPage = {
           supaya tidak diputar lagi di tab yang sama. Situs tampil dalam bahasa
           Inggris kecuali kamu memilih bahasa lain; satu cookie lalu mengingat
           pilihan itu selama satu tahun. Kami tidak memasang cookie lain dan
-          tidak memakai analitik atau iklan. Penyedia hosting situs kami mungkin
-          menyimpan log server biasa, seperti alamat jaringan dan jenis
-          browsermu. Orang dan percakapan dalam gambar di situs ini hanya
-          contoh.
+          tidak memakai analitik atau iklan. Penyedia hosting situs kami,
+          Vercel, mungkin menyimpan log server biasa, seperti alamat jaringan
+          dan jenis browsermu. Orang dan percakapan dalam gambar di situs ini
+          hanya contoh.
         </P>
       </Section>
 
@@ -519,9 +555,18 @@ export const privacy: DocumentPage = {
           sebelum berlaku.
         </P>
         <P>
-          Pertanyaan atau keluhan: <Fill field="privacyEmail" />, atau{" "}
-          <Fill field="company" />, <Fill field="address" />. Lihat juga{" "}
-          <A href="/terms">pedoman komunitas</A> dan{" "}
+          Pertanyaan atau keluhan:{" "}
+          {operator.privacyEmail ? (
+            <>
+              <Mail address={operator.privacyEmail} />.
+            </>
+          ) : (
+            "kontak kami akan dicantumkan di sini sebelum app dibuka."
+          )}{" "}
+          {operator.company &&
+            operator.address &&
+            `${operator.company}, ${operator.address}. `}
+          Lihat juga <A href="/terms">pedoman komunitas</A> dan{" "}
           <A href="/support">Bantuan</A>.
         </P>
       </Section>

@@ -2,7 +2,7 @@
  * The site's public address, used by canonical links, the sitemap, robots.txt
  * and structured data. Set SITE_URL where the site is built to change it.
  */
-export const siteUrl = process.env.SITE_URL ?? "https://simetry.app";
+export const siteUrl = process.env.SITE_URL ?? "https://www.simetry.app";
 
 export const siteName = "Simetry";
 

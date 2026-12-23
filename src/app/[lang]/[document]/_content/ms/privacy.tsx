@@ -1,15 +1,15 @@
 import {
   A,
-  Fill,
   H3,
   Highlights,
   List,
+  Mail,
   Note,
   P,
   Section,
   Table,
 } from "../../_components/blocks";
-import { lastUpdated } from "../operator";
+import { lastUpdated, operator } from "../operator";
 import type { DocumentPage } from "../types";
 
 export const privacy: DocumentPage = {
@@ -82,16 +82,36 @@ export const privacy: DocumentPage = {
       <Section id="who" title="Siapa kami">
         <P>
           Simetry ialah aplikasi dating untuk pelajar universiti di Indonesia,
-          Singapura, Malaysia dan Australia. Ia dikendalikan oleh{" "}
-          <Fill field="company" />, <Fill field="address" /> (“Simetry”,
-          “kami”). Kami menentukan bagaimana data peribadi anda digunakan dan
+          Singapura, Malaysia dan Australia.{" "}
+          {operator.company && operator.address
+            ? `Ia dikendalikan oleh ${operator.company}, ${operator.address} (“Simetry”, “kami”).`
+            : "“Kami” bermaksud pengendali Simetry."}{" "}
+          Kami menentukan bagaimana data peribadi anda digunakan dan
           bertanggungjawab ke atasnya.
         </P>
         <P>
           Notis ini meliputi aplikasi mudah alih Simetry dan laman web ini.
-          Untuk soalan privasi, e-mel <Fill field="privacyEmail" />. Pegawai
-          perlindungan data kami ialah <Fill field="dpo" />.
+          {operator.privacyEmail && (
+            <>
+              {" "}
+              Untuk soalan privasi, e-mel{" "}
+              <Mail address={operator.privacyEmail} />.
+            </>
+          )}
+          {operator.dpo &&
+            ` Pegawai perlindungan data kami ialah ${operator.dpo}.`}
         </P>
+        {!(
+          operator.company &&
+          operator.address &&
+          operator.privacyEmail &&
+          operator.dpo
+        ) && (
+          <P>
+            Butiran penuh syarikat dan cara menghubungi kami akan diterbitkan di
+            sini sebelum app dibuka.
+          </P>
+        )}
       </Section>
 
       <Section id="collect" title="Apa yang kami kumpul">
@@ -101,7 +121,7 @@ export const privacy: DocumentPage = {
           rows={[
             [
               "Log masuk",
-              "Alamat e-mel anda. Jika anda memilih Google atau Apple, pengecam yang mereka berikan untuk akaun anda dan alamat e-mel yang mereka kongsikan. Rekod bahawa anda menerima garis panduan komuniti.",
+              "Alamat e-mel anda. Jika anda memilih Google, Apple, Microsoft atau LinkedIn, pengecam yang mereka berikan untuk akaun anda dan alamat e-mel yang mereka kongsikan. Rekod bahawa anda menerima garis panduan komuniti.",
             ],
             [
               "Pengesahan pelajar",
@@ -312,23 +332,21 @@ export const privacy: DocumentPage = {
           rows={[
             [
               "Pengehosan",
-              <>
-                <Fill field="hosting" />, yang menjalankan pelayan dan pangkalan
-                data kami.
-              </>,
+              operator.hosting
+                ? `${operator.hosting}, yang menjalankan pelayan dan pangkalan data kami.`
+                : "Penyedia pengehosan yang menjalankan pelayan dan pangkalan data kami.",
             ],
             [
               "Storan gambar",
-              <>
-                <Fill field="storage" />, yang menyimpan gambar profil.
-              </>,
+              operator.storage
+                ? `${operator.storage}, yang menyimpan gambar profil.`
+                : "Penyedia storan untuk gambar profil.",
             ],
             [
               "Penghantaran e-mel",
-              <>
-                <Fill field="mailer" />, yang menghantar kod log masuk dan
-                pengesahan anda.
-              </>,
+              operator.mailer
+                ? `${operator.mailer}, yang menghantar kod log masuk dan pengesahan anda.`
+                : "Perkhidmatan e-mel yang menghantar kod log masuk dan pengesahan anda.",
             ],
             [
               "Apple",
@@ -336,27 +354,40 @@ export const privacy: DocumentPage = {
             ],
             ["Google", "Log masuk dengan Google, jika anda menggunakannya."],
             [
+              "Microsoft",
+              "Log masuk dengan Microsoft, jika anda menggunakannya.",
+            ],
+            [
+              "LinkedIn",
+              "Log masuk dengan LinkedIn, jika anda menggunakannya.",
+            ],
+            ["Vercel", "Menjadi hos laman web ini."],
+            [
               "Pihak berkuasa",
               "Polis, mahkamah atau pengawal selia, apabila dikehendaki undang-undang atau untuk melindungi seseorang daripada bahaya serius.",
             ],
           ]}
         />
         <P>
-          Apple dan Google mengendalikan maklumat di bawah notis privasi mereka
-          sendiri. Jika Simetry digabungkan atau dijual, kami akan memberitahu
-          anda sebelum maklumat anda tertakluk kepada notis yang lain.
+          {!(operator.hosting && operator.storage && operator.mailer) &&
+            "Nama penyedia pengehosan, storan dan e-mel kami akan diterbitkan di sini sebelum app dibuka. "}
+          Apple, Google, Microsoft, LinkedIn dan Vercel mengendalikan maklumat
+          di bawah notis privasi mereka sendiri. Jika Simetry digabungkan atau
+          dijual, kami akan memberitahu anda sebelum maklumat anda tertakluk
+          kepada notis yang lain.
         </P>
       </Section>
 
       <Section id="transfers" title="Tempat penyimpanan">
         <P>
-          Pelayan kami disediakan oleh <Fill field="hosting" />. Kerana kami
-          berkhidmat untuk pelajar di empat negara, maklumat anda berkemungkinan
-          disimpan atau dikendalikan di luar negara tempat anda tinggal. Kami
-          menghantarnya ke luar negara hanya apabila destinasi melindunginya
-          pada tahap yang setanding, apabila kontrak atau perlindungan lain
-          mewajibkannya, atau dengan persetujuan anda, sebagaimana dikehendaki
-          undang-undang negara anda.
+          {operator.hosting &&
+            `Pelayan kami disediakan oleh ${operator.hosting}. `}
+          Kerana kami berkhidmat untuk pelajar di empat negara, maklumat anda
+          berkemungkinan disimpan atau dikendalikan di luar negara tempat anda
+          tinggal. Kami menghantarnya ke luar negara hanya apabila destinasi
+          melindunginya pada tahap yang setanding, apabila kontrak atau
+          perlindungan lain mewajibkannya, atau dengan persetujuan anda,
+          sebagaimana dikehendaki undang-undang negara anda.
         </P>
       </Section>
 
@@ -383,20 +414,20 @@ export const privacy: DocumentPage = {
             ["Laporan tentang akaun aktif", "Selagi akaun itu wujud."],
             [
               "Sandaran",
-              <>
-                <Fill field="backups" />.
-              </>,
+              operator.backupDays
+                ? `Sehingga ${operator.backupDays} hari.`
+                : "Tempohnya akan dinyatakan di sini sebelum app dibuka.",
             ],
           ]}
         />
         <H3>Apabila anda memadam akaun</H3>
         <P>
-          Alamat log masuk dan universiti anda, pautan Google atau Apple,
-          profil, gambar, like, langkauan, match, sembang, mesej yang anda
-          hantar dalam sembang kumpulan, rancangan yang anda anjurkan,
-          permintaan sertai anda, permintaan universiti dan rekod pembelian
-          dibuang. Sembang satu lawan satu turut hilang bagi orang itu. Ini
-          tidak boleh dibuat asal.
+          Alamat log masuk dan universiti anda, pautan ke Google, Apple,
+          Microsoft atau LinkedIn, profil, gambar, like, langkauan, match,
+          sembang, mesej yang anda hantar dalam sembang kumpulan, rancangan yang
+          anda anjurkan, permintaan sertai anda, permintaan universiti dan rekod
+          pembelian dibuang. Sembang satu lawan satu turut hilang bagi orang
+          itu. Ini tidak boleh dibuat asal.
         </P>
         <P>
           Supaya memadam akaun bukan jalan untuk mengelak sekatan atau laporan,
@@ -431,10 +462,17 @@ export const privacy: DocumentPage = {
           Bergantung pada tempat tinggal anda, anda juga boleh meminta kami
           memberi akses atau salinan maklumat anda, membetulkannya, memadamnya,
           mengehadkan atau menghentikan penggunaannya, memindahkannya ke
-          perkhidmatan lain, atau menarik balik persetujuan anda. E-mel{" "}
-          <Fill field="privacyEmail" /> daripada alamat e-mel Simetry anda. Kami
-          mungkin perlu menyemak bahawa permintaan itu daripada anda, dan ia
-          percuma melainkan undang-undang membenarkan bayaran yang munasabah.
+          perkhidmatan lain, atau menarik balik persetujuan anda.{" "}
+          {operator.privacyEmail ? (
+            <>
+              E-mel <Mail address={operator.privacyEmail} /> daripada alamat
+              e-mel Simetry anda.
+            </>
+          ) : (
+            "Alamat untuk permintaan ini akan diterbitkan di sini sebelum app dibuka."
+          )}{" "}
+          Kami mungkin perlu menyemak bahawa permintaan itu daripada anda, dan
+          ia percuma melainkan undang-undang membenarkan bayaran yang munasabah.
         </P>
         <P>
           Menarik balik persetujuan tidak membatalkan apa yang telah dibuat
@@ -503,8 +541,13 @@ export const privacy: DocumentPage = {
         <P>
           Simetry hanya untuk orang berumur 18 tahun ke atas. Jika anda rasa
           seorang ahli berumur bawah 18 tahun, laporkan dan pilih “Bawah 18
-          tahun”, atau e-mel <Fill field="privacyEmail" />. Kami menggantung
-          akaun milik sesiapa yang berumur bawah 18 tahun.
+          tahun”
+          {operator.privacyEmail && (
+            <>
+              , atau e-mel <Mail address={operator.privacyEmail} />
+            </>
+          )}
+          . Kami menggantung akaun milik sesiapa yang berumur bawah 18 tahun.
         </P>
       </Section>
 
@@ -515,9 +558,9 @@ export const privacy: DocumentPage = {
           dimainkan semula dalam tab yang sama. Ia dipaparkan dalam bahasa
           Inggeris melainkan anda memilih bahasa lain; satu kuki kemudian
           mengingati pilihan itu selama setahun. Kami tidak menetapkan kuki lain
-          dan tidak menggunakan analitik atau iklan. Penyedia hos web kami
-          mungkin menyimpan log pelayan biasa, seperti alamat rangkaian dan
-          jenis pelayar anda. Orang dan perbualan dalam gambar di laman ini
+          dan tidak menggunakan analitik atau iklan. Penyedia hos web kami,
+          Vercel, mungkin menyimpan log pelayan biasa, seperti alamat rangkaian
+          dan jenis pelayar anda. Orang dan perbualan dalam gambar di laman ini
           hanyalah contoh.
         </P>
       </Section>
@@ -529,9 +572,18 @@ export const privacy: DocumentPage = {
           dalam app sebelum ia terpakai.
         </P>
         <P>
-          Soalan atau aduan: <Fill field="privacyEmail" />, atau{" "}
-          <Fill field="company" />, <Fill field="address" />. Lihat juga{" "}
-          <A href="/terms">garis panduan komuniti</A> dan{" "}
+          Soalan atau aduan:{" "}
+          {operator.privacyEmail ? (
+            <>
+              <Mail address={operator.privacyEmail} />.
+            </>
+          ) : (
+            "cara menghubungi kami akan diterbitkan di sini sebelum app dibuka."
+          )}{" "}
+          {operator.company &&
+            operator.address &&
+            `${operator.company}, ${operator.address}. `}
+          Lihat juga <A href="/terms">garis panduan komuniti</A> dan{" "}
           <A href="/support">Bantuan</A>.
         </P>
       </Section>

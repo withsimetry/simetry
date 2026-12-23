@@ -233,18 +233,5 @@ export const id: Dictionary = {
     navigation: "Halaman informasi",
     home: "Simetry, beranda",
     onThisPage: "Di halaman ini",
-    toFill: "Perlu diisi: {label}",
-    operator: {
-      company: "nama badan hukum",
-      address: "alamat terdaftar",
-      privacyEmail: "alamat email privasi",
-      dpo: "pejabat pelindungan data pribadi",
-      supportEmail: "alamat email bantuan",
-      replyTime: "waktu balasan bantuan",
-      hosting: "penyedia hosting dan negaranya",
-      storage: "penyedia penyimpanan foto dan negaranya",
-      mailer: "penyedia pengiriman email dan negaranya",
-      backups: "lama cadangan disimpan",
-    },
   },
 };

@@ -232,18 +232,5 @@ export const ms: Dictionary = {
     navigation: "Halaman maklumat",
     home: "Simetry, laman utama",
     onThisPage: "Di halaman ini",
-    toFill: "Perlu diisi: {label}",
-    operator: {
-      company: "nama syarikat berdaftar",
-      address: "alamat berdaftar",
-      privacyEmail: "alamat e-mel privasi",
-      dpo: "pegawai perlindungan data",
-      supportEmail: "alamat e-mel bantuan",
-      replyTime: "tempoh balasan bantuan",
-      hosting: "penyedia pengehosan dan negaranya",
-      storage: "penyedia storan gambar dan negaranya",
-      mailer: "penyedia penghantaran e-mel dan negaranya",
-      backups: "tempoh sandaran disimpan",
-    },
   },
 };

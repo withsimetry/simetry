@@ -78,7 +78,7 @@ The first shortlist covers 40 universities, ten each in Indonesia, Singapore, Ma
 
 The four footer pages share one layout: the logo, a pill that switches between the four pages, **Get the app**, a title with a short lead and the date of the last change, then white cards on the canvas. Privacy, Community guidelines and Support have a table of contents beside one large article card; at 991px and below it becomes a closed **On this page** panel above the card. The active entry follows the section in view. Privacy and Community guidelines open with the points a reader should not miss, and Support with emergency numbers for the four countries. Updates is a list of cards.
 
-The copy describes what the app and backend do; change it in the same work that changes the behaviour. Company details that are still unknown are set in [operator.ts](src/app/%5Blang%5D/%5Bdocument%5D/_content/operator.ts) and show as marked gaps until filled.
+The copy describes what the app and backend do; change it in the same work that changes the behaviour. Company details that are still unknown are set in [operator.ts](src/app/%5Blang%5D/%5Bdocument%5D/_content/operator.ts) and until then the pages say they will be published before the app opens.
 
 ### App screens
 

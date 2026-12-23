@@ -1,14 +1,14 @@
 import {
   A,
   card,
-  Fill,
   List,
+  Mail,
   P,
   Questions,
   Section,
   Table,
 } from "../../_components/blocks";
-import { lastUpdated } from "../operator";
+import { lastUpdated, operator } from "../operator";
 import type { DocumentPage } from "../types";
 
 const emergency = [
@@ -403,8 +403,16 @@ export const support: DocumentPage = {
                 "Aku tidak bisa membuka app. Bisa tolong hapuskan akunku?",
               answer: (
                 <P>
-                  Bisa. Kirim email ke <Fill field="privacyEmail" /> dari alamat
-                  email Simetry-mu dan minta kami menghapus akunmu.
+                  Bisa.{" "}
+                  {operator.privacyEmail ? (
+                    <>
+                      Kirim email ke <Mail address={operator.privacyEmail} />{" "}
+                      dari alamat email Simetry-mu dan minta kami menghapus
+                      akunmu.
+                    </>
+                  ) : (
+                    "Alamat untuk permintaan ini akan dicantumkan di sini sebelum app dibuka. Kirim dari alamat email Simetry-mu."
+                  )}
                 </P>
               ),
             },
@@ -414,7 +422,14 @@ export const support: DocumentPage = {
               answer: (
                 <P>
                   Sebagian besar bisa diubah di app. Untuk salinan atau
-                  keperluan lain, kirim email ke <Fill field="privacyEmail" />.
+                  keperluan lain,{" "}
+                  {operator.privacyEmail ? (
+                    <>
+                      kirim email ke <Mail address={operator.privacyEmail} />.
+                    </>
+                  ) : (
+                    "alamatnya akan dicantumkan di sini sebelum app dibuka."
+                  )}{" "}
                   Lihat <A href="/privacy#rights">hakmu</A>.
                 </P>
               ),
@@ -425,10 +440,18 @@ export const support: DocumentPage = {
 
       <Section id="contact" title="Hubungi kami">
         <P>
-          Kirim email ke <Fill field="supportEmail" />. Kami membalas dalam{" "}
-          <Fill field="replyTime" />. Sebutkan email yang kamu pakai untuk
-          masuk, model HP-mu, dan apa yang terjadi. Jangan pernah mengirim kode,
-          kata sandi, atau data kartu.
+          {operator.supportEmail ? (
+            <>
+              Kirim email ke <Mail address={operator.supportEmail} />.
+              {operator.replyDays > 0 &&
+                ` Kami membalas dalam ${operator.replyDays} hari kerja.`}{" "}
+              Sebutkan email yang kamu pakai untuk masuk, model HP-mu, dan apa
+              yang terjadi.
+            </>
+          ) : (
+            "Alamat email bantuan kami akan dicantumkan di sini sebelum app dibuka."
+          )}{" "}
+          Jangan pernah mengirim kode, kata sandi, atau data kartu.
         </P>
         <P>
           Untuk melaporkan anggota, pakai bendera di app: kami jadi tahu persis

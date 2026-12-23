@@ -1,8 +1,7 @@
 /**
- * Company details the four pages need and the project does not have yet.
- * Fill a value here and every placeholder for it disappears. While a value is
- * empty the pages show it as a marked gap, so it cannot be published unnoticed.
- * The gaps' names are in the dictionaries, under `documents.operator`.
+ * Company details the four pages use. While a value is empty, the pages say
+ * that it will be published before the app opens. Fill it here and all three
+ * languages show it. Company and address are shown together.
  */
 export const operator = {
   company: "",
@@ -10,14 +9,15 @@ export const operator = {
   privacyEmail: "",
   dpo: "",
   supportEmail: "",
-  replyTime: "",
+  /** Working days until support answers. */
+  replyDays: 0,
+  /** Name and country, for example "Example Cloud, Singapore". */
   hosting: "",
   storage: "",
   mailer: "",
-  backups: "",
+  /** Days a backup is kept. */
+  backupDays: 0,
 };
-
-export type OperatorField = keyof typeof operator;
 
 /** The same day for the sitemap. Change both together. */
 export const lastUpdatedOn = "2026-12-24";

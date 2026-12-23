@@ -235,19 +235,6 @@ export const en = {
     navigation: "Information pages",
     home: "Simetry, home",
     onThisPage: "On this page",
-    toFill: "To fill: {label}",
-    operator: {
-      company: "legal company name",
-      address: "registered address",
-      privacyEmail: "privacy email address",
-      dpo: "data protection officer",
-      supportEmail: "support email address",
-      replyTime: "support reply time",
-      hosting: "hosting provider and country",
-      storage: "photo storage provider and country",
-      mailer: "email delivery provider and country",
-      backups: "how long backups are kept",
-    },
   },
 };
 

@@ -1,14 +1,14 @@
 import {
   A,
   card,
-  Fill,
   List,
+  Mail,
   P,
   Questions,
   Section,
   Table,
 } from "../../_components/blocks";
-import { lastUpdated } from "../operator";
+import { lastUpdated, operator } from "../operator";
 import type { DocumentPage } from "../types";
 
 const emergency = [
@@ -398,8 +398,16 @@ export const support: DocumentPage = {
               question: "I cannot open the app. Can you delete it for me?",
               answer: (
                 <P>
-                  Yes. Write to <Fill field="privacyEmail" /> from your Simetry
-                  email address and ask us to delete your account.
+                  Yes.{" "}
+                  {operator.privacyEmail ? (
+                    <>
+                      Write to <Mail address={operator.privacyEmail} /> from
+                      your Simetry email address and ask us to delete your
+                      account.
+                    </>
+                  ) : (
+                    "The address for this request will be published here before the app opens. Write from your Simetry email address."
+                  )}
                 </P>
               ),
             },
@@ -407,9 +415,15 @@ export const support: DocumentPage = {
               question: "How do I get a copy of my data, or correct it?",
               answer: (
                 <P>
-                  Edit most things in the app. For a copy or anything else,
-                  write to <Fill field="privacyEmail" />. See{" "}
-                  <A href="/privacy#rights">your rights</A>.
+                  Edit most things in the app. For a copy or anything else,{" "}
+                  {operator.privacyEmail ? (
+                    <>
+                      write to <Mail address={operator.privacyEmail} />.
+                    </>
+                  ) : (
+                    "an address will be published here before the app opens."
+                  )}{" "}
+                  See <A href="/privacy#rights">your rights</A>.
                 </P>
               ),
             },
@@ -419,10 +433,18 @@ export const support: DocumentPage = {
 
       <Section id="contact" title="Contact us">
         <P>
-          Write to <Fill field="supportEmail" />. We reply within{" "}
-          <Fill field="replyTime" />. Tell us the email you sign in with, your
-          phone model and what happened. Never send codes, passwords or card
-          details.
+          {operator.supportEmail ? (
+            <>
+              Write to <Mail address={operator.supportEmail} />.
+              {operator.replyDays > 0 &&
+                ` We reply within ${operator.replyDays} working days.`}{" "}
+              Tell us the email you sign in with, your phone model and what
+              happened.
+            </>
+          ) : (
+            "Our support email address will be published here before the app opens."
+          )}{" "}
+          Never send codes, passwords or card details.
         </P>
         <P>
           To report a member, use the flag in the app: it tells us exactly which

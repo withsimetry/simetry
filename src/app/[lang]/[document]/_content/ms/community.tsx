@@ -1,14 +1,14 @@
 import {
   A,
-  Fill,
   H3,
   Highlights,
   List,
+  Mail,
   Note,
   P,
   Section,
 } from "../../_components/blocks";
-import { lastUpdated } from "../operator";
+import { lastUpdated, operator } from "../operator";
 import type { DocumentPage } from "../types";
 
 export const community: DocumentPage = {
@@ -200,10 +200,17 @@ export const community: DocumentPage = {
           tidak membuang sekatan atau profil tersembunyi selama dua tahun.
         </P>
         <P>
-          Jika anda rasa keputusan tentang akaun anda salah, e-mel{" "}
-          <Fill field="supportEmail" /> daripada alamat e-mel Simetry anda dan
-          beritahu sebabnya. Kami akan menyemaknya semula. Cara kami
-          mengendalikan maklumat anda ada dalam{" "}
+          Jika anda rasa keputusan tentang akaun anda salah,{" "}
+          {operator.supportEmail ? (
+            <>
+              e-mel <Mail address={operator.supportEmail} /> daripada alamat
+              e-mel Simetry anda dan beritahu sebabnya. Kami akan menyemaknya
+              semula.
+            </>
+          ) : (
+            "anda boleh meminta kami menyemaknya semula. Alamat untuk itu akan diterbitkan di sini sebelum app dibuka."
+          )}{" "}
+          Cara kami mengendalikan maklumat anda ada dalam{" "}
           <A href="/privacy">notis privasi</A>.
         </P>
       </Section>

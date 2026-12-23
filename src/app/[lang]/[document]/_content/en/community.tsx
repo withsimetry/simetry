@@ -1,14 +1,14 @@
 import {
   A,
-  Fill,
   H3,
   Highlights,
   List,
+  Mail,
   Note,
   P,
   Section,
 } from "../../_components/blocks";
-import { lastUpdated } from "../operator";
+import { lastUpdated, operator } from "../operator";
 import type { DocumentPage } from "../types";
 
 export const community: DocumentPage = {
@@ -191,10 +191,17 @@ export const community: DocumentPage = {
           address does not remove blocks or a hidden profile for two years.
         </P>
         <P>
-          If you think a decision about your account was wrong, write to{" "}
-          <Fill field="supportEmail" /> from your Simetry email address and tell
-          us why. We will look at it again. How we handle your information is in
-          the <A href="/privacy">privacy notice</A>.
+          If you think a decision about your account was wrong,{" "}
+          {operator.supportEmail ? (
+            <>
+              write to <Mail address={operator.supportEmail} /> from your
+              Simetry email address and tell us why. We will look at it again.
+            </>
+          ) : (
+            "you can ask us to look at it again. The address for that will be published here before the app opens."
+          )}{" "}
+          How we handle your information is in the{" "}
+          <A href="/privacy">privacy notice</A>.
         </P>
       </Section>
     </>
