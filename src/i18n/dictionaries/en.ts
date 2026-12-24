@@ -247,6 +247,55 @@ export const en = {
     keepLooking: "Keep looking",
     yourPhoto: "Your photo here",
   },
+  questions: {
+    title: "Questions, answered",
+    items: {
+      launch: {
+        question: "When can I use Simetry?",
+        answer:
+          "Not yet. The app isn’t out, so you can’t sign up or download it today. It opens on the first campuses, on iPhone and Android.",
+      },
+      join: {
+        question: "Who can join?",
+        answer:
+          "University students aged 18 or older. Sign in with any email, then verify your university email. Date, Friends and chats open once you’re verified. We’re starting with {count} universities in Indonesia, Singapore, Malaysia and Australia.",
+      },
+      missing: {
+        question: "My university isn’t on the list. What now?",
+        answer:
+          "Request it from the list of campuses on this page, and we’ll email you when it’s on Simetry.",
+      },
+      people: {
+        question: "Will I only see people from my campus?",
+        answer:
+          "Your campus usually comes first, then other universities in your country, then the rest of Simetry.",
+      },
+      price: {
+        question: "Is it free?",
+        answer:
+          "Yes. You can like up to 10 people a day, match and chat without paying. Plus and Prime are optional memberships with extras like unlimited likes and seeing who liked you.",
+      },
+      privacy: {
+        question: "What can other people see about me?",
+        answer:
+          "Your first name, photos, university, faculty and what you add to your profile. Never your email. Your religion, political views and who you want to meet stay private.",
+      },
+      safety: {
+        question: "What if someone makes me uncomfortable?",
+        answer:
+          "Report or block them from their profile or your chat. They aren’t told. After a block, you won’t see each other again.",
+      },
+      friends: {
+        question: "Can I use it just to find friends?",
+        answer:
+          "Yes. Turn dating off in Settings and use the Friends tab to post or join a plan with other students.",
+      },
+    },
+    // Instead of `missing`, while the site has no request form.
+    missingWithoutForm:
+      "You’ll be able to request it in the app. All we ask for is its name and email domain.",
+    more: "More answers in Support",
+  },
   // The pages a link from the app opens.
   shared: {
     planLabel: "You’re invited to a plan",
