@@ -275,6 +275,11 @@ export const en = {
         answer:
           "Yes. You can like up to 10 people a day, match and chat without paying. Plus and Prime are optional memberships with extras like unlimited likes and seeing who liked you.",
       },
+      email: {
+        question: "Is my data safe if I use my university email?",
+        answer:
+          "We use your university email to check that you’re a student and which university you’re at. Other members never see it, we don’t sell your data, and we never ask for your campus password. If you delete your account, the address is removed.",
+      },
       privacy: {
         question: "What can other people see about me?",
         answer:

@@ -14,6 +14,7 @@ const order = [
   "missing",
   "people",
   "price",
+  "email",
   "privacy",
   "safety",
   "friends",

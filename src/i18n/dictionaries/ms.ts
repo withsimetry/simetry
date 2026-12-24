@@ -273,6 +273,11 @@ export const ms: Dictionary = {
         answer:
           "Ya. Anda boleh like sehingga 10 orang sehari, match dan sembang tanpa bayaran. Plus dan Prime ialah pelan pilihan dengan tambahan seperti like tanpa had dan melihat siapa yang suka anda.",
       },
+      email: {
+        question: "Adakah data saya selamat jika guna e-mel universiti?",
+        answer:
+          "Kami guna e-mel universiti anda untuk memastikan anda seorang pelajar dan dari universiti mana. Ahli lain tidak sekali-kali melihatnya, kami tidak menjual data anda, dan kami tidak pernah meminta kata laluan kampus anda. Jika anda memadam akaun, alamat itu turut dipadam.",
+      },
       privacy: {
         question: "Apa yang orang lain boleh nampak tentang saya?",
         answer:

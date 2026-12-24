@@ -274,6 +274,11 @@ export const id: Dictionary = {
         answer:
           "Ya. Kamu bisa like sampai 10 orang per hari, match, dan chat tanpa bayar. Plus dan Prime adalah paket opsional dengan tambahan seperti like tanpa batas dan melihat siapa yang suka kamu.",
       },
+      email: {
+        question: "Apa dataku aman kalau pakai email kampus?",
+        answer:
+          "Email kampusmu kami pakai untuk memastikan kamu mahasiswa dan dari kampus mana. Anggota lain tidak pernah melihatnya, kami tidak menjual datamu, dan kami tidak pernah meminta kata sandi kampusmu. Kalau kamu menghapus akun, alamat itu ikut dihapus.",
+      },
       privacy: {
         question: "Apa yang bisa dilihat orang lain tentang aku?",
         answer:
