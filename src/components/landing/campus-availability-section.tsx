@@ -3,13 +3,14 @@
 import Image from "next/image";
 import { type KeyboardEvent, useEffect, useRef, useState } from "react";
 import { MovingLabel } from "@/components/common/moving-label";
+import { CampusWaitlist } from "@/components/landing/campus-waitlist";
 import { campusRollout } from "@/data/campus-rollout";
 import { useI18n } from "@/i18n/client";
 import { fill } from "@/i18n/fill";
 import { actionClass } from "@/lib/action-class";
 import { prefersReducedMotion } from "@/lib/motion";
 
-export function CampusAvailabilitySection() {
+export function CampusAvailabilitySection({ waitlist }: { waitlist: boolean }) {
   const words = useI18n().t.campuses;
   // The list is generated with English country names; ours come by code.
   const countryViews = campusRollout.map(({ universities, code }) => {
@@ -283,6 +284,7 @@ export function CampusAvailabilitySection() {
             </section>
           ))}
         </div>
+        {waitlist && <CampusWaitlist />}
       </div>
     </section>
   );

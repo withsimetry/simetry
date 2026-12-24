@@ -1,3 +1,4 @@
+import { waitlistOpen } from "@/data/waitlist";
 import {
   A,
   H3,
@@ -141,7 +142,7 @@ export const privacy: DocumentPage = {
             ],
             [
               "University requests",
-              "If your university is missing, its name and email domain (the part after the @).",
+              "If your university is missing, its name and email domain (the part after the @). If you ask on this website to be told when it is added, your email address, that domain and the language you were reading in.",
             ],
           ]}
         />
@@ -227,7 +228,7 @@ export const privacy: DocumentPage = {
             ],
             [
               "Open new universities",
-              "University requests",
+              "University requests, from the app or this website",
               "Your consent when you send the request",
             ],
             [
@@ -331,8 +332,8 @@ export const privacy: DocumentPage = {
             [
               "Email delivery",
               operator.mailer
-                ? `${operator.mailer}, which sends your sign-in and verification codes.`
-                : "An email delivery service that sends your sign-in and verification codes.",
+                ? `${operator.mailer}, which sends your sign-in and verification codes, and news of a university you asked about.`
+                : "An email delivery service that sends your sign-in and verification codes, and news of a university you asked about.",
             ],
             [
               "Apple",
@@ -341,7 +342,10 @@ export const privacy: DocumentPage = {
             ["Google", "Sign in with Google, if you use it."],
             ["Microsoft", "Sign in with Microsoft, if you use it."],
             ["LinkedIn", "Sign in with LinkedIn, if you use it."],
-            ["Vercel", "Hosts this website."],
+            [
+              "Vercel",
+              "Hosts this website, and passes on what you send from it.",
+            ],
             [
               "Authorities",
               "Police, courts or regulators, when the law requires it or to protect someone from serious harm.",
@@ -373,6 +377,10 @@ export const privacy: DocumentPage = {
           columns={["Information", "Kept"]}
           rows={[
             ["Sign-in codes", "10 minutes."],
+            [
+              "Requests from this website",
+              "Up to one year, then deleted automatically.",
+            ],
             ["Code request counts", "One day."],
             ["Sign-in sessions", "Seven days, or until you sign out."],
             [
@@ -402,9 +410,9 @@ export const privacy: DocumentPage = {
           Your sign-in and university addresses, the link to Google, Apple,
           Microsoft or LinkedIn, profile, photos, likes, passes, matches, chats,
           the messages you sent in group chats, the plans you host, your join
-          requests, university requests and purchase records are removed. A
-          one-to-one chat disappears for the other person too. This cannot be
-          undone.
+          requests, university requests (those left on this website with the
+          same addresses too) and purchase records are removed. A one-to-one
+          chat disappears for the other person too. This cannot be undone.
         </P>
         <P>
           So that deleting an account is not a way past a block or a report, we
@@ -523,14 +531,16 @@ export const privacy: DocumentPage = {
 
       <Section id="website" title="This website">
         <P>
-          This website has no accounts or forms. It remembers in your browser’s
-          session storage that you have seen the opening animation, so it does
-          not play again in the same tab. It is in English unless you choose
-          another language, and then one cookie remembers that choice for a
-          year. We set no other cookies and use no analytics or advertising. Our
-          web host, Vercel, may keep ordinary server logs, such as your network
-          address and browser type. The people and conversations in pictures on
-          this site are examples.
+          {waitlistOpen
+            ? "This website has no accounts. Its one form, under Campuses, takes your email address and a university’s email domain, so that we can tell you when that university is added. We use them for that only and keep them for up to a year. To stop the form being abused, we briefly count requests by network address."
+            : "This website has no accounts or forms."}{" "}
+          It remembers in your browser’s session storage that you have seen the
+          opening animation, so it does not play again in the same tab. It is in
+          English unless you choose another language, and then one cookie
+          remembers that choice for a year. We set no other cookies and use no
+          analytics or advertising. Our web host, Vercel, may keep ordinary
+          server logs, such as your network address and browser type. The people
+          and conversations in pictures on this site are examples.
         </P>
       </Section>
 

@@ -1,3 +1,4 @@
+import { waitlistOpen } from "@/data/waitlist";
 import {
   A,
   H3,
@@ -148,7 +149,7 @@ export const privacy: DocumentPage = {
             ],
             [
               "Pengajuan kampus",
-              "Kalau kampusmu belum ada, nama dan domain emailnya (bagian setelah @).",
+              "Kalau kampusmu belum ada, nama dan domain emailnya (bagian setelah @). Kalau kamu minta dikabari lewat situs ini, alamat emailmu, domain itu, dan bahasa yang sedang kamu pakai.",
             ],
           ]}
         />
@@ -236,7 +237,7 @@ export const privacy: DocumentPage = {
             ],
             [
               "Membuka kampus baru",
-              "Pengajuan kampus",
+              "Pengajuan kampus, dari app atau situs ini",
               "Persetujuanmu saat mengirim pengajuan",
             ],
             [
@@ -339,8 +340,8 @@ export const privacy: DocumentPage = {
             [
               "Pengiriman email",
               operator.mailer
-                ? `${operator.mailer}, yang mengirim kode masuk dan verifikasimu.`
-                : "Layanan email yang mengirim kode masuk dan verifikasimu.",
+                ? `${operator.mailer}, yang mengirim kode masuk dan verifikasimu, serta kabar soal kampus yang kamu tanyakan.`
+                : "Layanan email yang mengirim kode masuk dan verifikasimu, serta kabar soal kampus yang kamu tanyakan.",
             ],
             [
               "Apple",
@@ -349,7 +350,10 @@ export const privacy: DocumentPage = {
             ["Google", "Masuk dengan Google, kalau kamu memakainya."],
             ["Microsoft", "Masuk dengan Microsoft, kalau kamu memakainya."],
             ["LinkedIn", "Masuk dengan LinkedIn, kalau kamu memakainya."],
-            ["Vercel", "Menjalankan hosting situs ini."],
+            [
+              "Vercel",
+              "Menjalankan hosting situs ini, dan meneruskan apa yang kamu kirim darinya.",
+            ],
             [
               "Pihak berwenang",
               "Polisi, pengadilan, atau regulator, bila diwajibkan hukum atau untuk melindungi seseorang dari bahaya serius.",
@@ -383,6 +387,10 @@ export const privacy: DocumentPage = {
           columns={["Informasi", "Disimpan"]}
           rows={[
             ["Kode masuk", "10 menit."],
+            [
+              "Permintaan dari situs ini",
+              "Paling lama satu tahun, lalu dihapus otomatis.",
+            ],
             ["Hitungan permintaan kode", "Satu hari."],
             ["Sesi masuk", "Tujuh hari, atau sampai kamu keluar."],
             [
@@ -412,8 +420,9 @@ export const privacy: DocumentPage = {
           Alamat masuk dan kampusmu, tautan ke Google, Apple, Microsoft, atau
           LinkedIn, profil, foto, like, lewati, match, chat, pesan yang kamu
           kirim di grup chat, rencana yang kamu adakan, permintaan gabungmu,
-          pengajuan kampus, dan catatan pembelian dihapus. Chat pribadi juga
-          hilang bagi lawan bicaramu. Ini tidak bisa dibatalkan.
+          pengajuan kampus (termasuk yang dikirim lewat situs ini dengan alamat
+          yang sama), dan catatan pembelian dihapus. Chat pribadi juga hilang
+          bagi lawan bicaramu. Ini tidak bisa dibatalkan.
         </P>
         <P>
           Supaya menghapus akun tidak menjadi cara lolos dari blokir atau
@@ -536,15 +545,17 @@ export const privacy: DocumentPage = {
 
       <Section id="website" title="Situs ini">
         <P>
-          Situs ini tidak punya akun atau formulir. Situs mengingat di
-          penyimpanan sesi browsermu bahwa kamu sudah melihat animasi pembuka,
-          supaya tidak diputar lagi di tab yang sama. Situs tampil dalam bahasa
-          Inggris kecuali kamu memilih bahasa lain; satu cookie lalu mengingat
-          pilihan itu selama satu tahun. Kami tidak memasang cookie lain dan
-          tidak memakai analitik atau iklan. Penyedia hosting situs kami,
-          Vercel, mungkin menyimpan log server biasa, seperti alamat jaringan
-          dan jenis browsermu. Orang dan percakapan dalam gambar di situs ini
-          hanya contoh.
+          {waitlistOpen
+            ? "Situs ini tidak punya akun. Satu-satunya formulir, di bagian Kampus, meminta alamat emailmu dan domain email kampus, supaya kami bisa mengabarimu saat kampus itu ditambahkan. Data itu hanya dipakai untuk itu dan disimpan paling lama setahun. Supaya formulir tidak disalahgunakan, kami menghitung sebentar jumlah permintaan per alamat jaringan."
+            : "Situs ini tidak punya akun atau formulir."}{" "}
+          Situs mengingat di penyimpanan sesi browsermu bahwa kamu sudah melihat
+          animasi pembuka, supaya tidak diputar lagi di tab yang sama. Situs
+          tampil dalam bahasa Inggris kecuali kamu memilih bahasa lain; satu
+          cookie lalu mengingat pilihan itu selama satu tahun. Kami tidak
+          memasang cookie lain dan tidak memakai analitik atau iklan. Penyedia
+          hosting situs kami, Vercel, mungkin menyimpan log server biasa,
+          seperti alamat jaringan dan jenis browsermu. Orang dan percakapan
+          dalam gambar di situs ini hanya contoh.
         </P>
       </Section>
 
