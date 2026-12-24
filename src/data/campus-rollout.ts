@@ -122,30 +122,6 @@ export const campusRollout: CampusCountry[] = [
         short: "SUSS",
         logo: "suss",
       },
-      {
-        id: "sim",
-        name: "Singapore Institute of Management",
-        short: "SIM",
-        logo: "sim",
-      },
-      {
-        id: "lasalle",
-        name: "LASALLE College of the Arts",
-        short: "LASALLE",
-        logo: "lasalle",
-      },
-      {
-        id: "nafa",
-        name: "Nanyang Academy of Fine Arts",
-        short: "NAFA",
-        logo: "nafa",
-      },
-      {
-        id: "mdis",
-        name: "Management Development Institute of Singapore",
-        short: "MDIS",
-        logo: "mdis",
-      },
     ],
   },
   {

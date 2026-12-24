@@ -26,7 +26,7 @@ const updates = [
     body: (
       <P>
         Simetry sedang disiapkan untuk mahasiswa di Indonesia, Singapura,
-        Malaysia, dan Australia, dengan sepuluh kampus terpilih di tiap negara.{" "}
+        Malaysia, dan Australia, dengan 36 kampus terpilih.{" "}
         <A href="/#campuses">Lihat daftarnya.</A> Kampus yang ada di daftar
         belum bisa dipakai untuk mendaftar.
       </P>

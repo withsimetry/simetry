@@ -26,7 +26,7 @@ const updates = [
     body: (
       <P>
         Simetry is being prepared for students in Indonesia, Singapore, Malaysia
-        and Australia, with ten universities shortlisted in each.{" "}
+        and Australia, with 36 universities shortlisted across them.{" "}
         <A href="/#campuses">See the list.</A> A university on the list is not
         yet open for sign-up.
       </P>

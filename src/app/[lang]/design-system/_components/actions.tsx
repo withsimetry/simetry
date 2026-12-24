@@ -187,7 +187,7 @@ export function Actions() {
             className="w-full justify-start overflow-hidden"
           >
             <span className="truncate">
-              Universitas Indonesia, Universitas Gadjah Mada and 38 more
+              Universitas Indonesia, Universitas Gadjah Mada and 34 more
               campuses
             </span>
           </Button>
