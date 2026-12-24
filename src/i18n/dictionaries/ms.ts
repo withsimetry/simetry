@@ -245,6 +245,39 @@ export const ms: Dictionary = {
     keepLooking: "Terus melihat",
     yourPhoto: "Gambar anda di sini",
   },
+  // The pages a link from the app opens.
+  shared: {
+    planLabel: "Anda dijemput ke satu rancangan",
+    planTitle: "Seseorang menghantar rancangan kepada anda",
+    planBody:
+      "Buka di aplikasi Simetry untuk lihat butirannya dan minta sertai.",
+    planShare: "Rancangan di Simetry",
+    planAsk: "Minta sertai di aplikasi Simetry.",
+    closedTitle: "Rancangan ini sudah ditutup",
+    closedBody:
+      "Mungkin sudah penuh, tamat atau dibatalkan. Ada rancangan lain dalam aplikasi.",
+    anyDay: "Bila-bila",
+    spots: "Tinggal {count} tempat",
+    oneSpot: "Tinggal 1 tempat",
+    full: "Penuh buat masa ini",
+    all: "Terbuka kepada semua pelajar disahkan",
+    some: "Terbuka kepada sebahagian pelajar sahaja",
+    someBody: "Aplikasi menunjukkan sama ada anda boleh sertai.",
+    place: "Tempat dan siapa yang ikut serta",
+    placeBody: "Ditunjukkan dalam aplikasi, kepada yang boleh sertai.",
+    soon: "Simetry belum ada di App Store dan Google Play",
+    soonBody: "Ia akan dibuka di kampus-kampus pertama tidak lama lagi.",
+    look: "Kenali Simetry",
+    campuses: "Lihat senarai kampus",
+    have: "Sudah ada aplikasinya?",
+    open: "Buka dalam aplikasi",
+    inviteTitle: "Kawan anda menjemput anda ke Simetry",
+    inviteBody:
+      "Aplikasi dating untuk pelajar universiti. Sahkan e-mel kampus anda, like seseorang, dan sembang kalau dia like balik.",
+    inviteFriends:
+      "Bukan cari date? Ada tab Friends untuk buat rancangan bersama.",
+    invitePhotoAlt: "Dua pelajar ketawa sambil berpelukan.",
+  },
   notFound: {
     title: "Halaman tidak dijumpai",
     body: "Halaman ini sudah berpindah atau memang tidak wujud.",

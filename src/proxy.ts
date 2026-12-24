@@ -9,8 +9,18 @@ import {
 } from "@/i18n/config";
 
 // Every page there is, without its language. A new page goes here too.
-const pages = new Set<string>(["", "design-system", ...documentNames]);
-const isPage = (segments: string[]) => pages.has(segments.join("/"));
+const pages = new Set<string>([
+  "",
+  "design-system",
+  "invite",
+  ...documentNames,
+]);
+// A shared plan: any well-formed id, as the page itself says if it is closed.
+const sharedPlan = /^plan\/[a-f0-9]{32}$/;
+const isPage = (segments: string[]) => {
+  const path = segments.join("/");
+  return pages.has(path) || sharedPlan.test(path);
+};
 
 // No route matches this, so Next answers with a real 404 (`global-not-found`).
 // Its own `notFound()` would answer 200, because the page streams. That page

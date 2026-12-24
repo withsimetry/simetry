@@ -21,6 +21,7 @@ export function pageMetadata({
   title,
   description,
   imageAlt,
+  image: picture = { path: shareImage.path(locale), type: "image/png" },
 }: {
   locale: Locale;
   /** The English address. */
@@ -28,13 +29,15 @@ export function pageMetadata({
   title: string;
   description: string;
   imageAlt: string;
+  /** Another share picture of the same size. */
+  image?: { path: string; type: string };
 }): Metadata {
   const image = {
-    url: shareImage.path(locale),
+    url: picture.path,
     width: shareImage.width,
     height: shareImage.height,
     alt: imageAlt,
-    type: "image/png",
+    type: picture.type,
   };
   return {
     title,
