@@ -12,6 +12,7 @@ import {
   useTransition,
 } from "react";
 import { MovingLabel } from "@/components/common/moving-label";
+import { RingLoader } from "@/components/common/ring-loader";
 import { VerifiedSeal } from "@/components/landing/match/verified-seal";
 import {
   Dialog,
@@ -49,7 +50,7 @@ const focus = (node: HTMLElement | null) => node?.focus();
 const popupLook =
   "fixed inset-x-0 bottom-0 z-50 max-h-[92svh] overflow-y-auto overscroll-contain rounded-t-[32px] bg-surface text-left text-foreground shadow-[0_32px_80px_-24px_rgb(var(--shadow-rgb)/35%)] outline-none transition-[translate,opacity] duration-500 ease-[var(--ease-roll)] data-starting-style:translate-y-full data-ending-style:translate-y-full motion-reduce:transition-none md:inset-x-auto md:top-1/2 md:bottom-auto md:left-1/2 md:grid md:max-h-[calc(100svh-48px)] md:w-[900px] md:max-w-[calc(100%-48px)] md:-translate-x-1/2 md:-translate-y-1/2 md:grid-cols-[46%_minmax(0,1fr)] md:rounded-[32px] md:data-starting-style:-translate-y-[calc(50%-32px)] md:data-starting-style:opacity-0 md:data-ending-style:-translate-y-[calc(50%-32px)] md:data-ending-style:opacity-0";
 
-/** Under the campus list: a short question that opens the request. */
+/** Under the campus list: a short question and a text link to the request. */
 export function CampusWaitlist() {
   const { locale, t, path } = useI18n();
   const words = t.campuses.waitlist;
@@ -120,13 +121,11 @@ export function CampusWaitlist() {
   }
 
   return (
-    <div className="mt-10 flex flex-col items-center gap-4 md:mt-14">
-      <p className="text-foreground-secondary text-base md:text-lg">
-        {words.teaser}
-      </p>
+    <div className="mt-8 flex flex-wrap items-baseline justify-center gap-x-2 text-center text-base md:mt-12 md:text-lg">
+      <p className="text-foreground-secondary">{words.teaser}</p>
       <Dialog open={open} onOpenChange={setOpen} onOpenChangeComplete={settle}>
-        <DialogTrigger className={actionClass({ secondary: true })}>
-          <MovingLabel>{words.open}</MovingLabel>
+        <DialogTrigger className="text-accent decoration-accent/40 hover:text-accent-deep active:text-accent-deep pointer-events-auto inline-flex min-h-11 cursor-pointer items-center underline underline-offset-4 transition-colors hover:decoration-current">
+          {words.open}
         </DialogTrigger>
         <DialogPortal>
           <DialogOverlay
@@ -293,20 +292,15 @@ export function CampusWaitlist() {
                       type="submit"
                       // Not `disabled`, which would drop the keyboard focus.
                       aria-disabled={sending}
-                      className={actionClass({
-                        className:
-                          "mt-1 w-full gap-2.5 aria-disabled:opacity-70",
-                      })}
+                      aria-label={sending ? words.sending : undefined}
+                      className={actionClass({ className: "mt-1 w-full" })}
                     >
-                      {sending && (
-                        <span
-                          aria-hidden="true"
-                          className="size-4 animate-spin rounded-full border-[1.5px] border-current border-t-transparent motion-reduce:animate-none"
-                        />
-                      )}
-                      <MovingLabel>
-                        {sending ? words.sending : words.send}
-                      </MovingLabel>
+                      {/* As in the app: the loader takes the label's place and
+                          the button keeps its size and colour. */}
+                      <span className={sending ? "opacity-0" : ""}>
+                        <MovingLabel>{words.send}</MovingLabel>
+                      </span>
+                      {sending && <RingLoader className="absolute" />}
                     </button>
                   </form>
                   <p className="text-foreground-muted mt-4 text-center text-[13px] leading-5">
