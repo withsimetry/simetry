@@ -168,7 +168,7 @@ export function Feedback() {
             <CircleAlertIcon />
             <AlertTitle>That code didn’t work</AlertTitle>
             <AlertDescription>
-              Codes expire after 10 minutes. Request a new one and try again.
+              Codes expire after 30 minutes. Request a new one and try again.
             </AlertDescription>
           </Alert>
         </Block>

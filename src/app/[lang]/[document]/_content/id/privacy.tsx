@@ -386,7 +386,7 @@ export const privacy: DocumentPage = {
         <Table
           columns={["Informasi", "Disimpan"]}
           rows={[
-            ["Kode masuk", "10 menit."],
+            ["Kode masuk", "30 menit."],
             [
               "Permintaan dari situs ini",
               "Paling lama satu tahun, lalu dihapus otomatis.",
