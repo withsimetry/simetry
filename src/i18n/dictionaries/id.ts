@@ -246,6 +246,59 @@ export const id: Dictionary = {
     keepLooking: "Lanjut lihat",
     yourPhoto: "Fotomu di sini",
   },
+  questions: {
+    title: "Yang sering ditanyakan",
+    items: {
+      launch: {
+        question: "Kapan aku bisa pakai Simetry?",
+        answer:
+          "Belum sekarang. Aplikasinya belum rilis, jadi hari ini kamu belum bisa daftar atau mengunduhnya. Simetry dibuka di kampus-kampus pertama, untuk iPhone dan Android.",
+      },
+      join: {
+        question: "Siapa yang bisa ikut?",
+        answer:
+          "Mahasiswa berusia 18 tahun ke atas. Masuk dengan email apa saja, lalu verifikasi email kampusmu. Date, Friends, dan chat terbuka setelah kamu terverifikasi. Kami mulai dari {count} kampus di Indonesia, Singapura, Malaysia, dan Australia.",
+      },
+      missing: {
+        question: "Kampusku tidak ada di daftar. Bagaimana?",
+        answer:
+          "Ajukan lewat daftar kampus di halaman ini, nanti kami kirim email kalau kampusmu sudah ada di Simetry.",
+      },
+      people: {
+        question: "Apa aku cuma melihat orang dari kampusku?",
+        answer:
+          "Kampusmu biasanya muncul duluan, lalu kampus lain di negaramu, baru sisanya di Simetry.",
+      },
+      price: {
+        question: "Apakah gratis?",
+        answer:
+          "Ya. Kamu bisa like sampai 10 orang per hari, match, dan chat tanpa bayar. Plus dan Prime adalah paket opsional dengan tambahan seperti like tanpa batas dan melihat siapa yang suka kamu.",
+      },
+      email: {
+        question: "Apa dataku aman kalau pakai email kampus?",
+        answer:
+          "Email kampusmu kami pakai untuk memastikan kamu mahasiswa dan dari kampus mana. Anggota lain tidak pernah melihatnya, kami tidak menjual datamu, dan kami tidak pernah meminta kata sandi kampusmu. Kalau kamu menghapus akun, alamat itu ikut dihapus.",
+      },
+      privacy: {
+        question: "Apa yang bisa dilihat orang lain tentang aku?",
+        answer:
+          "Nama depan, foto, kampus, fakultas, dan apa yang kamu tambahkan di profil. Emailmu tidak pernah terlihat. Agama, pandangan politik, dan siapa yang ingin kamu temui tetap rahasia.",
+      },
+      safety: {
+        question: "Bagaimana kalau ada yang bikin aku tidak nyaman?",
+        answer:
+          "Laporkan atau blokir dia dari profilnya atau chat kalian. Dia tidak diberi tahu. Setelah diblokir, kalian tidak akan saling lihat lagi.",
+      },
+      friends: {
+        question: "Bisa dipakai cuma untuk cari teman?",
+        answer:
+          "Bisa. Matikan Date di Pengaturan, lalu pakai tab Friends untuk membuat atau ikut rencana dengan mahasiswa lain.",
+      },
+    },
+    missingWithoutForm:
+      "Nanti kamu bisa mengajukannya di aplikasi. Kami hanya meminta nama dan domain emailnya.",
+    more: "Jawaban lainnya di Bantuan",
+  },
   // The pages a link from the app opens.
   shared: {
     planLabel: "Kamu diajak ikut rencana",

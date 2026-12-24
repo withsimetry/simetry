@@ -8,6 +8,7 @@ import { HeroSection } from "@/components/landing/hero-section";
 import { IntroLoader } from "@/components/landing/intro-loader";
 import { MatchSection } from "@/components/landing/match/match-section";
 import { ProblemSection } from "@/components/landing/problem-section";
+import { QuestionsSection } from "@/components/landing/questions-section";
 import { SocialSection } from "@/components/landing/social-section";
 import { StepsSection } from "@/components/landing/steps-section";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -30,6 +31,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function HomePage() {
   const { meta } = await getDictionary();
+  const countries = await campusCountries();
   return (
     <>
       <JsonLd
@@ -52,10 +54,17 @@ export default async function HomePage() {
         <SocialSection />
         <FeaturesSection />
         <CampusAvailabilitySection
-          countries={await campusCountries()}
+          countries={countries}
           waitlist={waitlistOpen}
         />
         <MatchSection />
+        <QuestionsSection
+          campusCount={countries.reduce(
+            (count, { universities }) => count + universities.length,
+            0,
+          )}
+          waitlist={waitlistOpen}
+        />
       </main>
       <ClosingSection />
     </>

@@ -245,6 +245,59 @@ export const ms: Dictionary = {
     keepLooking: "Terus melihat",
     yourPhoto: "Gambar anda di sini",
   },
+  questions: {
+    title: "Soalan lazim",
+    items: {
+      launch: {
+        question: "Bila saya boleh guna Simetry?",
+        answer:
+          "Belum lagi. Aplikasi ini belum dilancarkan, jadi anda belum boleh mendaftar atau memuat turunnya hari ini. Simetry akan dibuka di kampus-kampus pertama, untuk iPhone dan Android.",
+      },
+      join: {
+        question: "Siapa yang boleh sertai?",
+        answer:
+          "Pelajar universiti berumur 18 tahun ke atas. Log masuk dengan mana-mana e-mel, kemudian sahkan e-mel universiti anda. Date, Friends dan sembang dibuka selepas anda disahkan. Kami bermula dengan {count} universiti di Indonesia, Singapura, Malaysia dan Australia.",
+      },
+      missing: {
+        question: "Universiti saya tiada dalam senarai. Macam mana?",
+        answer:
+          "Minta melalui senarai kampus di halaman ini, dan kami akan e-mel anda apabila universiti anda ada di Simetry.",
+      },
+      people: {
+        question: "Adakah saya hanya nampak orang dari kampus saya?",
+        answer:
+          "Kampus anda biasanya muncul dahulu, kemudian universiti lain di negara anda, kemudian yang selebihnya di Simetry.",
+      },
+      price: {
+        question: "Adakah ia percuma?",
+        answer:
+          "Ya. Anda boleh like sehingga 10 orang sehari, match dan sembang tanpa bayaran. Plus dan Prime ialah pelan pilihan dengan tambahan seperti like tanpa had dan melihat siapa yang suka anda.",
+      },
+      email: {
+        question: "Adakah data saya selamat jika guna e-mel universiti?",
+        answer:
+          "Kami guna e-mel universiti anda untuk memastikan anda seorang pelajar dan dari universiti mana. Ahli lain tidak sekali-kali melihatnya, kami tidak menjual data anda, dan kami tidak pernah meminta kata laluan kampus anda. Jika anda memadam akaun, alamat itu turut dipadam.",
+      },
+      privacy: {
+        question: "Apa yang orang lain boleh nampak tentang saya?",
+        answer:
+          "Nama pertama, gambar, universiti, fakulti dan apa yang anda tambah pada profil. E-mel anda tidak sekali-kali dipaparkan. Agama, pandangan politik dan siapa yang anda mahu temui kekal rahsia.",
+      },
+      safety: {
+        question: "Bagaimana jika seseorang buat saya tidak selesa?",
+        answer:
+          "Laporkan atau sekat dia dari profilnya atau sembang anda. Dia tidak diberitahu. Selepas disekat, anda berdua tidak akan nampak satu sama lain lagi.",
+      },
+      friends: {
+        question: "Boleh guna untuk cari kawan sahaja?",
+        answer:
+          "Boleh. Matikan Date dalam Tetapan, kemudian guna tab Friends untuk membuat atau menyertai rancangan dengan pelajar lain.",
+      },
+    },
+    missingWithoutForm:
+      "Nanti anda boleh memintanya dalam aplikasi. Kami hanya meminta nama dan domain e-melnya.",
+    more: "Lebih banyak jawapan di Bantuan",
+  },
   // The pages a link from the app opens.
   shared: {
     planLabel: "Anda dijemput ke satu rancangan",
