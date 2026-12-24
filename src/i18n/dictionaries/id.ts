@@ -196,7 +196,9 @@ export const id: Dictionary = {
     allUniversities: "Semua kampus",
     logoAlt: "Logo {name}",
     waitlist: {
-      title: "Kampusmu belum ada di daftar?",
+      teaser: "Kampusmu belum ada di daftar?",
+      open: "Ajukan kampusmu",
+      title: "Kampusmu belum ada di Simetry",
       body: "Tinggalkan emailmu, nanti kami kabari kalau kampusmu sudah ada di Simetry.",
       email: "Email pribadi",
       emailPlaceholder: "kamu@gmail.com",
@@ -209,7 +211,7 @@ export const id: Dictionary = {
       domainError: "Isi bagian setelah @, misalnya kampus.ac.id.",
       invalid:
         "Cek lagi emailmu, dan pakai domain kampus, bukan domain email pribadi.",
-      supported: "Kampus itu sudah ada di daftar di atas.",
+      supported: "Kampus itu sudah ada di daftar kami.",
       limited: "Terlalu banyak percobaan. Coba lagi nanti.",
       failed: "Belum terkirim. Coba lagi sebentar lagi.",
       doneTitle: "Kamu sudah terdaftar",
@@ -217,6 +219,8 @@ export const id: Dictionary = {
         "Kami akan kirim email ke {email} kalau {domain} sudah ada di Simetry.",
       again: "Tambah kampus lain",
       use: "Data ini hanya dipakai untuk mengabarimu soal kampusmu, dan disimpan paling lama setahun.",
+      done: "Selesai",
+      close: "Tutup",
       privacy: "Pemberitahuan privasi",
     },
     countries: {

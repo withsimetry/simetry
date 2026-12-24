@@ -198,7 +198,9 @@ export const en = {
     allUniversities: "All universities",
     logoAlt: "{name} logo",
     waitlist: {
-      title: "Don’t see your university?",
+      teaser: "Don’t see your university?",
+      open: "Request your university",
+      title: "Your university is not on Simetry yet",
       body: "Leave your email and we’ll tell you when it’s on Simetry.",
       email: "Personal email",
       emailPlaceholder: "you@gmail.com",
@@ -211,13 +213,15 @@ export const en = {
       domainError: "Enter the part after @, like university.edu.au.",
       invalid:
         "Check your email, and use your university’s domain, not a personal one.",
-      supported: "That university is already on the list above.",
+      supported: "That university is already on our list.",
       limited: "Too many tries. Try again later.",
       failed: "We couldn’t send that. Try again in a moment.",
       doneTitle: "You’re on the list",
       doneBody: "We’ll email {email} when {domain} is on Simetry.",
       again: "Add another university",
       use: "We use these only to tell you about your university, and keep them for up to a year.",
+      done: "Done",
+      close: "Close",
       privacy: "Privacy notice",
     },
     countries: {
