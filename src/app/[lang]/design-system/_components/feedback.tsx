@@ -148,7 +148,7 @@ export function Feedback() {
             <InfoIcon />
             <AlertTitle>Sign-ups aren’t open yet</AlertTitle>
             <AlertDescription>
-              We’re starting with 40 campuses in four countries. Read the launch
+              We’re starting with 36 campuses in four countries. Read the launch
               updates to know when yours opens.
             </AlertDescription>
           </Alert>

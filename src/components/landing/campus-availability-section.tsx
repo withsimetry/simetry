@@ -10,6 +10,14 @@ import { fill } from "@/i18n/fill";
 import { actionClass } from "@/lib/action-class";
 import { prefersReducedMotion } from "@/lib/motion";
 
+// The widest a row may get from 768px, so a list does not end on a lone mark:
+// ten sit five to a row, thirty-six four to a row, and six three to a row.
+function rowWidth(count: number) {
+  if (count % 5 === 0) return "min-[768px]:max-w-[960px]";
+  if (count % 4 === 0) return "min-[768px]:max-w-[760px]";
+  return "min-[768px]:max-w-[560px]";
+}
+
 export function CampusAvailabilitySection({ waitlist }: { waitlist: boolean }) {
   const words = useI18n().t.campuses;
   // The list is generated with English country names; ours come by code.
@@ -241,7 +249,9 @@ export function CampusAvailabilitySection({ waitlist }: { waitlist: boolean }) {
               }
               aria-hidden={selected !== index}
             >
-              <ul className="m-0 flex w-full list-none flex-wrap items-center justify-center gap-x-4 gap-y-7 p-0 min-[768px]:gap-x-10 min-[768px]:gap-y-12">
+              <ul
+                className={`mx-auto my-0 flex w-full list-none flex-wrap items-center justify-center gap-x-4 gap-y-7 p-0 min-[768px]:gap-x-10 min-[768px]:gap-y-12 ${rowWidth(universities.length)}`}
+              >
                 {universities.map(({ id, name, short, logo, country }) => (
                   <li className="flex min-w-0" key={id}>
                     <button

@@ -26,9 +26,9 @@ const updates = [
     body: (
       <P>
         Simetry sedang disediakan untuk pelajar di Indonesia, Singapura,
-        Malaysia dan Australia, dengan sepuluh universiti disenarai pendek di
-        setiap negara. <A href="/#campuses">Lihat senarainya.</A> Universiti
-        dalam senarai belum dibuka untuk pendaftaran.
+        Malaysia dan Australia, dengan 36 universiti disenarai pendek.{" "}
+        <A href="/#campuses">Lihat senarainya.</A> Universiti dalam senarai
+        belum dibuka untuk pendaftaran.
       </P>
     ),
   },
