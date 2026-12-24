@@ -8,8 +8,8 @@ import { lastUpdatedOn } from "./[lang]/[document]/_content/operator";
 // The home page's own pictures, for image search. The washes and blurs
 // behind them are decoration and stay out.
 const homeImages = [
-  "/app/feature-date.webp",
-  "/app/feature-profile.webp",
+  "/app/feature-date-logo.webp",
+  "/app/feature-profile-common.webp",
   "/app/feature-friends.webp",
   "/good-times/social-chat.webp",
   ...[

@@ -8,8 +8,8 @@ import { clamp } from "@/lib/math";
 import { prefersReducedMotion } from "@/lib/motion";
 
 const features = [
-  { key: "date", phone: "feature-date" },
-  { key: "profile", phone: "feature-profile" },
+  { key: "date", phone: "feature-date-logo" },
+  { key: "profile", phone: "feature-profile-common" },
   { key: "friends", phone: "feature-friends" },
 ] as const;
 
@@ -94,7 +94,7 @@ export function FeaturesSection() {
               />
             </div>
             <div
-              className={`relative min-h-[165.84px] px-8 pt-8 pb-2 min-[768px]:max-[991px]:min-h-[138.83px] max-[767px]:min-h-[159.11px] ${index === 1 ? featureCopyBgReversed : `flex-1 ${featureCopyBg}`}`}
+              className={`relative min-h-[165.84px] flex-1 px-8 pt-8 pb-2 min-[768px]:max-[991px]:min-h-[138.83px] max-[767px]:min-h-[159.11px] ${index === 1 ? featureCopyBgReversed : featureCopyBg}`}
             >
               <h3 className="mb-3 text-[32px] leading-[1.12] tracking-[-0.03em] max-[767px]:text-[26px]">
                 {words[key].title}

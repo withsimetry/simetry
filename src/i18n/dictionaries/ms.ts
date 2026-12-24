@@ -172,13 +172,13 @@ export const ms: Dictionary = {
     body: "Intai aplikasi dating yang sedang kami reka.",
     date: {
       title: "Date orang sekampus",
-      body: "Setiap profil memaparkan universiti dan fakulti mereka, betul-betul di bawah nama.",
-      alt: "Skrin Date, memaparkan universiti dan fakulti seorang pelajar di bawah namanya.",
+      body: "Setiap profil memaparkan fakulti di bawah nama, dengan logo universiti mereka di sebelahnya.",
+      alt: "Skrin Date: foto pelajar dengan nama, fakulti dan logo universitinya, serta persamaan anda dengannya di bawahnya.",
     },
     profile: {
       title: "Profil yang mengundang sembang",
       body: "Prompt, minat dan apa yang mereka cari memberi anda bahan untuk berbual.",
-      alt: "Sebuah profil dengan idea date pertama ditulis padanya.",
+      alt: "Sebuah profil yang memaparkan persamaan anda dan jawapan kepada satu prompt.",
     },
     friends: {
       title: "Bukan cari date? Cari kawan",

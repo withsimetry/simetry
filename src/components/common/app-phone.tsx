@@ -3,8 +3,8 @@
 // screen come as one image.
 const phones = {
   "feature-friends": [779, 1146],
-  "feature-profile": [831, 1252],
-  "feature-date": [759, 1192],
+  "feature-profile-common": [831, 1252],
+  "feature-date-logo": [759, 1192],
 } as const;
 
 export type AppPhoneName = keyof typeof phones;

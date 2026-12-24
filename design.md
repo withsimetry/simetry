@@ -86,7 +86,7 @@ The phones are the 3D artwork from the first landing-page build with real app sc
 
 | Place | Images in display order |
 | --- | --- |
-| Dating that fits campus life | `feature-friends`, `feature-profile`, `feature-date` |
+| Dating that fits campus life | `feature-friends`, `feature-profile-common`, `feature-date-logo` |
 
 The three feature cards keep the first build's layout: coloured glows behind and in front of the phone, turned blue by `--art-tint`, the middle card with its copy on top, and phones that shift with scroll.
 
