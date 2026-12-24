@@ -196,7 +196,9 @@ export const ms: Dictionary = {
     allUniversities: "Semua universiti",
     logoAlt: "Logo {name}",
     waitlist: {
-      title: "Universiti anda tiada dalam senarai?",
+      teaser: "Universiti anda tiada dalam senarai?",
+      open: "Minta universiti anda",
+      title: "Universiti anda belum ada di Simetry",
       body: "Tinggalkan e-mel anda, kami akan maklumkan apabila universiti anda ada di Simetry.",
       email: "E-mel peribadi",
       emailPlaceholder: "anda@gmail.com",
@@ -210,13 +212,15 @@ export const ms: Dictionary = {
       domainError: "Masukkan bahagian selepas @, contohnya universiti.edu.my.",
       invalid:
         "Semak e-mel anda, dan guna domain universiti, bukan domain peribadi.",
-      supported: "Universiti itu sudah ada dalam senarai di atas.",
+      supported: "Universiti itu sudah ada dalam senarai kami.",
       limited: "Terlalu banyak cubaan. Cuba lagi nanti.",
       failed: "Belum dapat dihantar. Cuba lagi sebentar lagi.",
       doneTitle: "Anda sudah disenaraikan",
       doneBody: "Kami akan e-mel {email} apabila {domain} ada di Simetry.",
       again: "Tambah universiti lain",
       use: "Maklumat ini hanya digunakan untuk memaklumkan anda tentang universiti anda, dan disimpan paling lama setahun.",
+      done: "Selesai",
+      close: "Tutup",
       privacy: "Notis privasi",
     },
     countries: {
