@@ -247,6 +247,38 @@ export const en = {
     keepLooking: "Keep looking",
     yourPhoto: "Your photo here",
   },
+  // The pages a link from the app opens.
+  shared: {
+    planLabel: "You’re invited to a plan",
+    planTitle: "Someone sent you a plan",
+    planBody: "Open it in the Simetry app to see what it is and ask to join.",
+    planShare: "A plan on Simetry",
+    planAsk: "Ask to join in the Simetry app.",
+    closedTitle: "This plan has closed",
+    closedBody:
+      "It may be full, over or cancelled. There are other plans in the app.",
+    anyDay: "Any day",
+    spots: "{count} spots left",
+    oneSpot: "1 spot left",
+    full: "Full for now",
+    all: "Open to every verified student",
+    some: "Open to some students only",
+    someBody: "The app shows whether you can join.",
+    place: "Where, and who is in",
+    placeBody: "Shown in the app, to people who can join.",
+    soon: "Simetry isn’t in the app stores yet",
+    soonBody: "It opens on the first campuses soon.",
+    look: "See what Simetry is",
+    campuses: "See the campuses",
+    have: "Already have the app?",
+    open: "Open it there",
+    inviteTitle: "A friend invited you to Simetry",
+    inviteBody:
+      "It’s a dating app for university students. Verify your campus email, like someone, and chat when they like you back.",
+    inviteFriends:
+      "Not looking for a date? There’s a Friends tab for plans together.",
+    invitePhotoAlt: "Two students laughing with their arms around each other.",
+  },
   notFound: {
     title: "Page not found",
     body: "This page has moved or never existed.",
