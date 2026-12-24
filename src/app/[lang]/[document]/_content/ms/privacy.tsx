@@ -1,3 +1,4 @@
+import { waitlistOpen } from "@/data/waitlist";
 import {
   A,
   H3,
@@ -149,7 +150,7 @@ export const privacy: DocumentPage = {
             ],
             [
               "Permintaan universiti",
-              "Jika universiti anda tiada, nama dan domain e-melnya (bahagian selepas @).",
+              "Jika universiti anda tiada, nama dan domain e-melnya (bahagian selepas @). Jika anda minta dimaklumkan melalui laman web ini, alamat e-mel anda, domain itu dan bahasa yang sedang anda gunakan.",
             ],
           ]}
         />
@@ -238,7 +239,7 @@ export const privacy: DocumentPage = {
             ],
             [
               "Membuka universiti baharu",
-              "Permintaan universiti",
+              "Permintaan universiti, daripada app atau laman web ini",
               "Persetujuan anda semasa menghantar permintaan",
             ],
             [
@@ -345,8 +346,8 @@ export const privacy: DocumentPage = {
             [
               "Penghantaran e-mel",
               operator.mailer
-                ? `${operator.mailer}, yang menghantar kod log masuk dan pengesahan anda.`
-                : "Perkhidmatan e-mel yang menghantar kod log masuk dan pengesahan anda.",
+                ? `${operator.mailer}, yang menghantar kod log masuk dan pengesahan anda, serta berita tentang universiti yang anda tanyakan.`
+                : "Perkhidmatan e-mel yang menghantar kod log masuk dan pengesahan anda, serta berita tentang universiti yang anda tanyakan.",
             ],
             [
               "Apple",
@@ -361,7 +362,10 @@ export const privacy: DocumentPage = {
               "LinkedIn",
               "Log masuk dengan LinkedIn, jika anda menggunakannya.",
             ],
-            ["Vercel", "Menjadi hos laman web ini."],
+            [
+              "Vercel",
+              "Menjadi hos laman web ini, dan meneruskan apa yang anda hantar daripadanya.",
+            ],
             [
               "Pihak berkuasa",
               "Polis, mahkamah atau pengawal selia, apabila dikehendaki undang-undang atau untuk melindungi seseorang daripada bahaya serius.",
@@ -396,6 +400,10 @@ export const privacy: DocumentPage = {
           columns={["Maklumat", "Disimpan"]}
           rows={[
             ["Kod log masuk", "10 minit."],
+            [
+              "Permintaan daripada laman web ini",
+              "Sehingga satu tahun, kemudian dipadam secara automatik.",
+            ],
             ["Kiraan permintaan kod", "Satu hari."],
             ["Sesi log masuk", "Tujuh hari, atau sehingga anda log keluar."],
             [
@@ -425,7 +433,8 @@ export const privacy: DocumentPage = {
           Alamat log masuk dan universiti anda, pautan ke Google, Apple,
           Microsoft atau LinkedIn, profil, gambar, like, langkauan, match,
           sembang, mesej yang anda hantar dalam sembang kumpulan, rancangan yang
-          anda anjurkan, permintaan sertai anda, permintaan universiti dan rekod
+          anda anjurkan, permintaan sertai anda, permintaan universiti (termasuk
+          yang dihantar melalui laman web ini dengan alamat yang sama) dan rekod
           pembelian dibuang. Sembang satu lawan satu turut hilang bagi orang
           itu. Ini tidak boleh dibuat asal.
         </P>
@@ -553,15 +562,17 @@ export const privacy: DocumentPage = {
 
       <Section id="website" title="Laman web ini">
         <P>
-          Laman web ini tiada akaun atau borang. Ia mengingati dalam storan sesi
-          pelayar anda bahawa anda telah melihat animasi pembukaan, supaya tidak
-          dimainkan semula dalam tab yang sama. Ia dipaparkan dalam bahasa
-          Inggeris melainkan anda memilih bahasa lain; satu kuki kemudian
-          mengingati pilihan itu selama setahun. Kami tidak menetapkan kuki lain
-          dan tidak menggunakan analitik atau iklan. Penyedia hos web kami,
-          Vercel, mungkin menyimpan log pelayan biasa, seperti alamat rangkaian
-          dan jenis pelayar anda. Orang dan perbualan dalam gambar di laman ini
-          hanyalah contoh.
+          {waitlistOpen
+            ? "Laman web ini tiada akaun. Satu-satunya borang, di bahagian Kampus, meminta alamat e-mel anda dan domain e-mel universiti, supaya kami boleh memaklumkan anda apabila universiti itu ditambah. Maklumat itu hanya digunakan untuk tujuan tersebut dan disimpan paling lama setahun. Supaya borang tidak disalahgunakan, kami mengira seketika bilangan permintaan bagi setiap alamat rangkaian."
+            : "Laman web ini tiada akaun atau borang."}{" "}
+          Ia mengingati dalam storan sesi pelayar anda bahawa anda telah melihat
+          animasi pembukaan, supaya tidak dimainkan semula dalam tab yang sama.
+          Ia dipaparkan dalam bahasa Inggeris melainkan anda memilih bahasa
+          lain; satu kuki kemudian mengingati pilihan itu selama setahun. Kami
+          tidak menetapkan kuki lain dan tidak menggunakan analitik atau iklan.
+          Penyedia hos web kami, Vercel, mungkin menyimpan log pelayan biasa,
+          seperti alamat rangkaian dan jenis pelayar anda. Orang dan perbualan
+          dalam gambar di laman ini hanyalah contoh.
         </P>
       </Section>
 
