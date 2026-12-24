@@ -111,7 +111,7 @@ Navigation exposes the active location with `aria-current`. The steps are an ord
 | [src/app/[lang]/page.tsx](src/app/%5Blang%5D/page.tsx) | Landing page composition |
 | [src/components/landing](src/components/landing) | Page sections and intro |
 | [src/components/layout](src/components/layout) | Header and footer |
-| [src/data/campuses.ts](src/data/campuses.ts) | Universities shortlisted for the first rollout, asked from the backend (`GET /v1/campuses`) and refreshed about every minute. Without `SIMETRY_API_URL`, or when it cannot be reached, the generated copy in [campus-rollout.ts](src/data/campus-rollout.ts) is shown. The copy also sets the order and names the [local logo assets](public/campuses) |
+| [src/data/campuses.ts](src/data/campuses.ts) | Universities shortlisted for the first rollout, asked from the backend (`GET /v1/campuses`) cached and refreshed about once an hour (a failed call is retried after a minute). Without `SIMETRY_API_URL`, or when it cannot be reached, the generated copy in [campus-rollout.ts](src/data/campus-rollout.ts) is shown. The copy also sets the order and names the [local logo assets](public/campuses) |
 | [src/app/[lang]/layout.tsx](src/app/%5Blang%5D/layout.tsx) | Metadata and global styles |
 | [src/i18n](src/i18n) | Languages, dictionaries, and address helpers |
 | [src/proxy.ts](src/proxy.ts) | Sends a visitor to their language |

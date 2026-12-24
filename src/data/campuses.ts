@@ -18,19 +18,27 @@ let lastListed: CampusCountry[] | undefined;
  * The universities to show, by country. The backend decides which ones there
  * are and what they are called. The copy generated into the code is used until
  * it has answered, and it also sets the order and says which have a logo.
+ *
+ * The list hardly changes, so visitors read it from the cache and the backend
+ * is asked at most once an hour. A failed call is tried again after a minute.
  */
 export async function campusCountries(): Promise<CampusCountry[]> {
   "use cache";
-  cacheLife("minutes");
-  if (!process.env.SIMETRY_API_URL) return campusRollout;
+  if (!process.env.SIMETRY_API_URL) {
+    cacheLife("hours");
+    return campusRollout;
+  }
   try {
     const { status, body } = await callSimetryApi("/v1/campuses");
     if (status !== 200) throw new Error(`the API answered ${status}`);
     lastListed = byCountry(JSON.parse(body).campuses);
+    cacheLife("hours");
+    return lastListed;
   } catch (error) {
     console.error("campus list: using the saved copy", error);
+    cacheLife("minutes");
+    return lastListed ?? campusRollout;
   }
-  return lastListed ?? campusRollout;
 }
 
 function byCountry(listed: ListedCampus[]) {
