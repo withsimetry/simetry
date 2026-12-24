@@ -4,7 +4,7 @@ import Image from "next/image";
 import { type KeyboardEvent, useEffect, useRef, useState } from "react";
 import { MovingLabel } from "@/components/common/moving-label";
 import { CampusWaitlist } from "@/components/landing/campus-waitlist";
-import { campusRollout } from "@/data/campus-rollout";
+import type { CampusCountry } from "@/data/campuses";
 import { useI18n } from "@/i18n/client";
 import { fill } from "@/i18n/fill";
 import { actionClass } from "@/lib/action-class";
@@ -12,16 +12,31 @@ import { prefersReducedMotion } from "@/lib/motion";
 
 // The widest a row may get from 768px, so a list does not end on a lone mark:
 // ten sit five to a row, thirty-six four to a row, and six three to a row.
+const rowWidths = {
+  5: "min-[768px]:max-w-[960px]",
+  4: "min-[768px]:max-w-[760px]",
+  3: "min-[768px]:max-w-[560px]",
+};
+
 function rowWidth(count: number) {
-  if (count % 5 === 0) return "min-[768px]:max-w-[960px]";
-  if (count % 4 === 0) return "min-[768px]:max-w-[760px]";
-  return "min-[768px]:max-w-[560px]";
+  const sizes = [5, 4, 3] as const;
+  const perRow =
+    sizes.find((size) => count % size === 0) ??
+    sizes.find((size) => count % size !== 1) ??
+    5;
+  return rowWidths[perRow];
 }
 
-export function CampusAvailabilitySection({ waitlist }: { waitlist: boolean }) {
+export function CampusAvailabilitySection({
+  countries,
+  waitlist,
+}: {
+  countries: CampusCountry[];
+  waitlist: boolean;
+}) {
   const words = useI18n().t.campuses;
-  // The list is generated with English country names; ours come by code.
-  const countryViews = campusRollout.map(({ universities, code }) => {
+  // The list comes with English country names; ours come by code.
+  const countryViews = countries.map(({ universities, code }) => {
     const name = words.countries[code as keyof typeof words.countries];
     return {
       code,

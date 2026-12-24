@@ -1,9 +1,8 @@
 "use server";
 
-import { readFile } from "node:fs/promises";
-import { request } from "node:https";
 import { headers } from "next/headers";
 import { isLocale } from "@/i18n/config";
+import { callSimetryApi } from "@/lib/simetry-api";
 
 export type WaitlistResult =
   | "ok"
@@ -23,36 +22,6 @@ function tooMany(address: string) {
   entry.count += 1;
   tries.set(address, entry);
   return entry.count > 5;
-}
-
-async function post(path: string, body: string, language: string) {
-  // Only the local stack needs this: it signs its own certificate.
-  const caFile = process.env.SIMETRY_API_CA;
-  const ca = caFile
-    ? await readFile(/* turbopackIgnore: true */ caFile)
-    : undefined;
-  return new Promise<number>((resolve, reject) => {
-    const call = request(
-      new URL(path, process.env.SIMETRY_API_URL),
-      {
-        method: "POST",
-        ca,
-        timeout: 8000,
-        headers: {
-          "Content-Type": "application/json",
-          "Content-Length": Buffer.byteLength(body),
-          "Accept-Language": language,
-        },
-      },
-      (response) => {
-        response.resume();
-        resolve(response.statusCode ?? 0);
-      },
-    );
-    call.on("timeout", () => call.destroy(new Error("timed out")));
-    call.on("error", reject);
-    call.end(body);
-  });
 }
 
 export async function joinCampusWaitlist(entry: {
@@ -77,11 +46,11 @@ export async function joinCampusWaitlist(entry: {
   const forwarded = (await headers()).get("x-forwarded-for");
   if (tooMany(forwarded?.split(",")[0]?.trim() ?? "")) return "limited";
   try {
-    const status = await post(
-      "/v1/campus-waitlist",
-      JSON.stringify({ email, domain }),
+    const { status } = await callSimetryApi("/v1/campus-waitlist", {
+      method: "POST",
+      body: JSON.stringify({ email, domain }),
       language,
-    );
+    });
     if (status === 200) return "ok";
     if (status === 409) return "supported";
     if (status === 400) return "invalid";
