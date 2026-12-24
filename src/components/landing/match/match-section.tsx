@@ -1,11 +1,12 @@
 /* biome-ignore-all lint/performance/noImgElement: The supplied images are already sized and encoded for the site. */
 "use client";
 
-import { BadgeCheck, Heart, X } from "lucide-react";
+import { Heart, X } from "lucide-react";
 import { useRef, useState } from "react";
 import { MatchMoment } from "@/components/landing/match/match-moment";
 import { SwipeStamp } from "@/components/landing/match/swipe-stamp";
 import { usePlay } from "@/components/landing/match/use-play";
+import { VerifiedSeal } from "@/components/landing/match/verified-seal";
 import { useI18n } from "@/i18n/client";
 
 // The card moves as the app's does, and decides at 28% of its width.
@@ -68,18 +69,20 @@ export function MatchSection() {
           alt={words.cardAlt}
           draggable={false}
         />
-        <span className="absolute inset-x-0 bottom-0 flex items-center gap-3 bg-linear-to-t from-black/75 to-transparent px-4 pt-16 pb-4 text-left text-foreground-on-dark">
-          <img
-            className="size-11 rounded-full bg-surface object-contain p-1"
-            src="/campuses/ui.webp"
-            alt=""
-          />
-          <span>
-            <span className="block text-2xl leading-7">Maya</span>
-            <span className="flex items-center gap-1 text-sm">
-              {copy.majors.psychology}, UI <BadgeCheck className="size-4" />
+        {/* The app's cover: a white foot, the name and faculty in dark type,
+            and the university's own logo. */}
+        <span className="absolute inset-0 bg-[linear-gradient(transparent_calc(100%-100px),rgb(var(--surface-rgb)/70%)_calc(100%-50px),rgb(var(--surface-rgb)/90%))]" />
+        <span className="absolute inset-x-0 bottom-0 flex items-center gap-3 px-5 pb-6 text-left text-foreground">
+          <span className="min-w-0 flex-1">
+            <span className="block text-[22px] leading-[1.2] tracking-[-0.02em]">
+              Maya
+            </span>
+            <span className="flex items-center gap-1 text-base leading-6">
+              {copy.majors.psychology}
+              <VerifiedSeal className="size-[18px] shrink-0" />
             </span>
           </span>
+          <img className="h-11 w-auto" src="/campuses/ui.webp" alt="" />
         </span>
         <SwipeStamp
           like

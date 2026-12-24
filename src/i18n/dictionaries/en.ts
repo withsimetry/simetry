@@ -174,13 +174,13 @@ export const en = {
     body: "A look at the dating app we’re designing.",
     date: {
       title: "Date people from your campus",
-      body: "Each profile shows their university and faculty, right under their name.",
-      alt: "The Date screen, showing a student's university and faculty under their name.",
+      body: "Each profile shows their faculty under their name, with their university’s logo beside it.",
+      alt: "The Date screen: a student’s photo with their name, faculty and university logo, and what you have in common below it.",
     },
     profile: {
       title: "Profiles that start a chat",
       body: "Prompts, interests and what they’re looking for give you something real to say.",
-      alt: "A profile with a first-date idea written on it.",
+      alt: "A profile showing what you have in common and the answer to a prompt.",
     },
     friends: {
       title: "Not a date? Find friends",

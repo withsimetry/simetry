@@ -172,13 +172,13 @@ export const id: Dictionary = {
     body: "Intip aplikasi kencan yang sedang kami rancang.",
     date: {
       title: "Date dengan orang sekampus",
-      body: "Setiap profil menampilkan kampus dan fakultasnya, tepat di bawah nama.",
-      alt: "Layar Date, menampilkan kampus dan fakultas seorang mahasiswa di bawah namanya.",
+      body: "Setiap profil menampilkan fakultas di bawah nama, dengan logo kampusnya di sebelahnya.",
+      alt: "Layar Date: foto mahasiswa dengan nama, fakultas, dan logo kampusnya, serta kesamaan kamu dengannya di bawahnya.",
     },
     profile: {
       title: "Profil yang bikin ngobrol",
       body: "Prompt, minat, dan apa yang mereka cari memberimu bahan obrolan yang nyata.",
-      alt: "Sebuah profil dengan ide date pertama tertulis di dalamnya.",
+      alt: "Sebuah profil yang menampilkan kesamaan kamu dengannya dan jawaban untuk sebuah prompt.",
     },
     friends: {
       title: "Bukan cari date? Cari teman",
