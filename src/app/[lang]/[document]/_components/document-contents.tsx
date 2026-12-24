@@ -54,35 +54,23 @@ export function DocumentContents({ links }: { links: [string, string][] }) {
     };
   }, [links]);
 
-  const list = (
-    <nav aria-label={t.documents.onThisPage} className="grid">
-      {links.map(([id, title]) => (
-        <a
-          key={id}
-          href={`#${id}`}
-          aria-current={active === id ? "location" : undefined}
-          className="border-l border-border py-1.5 pl-3.5 text-sm leading-snug text-foreground-secondary transition-colors duration-[250ms] hover:border-foreground hover:text-foreground aria-[current]:border-foreground aria-[current]:text-foreground"
-        >
-          {title}
-        </a>
-      ))}
-    </nav>
-  );
-
   return (
-    <>
-      <aside className="sticky top-8 max-h-[calc(100svh-64px)] overflow-y-auto max-[991px]:hidden">
-        <p className="mb-3 text-sm text-foreground-muted">
-          {t.documents.onThisPage}
-        </p>
-        {list}
-      </aside>
-      <details className="rounded-2xl bg-surface px-5 py-4 shadow-[var(--glass-shadow)] min-[992px]:hidden">
-        <summary className="cursor-pointer text-base">
-          {t.documents.onThisPage}
-        </summary>
-        <div className="mt-3">{list}</div>
-      </details>
-    </>
+    <aside className="sticky top-8 max-h-[calc(100svh-64px)] overflow-y-auto max-[991px]:static max-[991px]:max-h-none">
+      <p className="mb-4 text-base text-foreground-muted">
+        {t.documents.onThisPage}
+      </p>
+      <nav aria-label={t.documents.onThisPage} className="grid">
+        {links.map(([id, title]) => (
+          <a
+            key={id}
+            href={`#${id}`}
+            aria-current={active === id ? "location" : undefined}
+            className="border-l border-divider py-[7px] pl-4 text-sm leading-snug text-foreground-secondary transition-colors duration-[250ms] hover:border-foreground hover:text-foreground aria-[current]:border-foreground aria-[current]:text-foreground"
+          >
+            {title}
+          </a>
+        ))}
+      </nav>
+    </aside>
   );
 }

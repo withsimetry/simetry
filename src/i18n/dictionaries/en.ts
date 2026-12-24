@@ -345,7 +345,7 @@ export const en = {
       support: "Support",
       changelog: "Updates",
     },
-    navigation: "Information pages",
+    back: "Back to the home page",
     home: "Simetry, home",
     onThisPage: "On this page",
   },

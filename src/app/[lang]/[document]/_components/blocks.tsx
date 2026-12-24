@@ -5,8 +5,7 @@ import { getLocale } from "@/i18n/server";
 const linkLook =
   "text-foreground underline decoration-[rgb(var(--scrim-rgb)/30%)] underline-offset-4 hover:decoration-foreground";
 
-export const card =
-  "rounded-[32px] bg-surface shadow-[var(--glass-shadow)] max-[767px]:rounded-3xl";
+export const card = "rounded-[20px] border border-border bg-surface";
 
 /** A link; addresses on this site keep the reader's language. */
 export async function A({
@@ -43,11 +42,8 @@ export function Section({
   children: ReactNode;
 }) {
   return (
-    <section
-      id={id}
-      className="scroll-mt-8 border-t border-border pt-10 first:border-t-0 first:pt-0 max-[767px]:pt-8"
-    >
-      <h2 className="mb-5 text-[28px] leading-[1.15] max-[767px]:text-[23px]">
+    <section id={id} className="scroll-mt-8">
+      <h2 className="mb-4 text-[26px] leading-[1.15] max-[767px]:text-[22px]">
         {title}
       </h2>
       <div className="grid gap-4 text-foreground-secondary">{children}</div>
@@ -56,12 +52,12 @@ export function Section({
 }
 
 export function P({ children }: { children: ReactNode }) {
-  return <p className="max-[767px]:text-base">{children}</p>;
+  return <p className="text-base leading-[1.65]">{children}</p>;
 }
 
 export function H3({ children }: { children: ReactNode }) {
   return (
-    <h3 className="mt-3 text-[19px] leading-snug text-foreground">
+    <h3 className="mt-3 text-[18px] leading-snug text-foreground">
       {children}
     </h3>
   );
@@ -77,7 +73,7 @@ export function List({
   const Tag = ordered ? "ol" : "ul";
   return (
     <Tag
-      className={`m-0 grid gap-2.5 pl-5 text-[18px] leading-normal tracking-[-0.015em] marker:text-foreground-muted max-[767px]:text-base ${ordered ? "list-decimal" : "list-disc"}`}
+      className={`m-0 grid gap-2 pl-5 text-base leading-[1.65] tracking-[-0.015em] marker:text-foreground-muted ${ordered ? "list-decimal" : "list-disc"}`}
     >
       {items.map((item, index) => (
         // biome-ignore lint/suspicious/noArrayIndexKey: Static copy that never reorders.
@@ -143,9 +139,7 @@ export function Table({
 
 export function Note({ children }: { children: ReactNode }) {
   return (
-    <div className="rounded-2xl bg-accent-soft px-5 py-4 text-base leading-normal text-foreground">
-      {children}
-    </div>
+    <div className="text-base leading-[1.65] text-foreground">{children}</div>
   );
 }
 
@@ -156,44 +150,32 @@ export function Highlights({
   items: { title: string; body: ReactNode }[];
 }) {
   return (
-    <ul className="m-0 grid list-none grid-cols-3 gap-4 p-0 max-[991px]:grid-cols-2 max-[767px]:grid-cols-1">
-      {items.map(({ title, body }) => (
-        <li key={title} className={`${card} p-6`}>
-          <p className="mb-2 text-foreground">{title}</p>
-          <p className="text-base text-foreground-secondary">{body}</p>
-        </li>
+    <List
+      items={items.map(({ title, body }) => (
+        <>
+          <span className="text-foreground">{title}.</span>{" "}
+          <span className="text-foreground-secondary">{body}</span>
+        </>
       ))}
-    </ul>
+    />
   );
 }
 
-/** Questions that open one at a time or together. */
+/** Questions, each with its answer under it. */
 export function Questions({
   items,
 }: {
   items: { id?: string; question: string; answer: ReactNode }[];
 }) {
   return (
-    <div className="grid gap-2.5">
+    <div className="mt-2 grid gap-7">
       {items.map(({ id, question, answer }) => (
-        <details
-          key={question}
-          id={id}
-          className="group scroll-mt-8 rounded-2xl border border-border bg-surface"
-        >
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-[inherit] px-5 py-4 text-foreground marker:hidden [&::-webkit-details-marker]:hidden">
+        <div key={question} id={id} className="grid scroll-mt-8 gap-2">
+          <h3 className="m-0 text-[18px] leading-snug text-foreground">
             {question}
-            <span
-              aria-hidden="true"
-              className="grid size-7 shrink-0 place-items-center rounded-full bg-surface-muted transition-transform duration-[250ms] ease-[var(--ease-roll)] group-open:rotate-45"
-            >
-              +
-            </span>
-          </summary>
-          <div className="grid gap-3 px-5 pb-5 text-base [&_ol]:text-base [&_p]:text-base [&_ul]:text-base">
-            {answer}
-          </div>
-        </details>
+          </h3>
+          <div className="grid gap-3">{answer}</div>
+        </div>
       ))}
     </div>
   );

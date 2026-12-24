@@ -1,4 +1,4 @@
-import { A, card, List, P } from "../../_components/blocks";
+import { A, card, List, P, Section } from "../../_components/blocks";
 import type { DocumentPage } from "../types";
 
 // Only things that are done. No release date or version until there is one.
@@ -22,7 +22,7 @@ const updates = [
     id: "campuses",
     when: "Disember 2026",
     tag: "Kampus",
-    title: "Empat negara, 40 universiti dalam senarai pertama",
+    title: "Empat negara, 36 universiti dalam senarai pertama",
     body: (
       <P>
         Simetry sedang disediakan untuk pelajar di Indonesia, Singapura,
@@ -58,29 +58,22 @@ export const changelog: DocumentPage = {
   lead: "Perkara yang berubah sementara Simetry bersedia untuk dibuka.",
   status:
     "Simetry belum dilancarkan. Pendaftaran dan muat turun app belum dibuka, dan tarikh pelancaran belum ada.",
-  contents: [],
+  contents: [["y2026", "2026"]],
   body: (
-    <ol className="m-0 grid list-none gap-4 p-0">
-      {updates.map(({ id, when, tag, title, body }) => (
-        <li
-          key={id}
-          id={id}
-          className={`${card} grid grid-cols-[180px_minmax(0,1fr)] gap-6 p-10 max-[767px]:grid-cols-1 max-[767px]:gap-4 max-[767px]:p-6`}
-        >
-          <div className="grid content-start justify-items-start gap-2">
-            <p className="text-base text-foreground-muted">{when}</p>
-            <span className="rounded-full bg-accent-soft px-3 py-1 text-sm text-accent-deep">
-              {tag}
-            </span>
-          </div>
-          <div className="grid max-w-3xl content-start gap-3 text-foreground-secondary">
-            <h2 className="text-[24px] leading-[1.2] text-foreground max-[767px]:text-[21px]">
+    <Section id="y2026" title="2026">
+      <ol className="m-0 grid list-none gap-4 p-0">
+        {updates.map(({ id, when, tag, title, body }) => (
+          <li key={id} id={id} className={`${card} grid gap-3 p-6`}>
+            <p className="text-sm text-foreground-muted">
+              {when} · {tag}
+            </p>
+            <h3 className="m-0 text-[19px] leading-snug text-foreground">
               {title}
-            </h2>
+            </h3>
             {body}
-          </div>
-        </li>
-      ))}
-    </ol>
+          </li>
+        ))}
+      </ol>
+    </Section>
   ),
 };

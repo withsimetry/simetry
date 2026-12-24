@@ -343,7 +343,7 @@ export const id: Dictionary = {
       support: "Bantuan",
       changelog: "Kabar",
     },
-    navigation: "Halaman informasi",
+    back: "Kembali ke beranda",
     home: "Simetry, beranda",
     onThisPage: "Di halaman ini",
   },

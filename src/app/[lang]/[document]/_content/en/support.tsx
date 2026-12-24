@@ -56,11 +56,11 @@ export const support: DocumentPage = {
     <section
       id="emergency"
       aria-labelledby="emergency-title"
-      className={`${card} scroll-mt-8 p-10 max-[767px]:p-6`}
+      className={`${card} scroll-mt-8 p-6`}
     >
       <h2
         id="emergency-title"
-        className="mb-2 text-[28px] text-destructive max-[767px]:text-[23px]"
+        className="mb-2 text-[22px] leading-[1.2] max-[767px]:text-[20px]"
       >
         In immediate danger? Call for help first
       </h2>
@@ -68,7 +68,7 @@ export const support: DocumentPage = {
         Simetry is not an emergency service and cannot send anyone to you. These
         numbers are run by others.
       </P>
-      <ul className="m-0 mt-7 grid list-none grid-cols-4 gap-6 p-0 max-[991px]:grid-cols-2 max-[767px]:grid-cols-1">
+      <ul className="m-0 mt-6 grid list-none grid-cols-2 gap-6 p-0 max-[767px]:grid-cols-1">
         {emergency.map(({ country, lines }) => (
           <li key={country} className="border-t border-divider pt-4">
             <h3 className="m-0 mb-3 text-base">{country}</h3>
@@ -76,7 +76,7 @@ export const support: DocumentPage = {
               {lines.map(([name, number]) => (
                 <div key={name}>
                   <dt className="text-sm text-foreground-muted">{name}</dt>
-                  <dd className="m-0 text-[22px] leading-tight">
+                  <dd className="m-0 text-[20px] leading-tight">
                     {/* A tap calls, except for the SMS and chat numbers. */}
                     {/(SMS|text|WhatsApp)/.test(name) ? (
                       number
@@ -446,6 +446,12 @@ export const support: DocumentPage = {
           )}{" "}
           Never send codes, passwords or card details.
         </P>
+        {operator.generalEmail && (
+          <P>
+            For anything else, write to <Mail address={operator.generalEmail} />
+            .
+          </P>
+        )}
         <P>
           To report a member, use the flag in the app: it tells us exactly which
           account you mean. See the <A href="/terms">community guidelines</A>.

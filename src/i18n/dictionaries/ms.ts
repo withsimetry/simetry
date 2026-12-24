@@ -343,7 +343,7 @@ export const ms: Dictionary = {
       support: "Bantuan",
       changelog: "Berita",
     },
-    navigation: "Halaman maklumat",
+    back: "Kembali ke laman utama",
     home: "Simetry, laman utama",
     onThisPage: "Di halaman ini",
   },

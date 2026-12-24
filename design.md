@@ -77,7 +77,7 @@ The first shortlist covers 36 universities, grouped by country: ten each in Indo
 
 ### Subpages
 
-The four footer pages share one layout: the logo, a pill that switches between the four pages, **Get the app**, a title with a short lead and the date of the last change, then white cards on the canvas. Privacy, Community guidelines and Support have a table of contents beside one large article card; at 991px and below it becomes a closed **On this page** panel above the card. The active entry follows the section in view. Privacy and Community guidelines open with the points a reader should not miss, and Support with emergency numbers for the four countries. Updates is a list of cards.
+The four footer pages share one plain layout: the logo and the language pill, a **Back to the home page** link, a title with a short lead and the date of the last change, then **On this page** beside the text. The text sits on the canvas in one column of 640px, with no cards, dividers or coloured boxes; only the emergency numbers on Support and the entries on Updates are white cards with a hairline. The active entry in **On this page** follows the section in view, and below 992px the list sits open above the text. Privacy and Community guidelines open with a short list of the points a reader should not miss.
 
 Links sent from the app open two pages of their own: `/plan/<id>` shows a shared plan's title, day and open spots over its category picture, never people, campus or place, and `/invite` introduces the app to a friend. Both are one white card with a picture beside or above the text, stay out of search engines, and offer the store buttons once `storeLinks` has addresses. Without `SIMETRY_API_URL` the plan page shows a general invitation.
 

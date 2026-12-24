@@ -1,12 +1,13 @@
+import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/common/json-ld";
 import { DocumentHeader } from "@/components/layout/document-header";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { localePath } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/server";
 import { pageMetadata } from "@/lib/page-metadata";
 import { documentData } from "@/lib/structured-data";
-import { card } from "./_components/blocks";
 import { DocumentContents } from "./_components/document-contents";
 import { documents } from "./_content";
 import { type DocumentName, documentNames } from "./_content/names";
@@ -49,8 +50,6 @@ export default async function Page({
   const { documents: words } = await getDictionary();
   const { title, description, lead, status, top, contents, body } =
     documents[locale][document];
-  const hasContents = contents.length > 0;
-
   return (
     <>
       <JsonLd
@@ -63,31 +62,30 @@ export default async function Page({
         })}
       />
       <DocumentHeader locale={locale} current={document} />
-      <main className="mx-auto max-w-[calc(1280px+2*var(--gutter))] px-[var(--gutter)] pt-[var(--section-space)] pb-[var(--section-space)] max-[767px]:pt-10">
-        <div className="max-w-3xl">
-          <h1 className="m-0 text-[length:var(--headline)] leading-[1.08] tracking-[-0.03em] max-[767px]:text-[34px]">
+      <main className="mx-auto max-w-5xl px-[var(--gutter)] pt-16 pb-28 max-[767px]:pt-10 max-[767px]:pb-20">
+        <a
+          href={localePath(locale, "/")}
+          className="inline-flex min-h-10 items-center gap-2.5 rounded-full bg-surface px-4 text-base [border:var(--glass-line)]"
+        >
+          <ArrowLeft className="size-4" aria-hidden="true" />
+          {words.back}
+        </a>
+        <div className="mt-8 grid max-w-xl gap-3 text-foreground-secondary">
+          <h1 className="m-0 mb-1 text-[40px] leading-[1.1] tracking-[-0.03em] text-foreground max-[767px]:text-[32px]">
             {title}
           </h1>
-          <p className="mt-5 text-[20px] text-foreground-secondary max-[767px]:text-[18px]">
-            {lead}
-          </p>
-          <p className="mt-4 text-sm text-foreground-muted">{status}</p>
+          <p className="text-base">{lead}</p>
+          <p className="text-base">{status}</p>
         </div>
-        {top && <div className="mt-12 max-[767px]:mt-8">{top}</div>}
-        {hasContents ? (
-          <div className="mt-12 grid grid-cols-[220px_minmax(0,1fr)] items-start gap-12 max-[991px]:grid-cols-1 max-[991px]:gap-4 max-[767px]:mt-6">
-            <DocumentContents links={contents} />
-            <article
-              className={`${card} grid gap-10 p-12 max-[767px]:gap-8 max-[767px]:p-6`}
-            >
-              {body}
-            </article>
-          </div>
-        ) : (
-          <div className="mt-12 max-[767px]:mt-8">{body}</div>
-        )}
+        <div className="mt-14 grid grid-cols-[220px_minmax(0,1fr)] items-start gap-16 max-[991px]:grid-cols-1 max-[991px]:gap-12">
+          <DocumentContents links={contents} />
+          <article className="grid min-w-0 max-w-[640px] gap-14">
+            {top}
+            {body}
+          </article>
+        </div>
       </main>
-      <div className="px-[var(--gutter)] pb-12">
+      <div className="mx-auto max-w-5xl px-[var(--gutter)] pb-12">
         <SiteFooter />
       </div>
     </>
