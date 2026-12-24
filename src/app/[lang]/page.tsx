@@ -11,6 +11,7 @@ import { ProblemSection } from "@/components/landing/problem-section";
 import { SocialSection } from "@/components/landing/social-section";
 import { StepsSection } from "@/components/landing/steps-section";
 import { SiteHeader } from "@/components/layout/site-header";
+import { campusCountries } from "@/data/campuses";
 import { waitlistOpen } from "@/data/waitlist";
 import { getDictionary, getLocale } from "@/i18n/server";
 import { pageMetadata } from "@/lib/page-metadata";
@@ -50,7 +51,10 @@ export default async function HomePage() {
         <StepsSection />
         <SocialSection />
         <FeaturesSection />
-        <CampusAvailabilitySection waitlist={waitlistOpen} />
+        <CampusAvailabilitySection
+          countries={await campusCountries()}
+          waitlist={waitlistOpen}
+        />
         <MatchSection />
       </main>
       <ClosingSection />
