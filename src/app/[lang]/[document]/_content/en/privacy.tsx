@@ -76,35 +76,14 @@ export const privacy: DocumentPage = {
       <Section id="who" title="Who we are">
         <P>
           Simetry is a dating app for university students in Indonesia,
-          Singapore, Malaysia and Australia.{" "}
-          {operator.company && operator.address
-            ? `It is run by ${operator.company}, ${operator.address} (“Simetry”, “we”).`
-            : "“We” means the operator of Simetry."}{" "}
+          Singapore, Malaysia and Australia. “We” means the operator of Simetry.{" "}
           We decide how your personal information is used and are responsible
           for it.
         </P>
         <P>
-          This notice covers the Simetry mobile app and this website.
-          {operator.privacyEmail && (
-            <>
-              {" "}
-              For privacy questions, write to{" "}
-              <Mail address={operator.privacyEmail} />.
-            </>
-          )}
-          {operator.dpo && ` Our data protection officer is ${operator.dpo}.`}
+          This notice covers the Simetry mobile app and this website. For
+          privacy questions, write to <Mail address={operator.privacyEmail} />.
         </P>
-        {!(
-          operator.company &&
-          operator.address &&
-          operator.privacyEmail &&
-          operator.dpo
-        ) && (
-          <P>
-            Our full company and contact details will be published here before
-            the app opens.
-          </P>
-        )}
       </Section>
 
       <Section id="collect" title="What we collect">
@@ -319,21 +298,12 @@ export const privacy: DocumentPage = {
           rows={[
             [
               "Hosting",
-              operator.hosting
-                ? `${operator.hosting}, which runs our servers and database.`
-                : "A hosting provider that runs our servers and database.",
+              "A hosting provider that runs our servers and database.",
             ],
-            [
-              "Photo storage",
-              operator.storage
-                ? `${operator.storage}, which stores profile photos.`
-                : "A storage provider that stores profile photos.",
-            ],
+            ["Photo storage", "A storage provider that stores profile photos."],
             [
               "Email delivery",
-              operator.mailer
-                ? `${operator.mailer}, which sends your sign-in and verification codes, and news of a university you asked about.`
-                : "An email delivery service that sends your sign-in and verification codes, and news of a university you asked about.",
+              "An email delivery service that sends your sign-in and verification codes, and news of a university you asked about.",
             ],
             [
               "Apple",
@@ -353,8 +323,6 @@ export const privacy: DocumentPage = {
           ]}
         />
         <P>
-          {!(operator.hosting && operator.storage && operator.mailer) &&
-            "We will name our hosting, storage and email providers here before the app opens. "}
           Apple, Google, Microsoft, LinkedIn and Vercel handle information under
           their own privacy notices. If Simetry is ever merged or sold, we will
           tell you before your information comes under a different notice.
@@ -363,7 +331,6 @@ export const privacy: DocumentPage = {
 
       <Section id="transfers" title="Where it is stored">
         <P>
-          {operator.hosting && `Our servers are with ${operator.hosting}. `}
           Because we serve students in four countries, your information is
           likely to be stored or handled outside the country you live in. We
           send it abroad only where the destination protects it to a comparable
@@ -397,12 +364,6 @@ export const privacy: DocumentPage = {
               "Until you or the other person deletes their account. Unmatching or blocking removes a chat from both screens but not from our servers. You cannot delete single messages yet.",
             ],
             ["Reports about an active account", "While the account exists."],
-            [
-              "Backups",
-              operator.backupDays
-                ? `Up to ${operator.backupDays} days.`
-                : "The period will be stated here before the app opens.",
-            ],
           ]}
         />
         <H3>When you delete your account</H3>
@@ -447,16 +408,9 @@ export const privacy: DocumentPage = {
           Depending on where you live, you can also ask us to give you access to
           or a copy of your information, correct it, delete it, limit or stop
           how we use it, move it to another service, or withdraw your consent.
-          {operator.privacyEmail ? (
-            <>
-              Write to <Mail address={operator.privacyEmail} /> from your
-              Simetry email address.
-            </>
-          ) : (
-            "The address for these requests will be published here before the app opens."
-          )}{" "}
-          We may need to check that the request is yours, and it costs nothing
-          unless the law allows a reasonable fee.
+          Write to <Mail address={operator.privacyEmail} /> from your Simetry
+          email address. We may need to check that the request is yours, and it
+          costs nothing unless the law allows a reasonable fee.
         </P>
         <P>
           Withdrawing consent does not undo what was done before, and may mean
@@ -519,13 +473,9 @@ export const privacy: DocumentPage = {
       <Section id="age" title="Age">
         <P>
           Simetry is only for people aged 18 or older. If you think a member is
-          under 18, report them and choose “Under 18”
-          {operator.privacyEmail && (
-            <>
-              , or write to <Mail address={operator.privacyEmail} />
-            </>
-          )}
-          . We suspend accounts that belong to anyone under 18.
+          under 18, report them and choose “Under 18”, or write to{" "}
+          <Mail address={operator.privacyEmail} />. We suspend accounts that
+          belong to anyone under 18.
         </P>
       </Section>
 
@@ -550,18 +500,8 @@ export const privacy: DocumentPage = {
           important, we tell you by email or in the app before it applies.
         </P>
         <P>
-          Questions or complaints:{" "}
-          {operator.privacyEmail ? (
-            <>
-              <Mail address={operator.privacyEmail} />.
-            </>
-          ) : (
-            "our contact details will be published here before the app opens."
-          )}{" "}
-          {operator.company &&
-            operator.address &&
-            `${operator.company}, ${operator.address}. `}
-          See also the <A href="/terms">community guidelines</A> and{" "}
+          Questions or complaints: <Mail address={operator.privacyEmail} />. See
+          also the <A href="/terms">community guidelines</A> and{" "}
           <A href="/support">Support</A>.
         </P>
       </Section>

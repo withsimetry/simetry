@@ -83,36 +83,14 @@ export const privacy: DocumentPage = {
       <Section id="who" title="Siapa kami">
         <P>
           Simetry ialah aplikasi dating untuk pelajar universiti di Indonesia,
-          Singapura, Malaysia dan Australia.{" "}
-          {operator.company && operator.address
-            ? `Ia dikendalikan oleh ${operator.company}, ${operator.address} (“Simetry”, “kami”).`
-            : "“Kami” bermaksud pengendali Simetry."}{" "}
-          Kami menentukan bagaimana data peribadi anda digunakan dan
+          Singapura, Malaysia dan Australia. “Kami” bermaksud pengendali
+          Simetry. Kami menentukan bagaimana data peribadi anda digunakan dan
           bertanggungjawab ke atasnya.
         </P>
         <P>
-          Notis ini meliputi aplikasi mudah alih Simetry dan laman web ini.
-          {operator.privacyEmail && (
-            <>
-              {" "}
-              Untuk soalan privasi, e-mel{" "}
-              <Mail address={operator.privacyEmail} />.
-            </>
-          )}
-          {operator.dpo &&
-            ` Pegawai perlindungan data kami ialah ${operator.dpo}.`}
+          Notis ini meliputi aplikasi mudah alih Simetry dan laman web ini.{" "}
+          Untuk soalan privasi, e-mel <Mail address={operator.privacyEmail} />.
         </P>
-        {!(
-          operator.company &&
-          operator.address &&
-          operator.privacyEmail &&
-          operator.dpo
-        ) && (
-          <P>
-            Butiran penuh syarikat dan cara menghubungi kami akan diterbitkan di
-            sini sebelum app dibuka.
-          </P>
-        )}
       </Section>
 
       <Section id="collect" title="Apa yang kami kumpul">
@@ -333,21 +311,12 @@ export const privacy: DocumentPage = {
           rows={[
             [
               "Pengehosan",
-              operator.hosting
-                ? `${operator.hosting}, yang menjalankan pelayan dan pangkalan data kami.`
-                : "Penyedia pengehosan yang menjalankan pelayan dan pangkalan data kami.",
+              "Penyedia pengehosan yang menjalankan pelayan dan pangkalan data kami.",
             ],
-            [
-              "Storan gambar",
-              operator.storage
-                ? `${operator.storage}, yang menyimpan gambar profil.`
-                : "Penyedia storan untuk gambar profil.",
-            ],
+            ["Storan gambar", "Penyedia storan untuk gambar profil."],
             [
               "Penghantaran e-mel",
-              operator.mailer
-                ? `${operator.mailer}, yang menghantar kod log masuk dan pengesahan anda, serta berita tentang universiti yang anda tanyakan.`
-                : "Perkhidmatan e-mel yang menghantar kod log masuk dan pengesahan anda, serta berita tentang universiti yang anda tanyakan.",
+              "Perkhidmatan e-mel yang menghantar kod log masuk dan pengesahan anda, serta berita tentang universiti yang anda tanyakan.",
             ],
             [
               "Apple",
@@ -373,8 +342,6 @@ export const privacy: DocumentPage = {
           ]}
         />
         <P>
-          {!(operator.hosting && operator.storage && operator.mailer) &&
-            "Nama penyedia pengehosan, storan dan e-mel kami akan diterbitkan di sini sebelum app dibuka. "}
           Apple, Google, Microsoft, LinkedIn dan Vercel mengendalikan maklumat
           di bawah notis privasi mereka sendiri. Jika Simetry digabungkan atau
           dijual, kami akan memberitahu anda sebelum maklumat anda tertakluk
@@ -384,8 +351,6 @@ export const privacy: DocumentPage = {
 
       <Section id="transfers" title="Tempat penyimpanan">
         <P>
-          {operator.hosting &&
-            `Pelayan kami disediakan oleh ${operator.hosting}. `}
           Kerana kami berkhidmat untuk pelajar di empat negara, maklumat anda
           berkemungkinan disimpan atau dikendalikan di luar negara tempat anda
           tinggal. Kami menghantarnya ke luar negara hanya apabila destinasi
@@ -420,12 +385,6 @@ export const privacy: DocumentPage = {
               "Sehingga anda atau orang itu memadam akaun. Unmatch atau menyekat membuang sembang daripada kedua-dua skrin tetapi tidak daripada pelayan kami. Anda belum boleh memadam mesej satu demi satu.",
             ],
             ["Laporan tentang akaun aktif", "Selagi akaun itu wujud."],
-            [
-              "Sandaran",
-              operator.backupDays
-                ? `Sehingga ${operator.backupDays} hari.`
-                : "Tempohnya akan dinyatakan di sini sebelum app dibuka.",
-            ],
           ]}
         />
         <H3>Apabila anda memadam akaun</H3>
@@ -471,17 +430,11 @@ export const privacy: DocumentPage = {
           Bergantung pada tempat tinggal anda, anda juga boleh meminta kami
           memberi akses atau salinan maklumat anda, membetulkannya, memadamnya,
           mengehadkan atau menghentikan penggunaannya, memindahkannya ke
-          perkhidmatan lain, atau menarik balik persetujuan anda.{" "}
-          {operator.privacyEmail ? (
-            <>
-              E-mel <Mail address={operator.privacyEmail} /> daripada alamat
-              e-mel Simetry anda.
-            </>
-          ) : (
-            "Alamat untuk permintaan ini akan diterbitkan di sini sebelum app dibuka."
-          )}{" "}
-          Kami mungkin perlu menyemak bahawa permintaan itu daripada anda, dan
-          ia percuma melainkan undang-undang membenarkan bayaran yang munasabah.
+          perkhidmatan lain, atau menarik balik persetujuan anda. E-mel{" "}
+          <Mail address={operator.privacyEmail} /> daripada alamat e-mel Simetry
+          anda. Kami mungkin perlu menyemak bahawa permintaan itu daripada anda,
+          dan ia percuma melainkan undang-undang membenarkan bayaran yang
+          munasabah.
         </P>
         <P>
           Menarik balik persetujuan tidak membatalkan apa yang telah dibuat
@@ -550,13 +503,8 @@ export const privacy: DocumentPage = {
         <P>
           Simetry hanya untuk orang berumur 18 tahun ke atas. Jika anda rasa
           seorang ahli berumur bawah 18 tahun, laporkan dan pilih “Bawah 18
-          tahun”
-          {operator.privacyEmail && (
-            <>
-              , atau e-mel <Mail address={operator.privacyEmail} />
-            </>
-          )}
-          . Kami menggantung akaun milik sesiapa yang berumur bawah 18 tahun.
+          tahun”, atau e-mel <Mail address={operator.privacyEmail} />. Kami
+          menggantung akaun milik sesiapa yang berumur bawah 18 tahun.
         </P>
       </Section>
 
@@ -583,18 +531,8 @@ export const privacy: DocumentPage = {
           dalam app sebelum ia terpakai.
         </P>
         <P>
-          Soalan atau aduan:{" "}
-          {operator.privacyEmail ? (
-            <>
-              <Mail address={operator.privacyEmail} />.
-            </>
-          ) : (
-            "cara menghubungi kami akan diterbitkan di sini sebelum app dibuka."
-          )}{" "}
-          {operator.company &&
-            operator.address &&
-            `${operator.company}, ${operator.address}. `}
-          Lihat juga <A href="/terms">garis panduan komuniti</A> dan{" "}
+          Soalan atau aduan: <Mail address={operator.privacyEmail} />. Lihat
+          juga <A href="/terms">garis panduan komuniti</A> dan{" "}
           <A href="/support">Bantuan</A>.
         </P>
       </Section>

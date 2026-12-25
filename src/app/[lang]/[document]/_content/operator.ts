@@ -1,24 +1,15 @@
 /**
- * Company details the four pages use. While a value is empty, the pages say
- * that it will be published before the app opens. Fill it here and all three
- * languages show it. Company and address are shown together.
+ * Contact details the pages use. There is no registered company yet, so the
+ * pages name none; add it here and in the privacy notice once there is one.
  */
 export const operator = {
-  company: "",
-  address: "",
+  /** Help and privacy requests. */
   privacyEmail: "help@simetry.app",
-  dpo: "",
   supportEmail: "help@simetry.app",
   /** For anything that is not about help or privacy. */
   generalEmail: "hello@simetry.app",
   /** Working days until support answers. */
-  replyDays: 0,
-  /** Name and country, for example "Example Cloud, Singapore". */
-  hosting: "",
-  storage: "",
-  mailer: "",
-  /** Days a backup is kept. */
-  backupDays: 0,
+  replyDays: 2,
 };
 
 /** The same day for the sitemap. Change both together. */

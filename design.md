@@ -81,7 +81,7 @@ The four footer pages share one plain layout: the logo and the language pill, a 
 
 Links sent from the app open two pages of their own: `/plan/<id>` shows a shared plan's title, day and open spots over its category picture, never people, campus or place, and `/invite` introduces the app to a friend. Both are one white card with a picture beside or above the text, stay out of search engines, and offer the store buttons once `storeLinks` has addresses. Without `SIMETRY_API_URL` the plan page shows a general invitation.
 
-The copy describes what the app and backend do; change it in the same work that changes the behaviour. Company details that are still unknown are set in [operator.ts](src/app/%5Blang%5D/%5Bdocument%5D/_content/operator.ts) and until then the pages say they will be published before the app opens.
+The copy describes what the app and backend do; change it in the same work that changes the behaviour. Contact addresses and the reply time are in [operator.ts](src/app/%5Blang%5D/%5Bdocument%5D/_content/operator.ts). No company, data protection officer or service provider is named, and nothing is said about backups; add them to the privacy notice once they exist.
 
 ### App screens
 

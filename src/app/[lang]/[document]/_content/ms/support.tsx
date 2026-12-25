@@ -405,16 +405,8 @@ export const support: DocumentPage = {
                 "Saya tidak boleh buka app. Bolehkah anda padamkan untuk saya?",
               answer: (
                 <P>
-                  Boleh.{" "}
-                  {operator.privacyEmail ? (
-                    <>
-                      E-mel <Mail address={operator.privacyEmail} /> daripada
-                      alamat e-mel Simetry anda dan minta kami memadam akaun
-                      anda.
-                    </>
-                  ) : (
-                    "Alamat untuk permintaan ini akan diterbitkan di sini sebelum app dibuka. Hantar daripada alamat e-mel Simetry anda."
-                  )}
+                  Boleh. E-mel <Mail address={operator.privacyEmail} /> daripada
+                  alamat e-mel Simetry anda dan minta kami memadam akaun anda.
                 </P>
               ),
             },
@@ -424,14 +416,7 @@ export const support: DocumentPage = {
               answer: (
                 <P>
                   Kebanyakan perkara boleh diubah dalam app. Untuk salinan atau
-                  hal lain,{" "}
-                  {operator.privacyEmail ? (
-                    <>
-                      e-mel <Mail address={operator.privacyEmail} />.
-                    </>
-                  ) : (
-                    "alamatnya akan diterbitkan di sini sebelum app dibuka."
-                  )}{" "}
+                  hal lain, e-mel <Mail address={operator.privacyEmail} />.{" "}
                   Lihat <A href="/privacy#rights">hak anda</A>.
                 </P>
               ),
@@ -442,24 +427,14 @@ export const support: DocumentPage = {
 
       <Section id="contact" title="Hubungi kami">
         <P>
-          {operator.supportEmail ? (
-            <>
-              E-mel <Mail address={operator.supportEmail} />.
-              {operator.replyDays > 0 &&
-                ` Kami membalas dalam ${operator.replyDays} hari bekerja.`}{" "}
-              Beritahu kami e-mel yang anda guna untuk log masuk, model telefon
-              anda dan apa yang berlaku.
-            </>
-          ) : (
-            "Alamat e-mel bantuan kami akan diterbitkan di sini sebelum app dibuka."
-          )}{" "}
-          Jangan sekali-kali hantar kod, kata laluan atau butiran kad.
+          E-mel <Mail address={operator.supportEmail} />. Kami membalas dalam{" "}
+          {operator.replyDays} hari bekerja. Beritahu kami e-mel yang anda guna
+          untuk log masuk, model telefon anda dan apa yang berlaku. Jangan
+          sekali-kali hantar kod, kata laluan atau butiran kad.
         </P>
-        {operator.generalEmail && (
-          <P>
-            Untuk hal lain, e-mel <Mail address={operator.generalEmail} />.
-          </P>
-        )}
+        <P>
+          Untuk hal lain, e-mel <Mail address={operator.generalEmail} />.
+        </P>
         <P>
           Untuk melaporkan ahli, guna bendera dalam app: ia memberitahu kami
           akaun mana yang anda maksudkan. Lihat{" "}

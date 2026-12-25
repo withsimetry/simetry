@@ -198,17 +198,10 @@ export const community: DocumentPage = {
           tahun.
         </P>
         <P>
-          Kalau menurutmu keputusan soal akunmu keliru,{" "}
-          {operator.supportEmail ? (
-            <>
-              kirim email ke <Mail address={operator.supportEmail} /> dari
-              alamat email Simetry-mu dan jelaskan alasannya. Kami akan
-              meninjaunya lagi.
-            </>
-          ) : (
-            "kamu bisa meminta kami meninjaunya lagi. Alamat untuk itu akan dicantumkan di sini sebelum app dibuka."
-          )}{" "}
-          Cara kami mengelola informasimu ada di{" "}
+          Kalau menurutmu keputusan soal akunmu keliru, kirim email ke{" "}
+          <Mail address={operator.supportEmail} /> dari alamat email Simetry-mu
+          dan jelaskan alasannya. Kami akan meninjaunya lagi. Cara kami
+          mengelola informasimu ada di{" "}
           <A href="/privacy">pemberitahuan privasi</A>.
         </P>
       </Section>
