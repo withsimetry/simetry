@@ -438,7 +438,7 @@ export const support: DocumentPage = {
         <P>
           Untuk melaporkan ahli, guna bendera dalam app: ia memberitahu kami
           akaun mana yang anda maksudkan. Lihat{" "}
-          <A href="/terms">garis panduan komuniti</A>.
+          <A href="/community">garis panduan komuniti</A>.
         </P>
       </Section>
     </>

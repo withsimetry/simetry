@@ -20,6 +20,7 @@ export const id: Dictionary = {
   footer: {
     label: "Kaki halaman",
     privacy: "Pemberitahuan Privasi",
+    terms: "Ketentuan Layanan",
     guidelines: "Pedoman Komunitas",
     support: "Bantuan",
     updates: "Kabar terbaru",
@@ -339,7 +340,8 @@ export const id: Dictionary = {
   documents: {
     pages: {
       privacy: "Privasi",
-      terms: "Komunitas",
+      terms: "Ketentuan",
+      community: "Komunitas",
       support: "Bantuan",
       changelog: "Kabar",
     },

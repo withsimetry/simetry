@@ -20,7 +20,7 @@ export const community: DocumentPage = {
     <>
       Terakhir diperbarui {lastUpdated.id}. Kamu menyetujui tiga janji di bawah
       ini di app sebelum membuat profil. Halaman ini terjemahan dari{" "}
-      <A href="/en/terms">versi bahasa Inggris</A>.
+      <A href="/en/community">versi bahasa Inggris</A>.
     </>
   ),
   top: (

@@ -18,6 +18,9 @@ export function SiteFooter() {
             {t.footer.privacy}
           </a>
           <a className="hover:underline" href={path("/terms")}>
+            {t.footer.terms}
+          </a>
+          <a className="hover:underline" href={path("/community")}>
             {t.footer.guidelines}
           </a>
           <a className="hover:underline" href={path("/support")}>

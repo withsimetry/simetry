@@ -20,6 +20,7 @@ export const ms: Dictionary = {
   footer: {
     label: "Pengaki",
     privacy: "Notis Privasi",
+    terms: "Terma Perkhidmatan",
     guidelines: "Garis Panduan Komuniti",
     support: "Bantuan",
     updates: "Berita terkini",
@@ -339,7 +340,8 @@ export const ms: Dictionary = {
   documents: {
     pages: {
       privacy: "Privasi",
-      terms: "Komuniti",
+      terms: "Terma",
+      community: "Komuniti",
       support: "Bantuan",
       changelog: "Berita",
     },
