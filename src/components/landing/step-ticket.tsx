@@ -26,7 +26,7 @@ export function StepTicket({ active }: { active: boolean }) {
           {["step-face-maya", "step-face-ethan"].map((file, index) => (
             <div
               key={file}
-              className={`flex w-1/2 flex-col items-center bg-accent py-3 text-foreground-on-dark transition-[translate,rotate] duration-700 ease-[var(--ease-spring)] ${index ? "rounded-tr-[20px] border-l-2 border-dashed border-surface/70" : "rounded-tl-[20px]"} ${joined ? "translate-x-0 rotate-0" : index ? "translate-x-5 rotate-6" : "-translate-x-5 -rotate-6"}`}
+              className={`flex w-1/2 flex-col items-center py-3 text-foreground-on-dark transition-[translate,rotate] duration-700 ease-[var(--ease-spring)] ${index ? "rounded-tr-[20px] border-l-2 border-dashed border-surface/70 bg-accent" : "rounded-tl-[20px] bg-yellow"} ${joined ? "translate-x-0 rotate-0" : index ? "translate-x-5 rotate-6" : "-translate-x-5 -rotate-6"}`}
             >
               <img
                 className="size-[68px] rounded-full border-[3px] border-surface object-cover"

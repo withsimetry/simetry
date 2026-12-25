@@ -8,9 +8,9 @@ import { clamp } from "@/lib/math";
 import { prefersReducedMotion } from "@/lib/motion";
 
 const features = [
-  { key: "date", phone: "feature-date-logo" },
-  { key: "profile", phone: "feature-profile-common" },
-  { key: "friends", phone: "feature-friends" },
+  { key: "date", phone: "feature-date-logo", yellow: false },
+  { key: "profile", phone: "feature-profile-common", yellow: true },
+  { key: "friends", phone: "feature-friends", yellow: false },
 ] as const;
 
 export function FeaturesSection() {
@@ -45,7 +45,12 @@ export function FeaturesSection() {
   }, []);
 
   const landscapeClass =
-    "absolute top-[-101.52%] h-[303.03%] w-full max-w-none object-fill [filter:var(--art-tint)]";
+    "absolute top-[-101.52%] h-[303.03%] w-full max-w-none object-fill";
+  // A yellow glow is a file drawn in that colour, kept soft, with no tint.
+  const landscape = (card: number, layer: "bg" | "fg", yellow: boolean) => ({
+    className: `${landscapeClass} ${yellow ? "opacity-60" : "[filter:var(--art-tint)]"}`,
+    file: `card${card}-${layer}${yellow ? "-yellow" : ""}.webp`,
+  });
   // Each card's phone mockup sits at a slightly different offset and (for
   // cards 2-3) counter-scrolls against --travel; bespoke art direction, so
   // it stays per-index data rather than `nth-child` CSS.
@@ -73,25 +78,19 @@ export function FeaturesSection() {
         className="mx-auto grid max-w-7xl grid-cols-3 gap-8 max-[991px]:grid-cols-1 max-[991px]:gap-6"
         ref={frame}
       >
-        {features.map(({ key, phone }, index) => (
+        {features.map(({ key, phone, yellow }, index) => (
           <article
             className={`isolate flex flex-col overflow-hidden rounded-[32px] border border-surface bg-surface text-left shadow-[var(--glass-shadow)] ${index === 1 ? "flex-col-reverse" : ""}`}
             key={key}
           >
             <div className="relative aspect-[403.33/392.05]">
-              <ImageAsset
-                className={landscapeClass}
-                file={`card${index + 1}-bg.webp`}
-              />
+              <ImageAsset {...landscape(index + 1, "bg", yellow)} />
               <AppPhone
                 className={featurePhoneClass(index)}
                 name={phone}
                 alt={words[key].alt}
               />
-              <ImageAsset
-                className={landscapeClass}
-                file={`card${index + 1}-fg.webp`}
-              />
+              <ImageAsset {...landscape(index + 1, "fg", false)} />
             </div>
             <div
               className={`relative min-h-[165.84px] flex-1 px-8 pt-8 pb-2 min-[768px]:max-[991px]:min-h-[138.83px] max-[767px]:min-h-[159.11px] ${index === 1 ? featureCopyBgReversed : featureCopyBg}`}
