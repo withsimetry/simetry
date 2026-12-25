@@ -501,7 +501,7 @@ export const privacy: DocumentPage = {
         </P>
         <P>
           Questions or complaints: <Mail address={operator.privacyEmail} />. See
-          also the <A href="/terms">community guidelines</A> and{" "}
+          also the <A href="/community">community guidelines</A> and{" "}
           <A href="/support">Support</A>.
         </P>
       </Section>

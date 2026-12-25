@@ -11,7 +11,7 @@ const updates = [
     body: (
       <P>
         <A href="/privacy">Notis privasi</A>,{" "}
-        <A href="/terms">garis panduan komuniti</A> dan{" "}
+        <A href="/community">garis panduan komuniti</A> dan{" "}
         <A href="/support">Bantuan</A> kini menerangkan apa yang app ini buat,
         termasuk apa yang ahli lain boleh lihat, apa yang berlaku apabila anda
         memadam akaun dan di mana mendapatkan bantuan di setiap negara.

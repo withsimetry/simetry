@@ -516,7 +516,7 @@ export const privacy: DocumentPage = {
         </P>
         <P>
           Pertanyaan atau keluhan: <Mail address={operator.privacyEmail} />.{" "}
-          Lihat juga <A href="/terms">pedoman komunitas</A> dan{" "}
+          Lihat juga <A href="/community">pedoman komunitas</A> dan{" "}
           <A href="/support">Bantuan</A>.
         </P>
       </Section>

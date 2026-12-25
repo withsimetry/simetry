@@ -65,7 +65,7 @@ The header uses a translucent pill with 32px-high navigation items. Buttons are 
 | Questions · `#questions`, last section before the closing panel | **Questions, answered** sits at the left and stays in view while nine large questions, divided by hairlines and with no card, pass on the right; below 992px it sits above them. The first is open on load and one opens at a time: the open question is charcoal, the others grey, and its plus folds into a minus. Closed answers stay in the page, so search engines and the browser’s own search find them. The number of universities follows the campus list, and the answer about a missing one names the request form only when it shows. **More answers in Support** sits under the title. The answers describe what the app does; change them with it. |
 | Closing · `#bottom` | **Ready for a date on campus?** repeats the hero actions on a blue grain panel. The footer links sit below on the canvas. |
 
-The footer links to **Privacy notice** at `/privacy`, **Community guidelines** at `/terms`, **Support** at `/support`, and **Updates** at `/changelog`. Their copy lives in [_content](src/app/%5Blang%5D/%5Bdocument%5D/_content), one folder per language.
+The footer links to **Privacy notice** at `/privacy`, **Terms of service** at `/terms`, **Community guidelines** at `/community`, **Support** at `/support`, and **Updates** at `/changelog`. Their copy lives in [_content](src/app/%5Blang%5D/%5Bdocument%5D/_content), one folder per language.
 
 ### Languages
 
@@ -77,7 +77,7 @@ The first shortlist covers 36 universities, grouped by country: ten each in Indo
 
 ### Subpages
 
-The four footer pages share one plain layout: the logo and the language pill, a **Back to the home page** link, a title with a short lead and the date of the last change, then **On this page** beside the text. The text sits on the canvas in one column of 640px, with no cards, dividers or coloured boxes; only the emergency numbers on Support and the entries on Updates are white cards with a hairline. The active entry in **On this page** follows the section in view, and below 992px the list sits open above the text. Privacy and Community guidelines open with a short list of the points a reader should not miss.
+The five footer pages share one plain layout: the logo and the language pill, a **Back to the home page** link, a title with a short lead and the date of the last change, then **On this page** beside the text. The text sits on the canvas in one column of 640px, with no cards, dividers or coloured boxes; only the emergency numbers on Support and the entries on Updates are white cards with a hairline. The active entry in **On this page** follows the section in view, and below 992px the list sits open above the text. Privacy, Terms of service and Community guidelines open with a short list of the points a reader should not miss.
 
 Links sent from the app open two pages of their own: `/plan/<id>` shows a shared plan's title, day and open spots over its category picture, never people, campus or place, and `/invite` introduces the app to a friend. Both are one white card with a picture beside or above the text, stay out of search engines, and offer the store buttons once `storeLinks` has addresses. Without `SIMETRY_API_URL` the plan page shows a general invitation.
 

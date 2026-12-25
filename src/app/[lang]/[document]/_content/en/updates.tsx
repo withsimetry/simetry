@@ -11,7 +11,7 @@ const updates = [
     body: (
       <P>
         The <A href="/privacy">privacy notice</A>,{" "}
-        <A href="/terms">community guidelines</A> and{" "}
+        <A href="/community">community guidelines</A> and{" "}
         <A href="/support">Support</A> now describe what the app does, including
         what other members can see, what happens when you delete your account
         and where to get help in each country.

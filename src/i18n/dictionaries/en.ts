@@ -21,6 +21,7 @@ export const en = {
   footer: {
     label: "Footer",
     privacy: "Privacy notice",
+    terms: "Terms of service",
     guidelines: "Community guidelines",
     support: "Support",
     updates: "Updates",
@@ -341,7 +342,8 @@ export const en = {
   documents: {
     pages: {
       privacy: "Privacy",
-      terms: "Community",
+      terms: "Terms",
+      community: "Community",
       support: "Support",
       changelog: "Updates",
     },

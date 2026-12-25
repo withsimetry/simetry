@@ -20,7 +20,7 @@ export const community: DocumentPage = {
     <>
       Kemas kini terakhir {lastUpdated.ms}. Anda menerima tiga janji di bawah
       dalam app sebelum membuat profil. Halaman ini ialah terjemahan{" "}
-      <A href="/en/terms">versi bahasa Inggeris</A>.
+      <A href="/en/community">versi bahasa Inggeris</A>.
     </>
   ),
   top: (

@@ -429,7 +429,8 @@ export const support: DocumentPage = {
         </P>
         <P>
           To report a member, use the flag in the app: it tells us exactly which
-          account you mean. See the <A href="/terms">community guidelines</A>.
+          account you mean. See the{" "}
+          <A href="/community">community guidelines</A>.
         </P>
       </Section>
     </>
