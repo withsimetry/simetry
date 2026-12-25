@@ -176,7 +176,7 @@ export const support: DocumentPage = {
               question: "Kodeku tidak diterima",
               answer: (
                 <P>
-                  Satu kode berlaku 10 menit dan bisa dicoba lima kali. Minta
+                  Satu kode berlaku 30 menit dan bisa dicoba lima kali. Minta
                   yang baru dan pakai email paling akhir.
                 </P>
               ),

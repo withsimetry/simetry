@@ -176,7 +176,7 @@ export const support: DocumentPage = {
               question: "My code is not accepted",
               answer: (
                 <P>
-                  A code works for 10 minutes and allows five tries. Ask for a
+                  A code works for 30 minutes and allows five tries. Ask for a
                   new one and use the latest email.
                 </P>
               ),

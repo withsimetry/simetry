@@ -177,7 +177,7 @@ export const support: DocumentPage = {
               question: "Kod saya tidak diterima",
               answer: (
                 <P>
-                  Satu kod sah selama 10 minit dan boleh dicuba lima kali. Minta
+                  Satu kod sah selama 30 minit dan boleh dicuba lima kali. Minta
                   yang baharu dan gunakan e-mel terkini.
                 </P>
               ),

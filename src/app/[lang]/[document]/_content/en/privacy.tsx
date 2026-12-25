@@ -343,7 +343,7 @@ export const privacy: DocumentPage = {
         <Table
           columns={["Information", "Kept"]}
           rows={[
-            ["Sign-in codes", "10 minutes."],
+            ["Sign-in codes", "30 minutes."],
             [
               "Requests from this website",
               "Up to one year, then deleted automatically.",
