@@ -288,11 +288,19 @@ export const privacy: DocumentPage = {
           akun.
         </P>
         <P>
-          Alat moderasi kami tidak menampilkan pesan pribadi. Pesan tidak
-          terenkripsi ujung ke ujung, jadi orang yang menjalankan sistem kami
-          secara teknis bisa menjangkaunya; itu hanya kami izinkan bila
-          diperlukan agar layanan tetap berjalan dan aman, atau bila diwajibkan
-          hukum. Kami tidak memindai foto atau pesan secara otomatis.
+          Sebelum profil dapat diterbitkan, penyedia moderasi eksternal
+          memeriksa teks dan fotonya. Sebelum rencana diterbitkan, penyedia
+          memeriksa teks dan foto sampulnya. Penyedia dipilih melalui
+          konfigurasi layanan kami dan menerima materi yang diperlukan untuk
+          pemeriksaan ini. Pemeriksaan dapat mencegah konten diterbitkan, tetapi
+          tidak menjamin semua konten yang melanggar aturan akan terdeteksi.
+        </P>
+        <P>
+          Obrolan pribadi tidak dipindai otomatis dalam pemeriksaan moderasi
+          ini. Pesan tidak dienkripsi ujung ke ujung, jadi operator berwenang
+          dapat mengaksesnya bila diperlukan untuk menjalankan atau melindungi
+          layanan, menangani laporan, atau mematuhi hukum. Laporan dapat berisi
+          informasi yang kamu pilih untuk dikirim dan nomor akun yang terlibat.
         </P>
       </Section>
 

@@ -428,8 +428,10 @@ export const support: DocumentPage = {
           For anything else, write to <Mail address={operator.generalEmail} />.
         </P>
         <P>
-          To report a member, use the flag in the app: it tells us exactly which
-          account you mean. See the{" "}
+          If you can access the app, report a member or content with the flag
+          from their profile, your chat or the plan. If you cannot access the
+          app, email <Mail address={operator.supportEmail} /> and describe what
+          happened and which account or content is involved. See the{" "}
           <A href="/community">community guidelines</A>.
         </P>
       </Section>

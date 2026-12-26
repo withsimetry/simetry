@@ -108,7 +108,10 @@ export const terms: DocumentPage = {
         <P>
           Muat naik hanya apa yang anda berhak gunakan. Kami boleh
           menyembunyikan atau membuang kandungan yang melanggar terma ini atau
-          undang-undang.
+          undang-undang. Sebelum kandungan profil atau rancangan diterbitkan,
+          penyedia moderasi luaran menyemak teks dan gambar yang berkaitan.
+          Semakan ini tidak mengimbas sembang peribadi secara automatik. Lihat
+          <A href="/privacy#moderation">notis privasi</A> untuk butirannya.
         </P>
       </Section>
 

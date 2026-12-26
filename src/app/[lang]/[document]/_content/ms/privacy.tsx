@@ -292,12 +292,20 @@ export const privacy: DocumentPage = {
           profil daripada Date atau menggantung akaun.
         </P>
         <P>
-          Alat moderasi kami tidak memaparkan mesej peribadi. Mesej tidak
-          disulitkan hujung ke hujung, jadi orang yang menjalankan sistem kami
-          secara teknikal boleh mencapainya; kami hanya membenarkannya apabila
-          perlu untuk memastikan perkhidmatan berfungsi dan selamat, atau
-          apabila dikehendaki undang-undang. Kami tidak mengimbas gambar atau
-          mesej secara automatik.
+          Sebelum profil boleh diterbitkan, penyedia moderasi luaran menyemak
+          teks dan gambarnya. Sebelum rancangan diterbitkan, penyedia menyemak
+          teks dan gambar kulitnya. Penyedia dipilih melalui konfigurasi
+          perkhidmatan kami dan menerima bahan yang diperlukan untuk semakan
+          ini. Semakan boleh menghalang kandungan daripada diterbitkan, tetapi
+          tidak menjamin semua kandungan yang melanggar peraturan akan dikesan.
+        </P>
+        <P>
+          Sembang peribadi tidak diimbas secara automatik dalam semakan moderasi
+          ini. Mesej tidak disulitkan hujung ke hujung, jadi pengendali yang
+          diberi kuasa boleh mengaksesnya apabila perlu untuk menjalankan atau
+          melindungi perkhidmatan, mengendalikan laporan atau mematuhi undang-
+          undang. Laporan boleh mengandungi maklumat yang anda pilih untuk
+          dihantar dan nombor akaun yang terlibat.
         </P>
       </Section>
 

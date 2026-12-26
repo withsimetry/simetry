@@ -436,8 +436,10 @@ export const support: DocumentPage = {
           <Mail address={operator.generalEmail} />.
         </P>
         <P>
-          Untuk melaporkan anggota, pakai bendera di app: kami jadi tahu persis
-          akun mana yang kamu maksud. Lihat{" "}
+          Jika kamu dapat mengakses aplikasi, laporkan anggota atau konten lewat
+          ikon bendera di profil, obrolan, atau rencana. Jika tidak dapat
+          mengakses aplikasi, email <Mail address={operator.supportEmail} /> dan
+          ceritakan apa yang terjadi serta akun atau konten yang dimaksud. Lihat
           <A href="/community">pedoman komunitas</A>.
         </P>
       </Section>
