@@ -144,7 +144,7 @@ export const en = {
     title: "Something in common before the first date",
     body: "Shared interests, a cause you both care about, or wanting the same thing. Dating profiles show what you share, so saying hello is easy.",
     photoAlt:
-      "Two students sitting on campus steps and laughing, one holding an open book.",
+      "Two students sitting on the floor, smiling at a laptop.",
     summary:
       "Simetry shows what you already have in common. For example, you and Riley both like running, coffee and reading.",
     inCommon: "{count} in common",

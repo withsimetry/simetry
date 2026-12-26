@@ -2,19 +2,21 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { BackgroundVideo } from "@/components/common/background-video";
-import { ImageAsset } from "@/components/common/image-asset";
+import {
+  books,
+  booth,
+  cap,
+  coffee,
+  stickerColours,
+} from "@/components/landing/stickers/icons";
+import { Sticker } from "@/components/landing/stickers/sticker";
 import { useVisibility } from "@/hooks/use-visibility";
 import { useI18n } from "@/i18n/client";
 import { clamp } from "@/lib/math";
 import { prefersReducedMotion } from "@/lib/motion";
 
-// One icon per place, in the order of `problem.places` in the dictionaries.
-const placeImages = [
-  "place-library.svg",
-  "place-lecture.svg",
-  "place-cafe.svg",
-  "place-club-fair.svg",
-];
+// One sticker per place, in the order of `problem.places` in the dictionaries.
+const placeStickers = [books, cap, coffee, booth];
 const placeImageShape = "mr-[0.16em] inline-block size-[0.92em] align-[-0.1em]";
 
 function ProblemHeadline({
@@ -127,7 +129,16 @@ function ProblemHeadline({
             aria-hidden={index !== current}
             key={word}
           >
-            <ImageAsset className={placeImageShape} file={placeImages[index]} />
+            {/* The canvas is larger than its space: a sticker keeps room around
+                itself to swing. */}
+            <span className={`relative ${placeImageShape}`}>
+              <Sticker
+                className="absolute top-[-22%] left-[-22%] size-[144%]"
+                icon={placeStickers[index]}
+                palette={stickerColours}
+                active={index === current}
+              />
+            </span>
             {/* Only the first place is written into the heading. The others
                 are drawn by CSS, so search engines read one sentence. */}
             {index === 0 ? (

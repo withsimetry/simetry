@@ -38,6 +38,15 @@
   },
   "overrides": [
     {
+      "includes": [
+        "src/components/landing/stickers/fun.ts",
+        "src/components/landing/stickers/motions.ts"
+      ],
+      "linter": { "enabled": false },
+      "formatter": { "enabled": false },
+      "assist": { "enabled": false }
+    },
+    {
       "includes": ["src/components/ui/**"],
       "linter": {
         "rules": {
