@@ -48,7 +48,7 @@ export function FeaturesSection() {
     "absolute top-[-101.52%] h-[303.03%] w-full max-w-none object-fill";
   // A yellow glow is a file drawn in that colour, kept soft, with no tint.
   const landscape = (card: number, layer: "bg" | "fg", yellow: boolean) => ({
-    className: `${landscapeClass} ${yellow ? "opacity-60" : layer === "bg" ? "opacity-60 [filter:var(--art-tint)]" : "[filter:var(--art-tint)]"}`,
+    className: `${landscapeClass} ${yellow ? "opacity-60" : layer === "bg" ? "-translate-y-[20%] opacity-60 [filter:var(--art-tint)]" : "[filter:var(--art-tint)]"}`,
     file: `card${card}-${layer}${yellow ? "-yellow" : ""}.webp`,
   });
   // Each card's phone mockup sits at a slightly different offset and (for
