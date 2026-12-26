@@ -172,28 +172,28 @@ export function MatchMoment({
                 className="absolute top-0 left-0 h-[548px] w-[360px] origin-top-left"
                 style={{ scale }}
               >
-                <span
-                  className="absolute top-0 left-10 h-3.5 w-[280px] rounded-md bg-black/65"
-                  style={{ scale: `${slot} 1` }}
-                />
+                <SlotPart part="body" shown={slot} />
+                {/* Cut at the middle of the opening, so the strip comes out of it. */}
                 <div
                   className="absolute inset-0"
-                  style={{ clipPath: "inset(9px -100% -100% -100%)" }}
+                  style={{ clipPath: "inset(14px -100% -100% -100%)" }}
                 >
                   <Strip
                     top={top}
                     bottom={bottom}
                     style={{
-                      top: 9 - 576 * (1 - printed) + 12 * dropped,
+                      top: 14 - 576 * (1 - printed) + 12 * dropped,
                       rotate: `${-0.035 * dropped}rad`,
                     }}
                   />
                 </div>
+                {/* The shade inside the opening, over the paper. */}
+                <SlotPart part="lip" shown={slot} />
                 {heart > 0 && (
                   <img
                     className="absolute top-[166px] right-0 size-32"
                     style={{ scale: heart, rotate: "0.18rad" }}
-                    src="/match/match-heart.webp"
+                    src="/match/match-heart-pink.webp"
                     alt=""
                   />
                 )}
@@ -219,7 +219,11 @@ export function MatchMoment({
                   className="flex h-13 cursor-pointer items-center gap-2 rounded-full border-0 bg-surface pr-8 pl-6 text-base text-foreground transition-transform active:scale-[0.97]"
                   onClick={() => leave(() => scrollToId("bottom"))}
                 >
-                  <img className="size-9" src="/match/wave-hand.webp" alt="" />
+                  <img
+                    className="size-9"
+                    src="/match/wave-hand-yellow.webp"
+                    alt=""
+                  />
                   {match.sayHello}
                 </button>
                 <button
@@ -235,6 +239,19 @@ export function MatchMoment({
         )}
       </div>
     </dialog>
+  );
+}
+
+// The printer's mouth the strip comes out of, drawn as two layers of one size.
+function SlotPart({ part, shown }: { part: "body" | "lip"; shown: number }) {
+  return (
+    <img
+      className="pointer-events-none absolute -top-3.5 left-[15px] w-[330px] max-w-none"
+      style={{ scale: `${shown} 1` }}
+      src={`/match/slot/${part}.svg`}
+      alt=""
+      draggable={false}
+    />
   );
 }
 

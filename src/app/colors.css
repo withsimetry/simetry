@@ -43,6 +43,8 @@
   --color-accent-deep: rgb(var(--accent-deep-rgb));
   --color-accent-soft: #e7ecff;
   --color-focus: rgb(var(--accent-rgb));
+  /* Second brand colour, for small details beside the blue. */
+  --color-yellow: #fdc82c;
 
   /* shadcn/ui roles, mapped onto the Simetry palette above. `accent` stays
      the brand blue; component hover fills use `muted` instead. */
