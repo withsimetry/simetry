@@ -8,9 +8,9 @@ import { clamp } from "@/lib/math";
 import { prefersReducedMotion } from "@/lib/motion";
 
 const features = [
-  { key: "date", phone: "feature-date-logo", yellow: false },
-  { key: "profile", phone: "feature-profile-common", yellow: true },
-  { key: "friends", phone: "feature-friends", yellow: false },
+  { key: "date", phone: "feature-date-logo", art: 3, yellow: false },
+  { key: "profile", phone: "feature-profile-common", art: 2, yellow: true },
+  { key: "friends", phone: "feature-friends", art: 3, yellow: false },
 ] as const;
 
 export function FeaturesSection() {
@@ -48,7 +48,7 @@ export function FeaturesSection() {
     "absolute top-[-101.52%] h-[303.03%] w-full max-w-none object-fill";
   // A yellow glow is a file drawn in that colour, kept soft, with no tint.
   const landscape = (card: number, layer: "bg" | "fg", yellow: boolean) => ({
-    className: `${landscapeClass} ${yellow ? "opacity-60" : "[filter:var(--art-tint)]"}`,
+    className: `${landscapeClass} ${yellow ? "opacity-60" : layer === "bg" ? "opacity-60 [filter:var(--art-tint)]" : "[filter:var(--art-tint)]"}`,
     file: `card${card}-${layer}${yellow ? "-yellow" : ""}.webp`,
   });
   // Each card's phone mockup sits at a slightly different offset and (for
@@ -62,6 +62,9 @@ export function FeaturesSection() {
         : "absolute top-[-20%] left-[3%] w-[86%] max-w-none [translate:0_calc(-0.2*var(--travel))]";
   const featureCopyBg =
     "bg-[linear-gradient(transparent,var(--color-surface)_42%)]";
+  // The first phone hangs lower, so its fade starts higher, over the artwork.
+  const featureCopyBgTall =
+    "bg-surface before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-24 before:bg-[linear-gradient(transparent,rgb(var(--surface-rgb)/70%)_60%,var(--color-surface))]";
   const featureCopyBgReversed =
     "bg-[linear-gradient(var(--color-surface)_58%,transparent)]";
 
@@ -78,22 +81,28 @@ export function FeaturesSection() {
         className="mx-auto grid max-w-7xl grid-cols-3 gap-8 max-[991px]:grid-cols-1 max-[991px]:gap-6"
         ref={frame}
       >
-        {features.map(({ key, phone, yellow }, index) => (
+        {features.map(({ key, phone, art, yellow }, index) => (
           <article
             className={`isolate flex flex-col overflow-hidden rounded-[32px] border border-surface bg-surface text-left shadow-[var(--glass-shadow)] ${index === 1 ? "flex-col-reverse" : ""}`}
             key={key}
           >
             <div className="relative aspect-[403.33/392.05]">
-              <ImageAsset {...landscape(index + 1, "bg", yellow)} />
+              {/* The first card borrows the third's artwork, mirrored. */}
+              <ImageAsset
+                {...landscape(art, "bg", yellow)}
+                {...(index === 0 && {
+                  className: `${landscape(art, "bg", yellow).className} -scale-x-100`,
+                })}
+              />
               <AppPhone
                 className={featurePhoneClass(index)}
                 name={phone}
                 alt={words[key].alt}
               />
-              <ImageAsset {...landscape(index + 1, "fg", false)} />
+              <ImageAsset {...landscape(art, "fg", false)} />
             </div>
             <div
-              className={`relative min-h-[165.84px] flex-1 px-8 pt-8 pb-2 min-[768px]:max-[991px]:min-h-[138.83px] max-[767px]:min-h-[159.11px] ${index === 1 ? featureCopyBgReversed : featureCopyBg}`}
+              className={`relative min-h-[165.84px] flex-1 px-8 pt-8 min-[768px]:max-[991px]:min-h-[138.83px] max-[767px]:min-h-[159.11px] ${index === 1 ? `pb-2 ${featureCopyBgReversed}` : index === 0 ? `pb-8 ${featureCopyBgTall}` : `pb-8 ${featureCopyBg}`}`}
             >
               <h3 className="mb-3 text-[32px] leading-[1.12] tracking-[-0.03em] max-[767px]:text-[26px]">
                 {words[key].title}

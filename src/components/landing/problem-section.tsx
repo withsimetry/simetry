@@ -2,12 +2,28 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { BackgroundVideo } from "@/components/common/background-video";
+import { ImageAsset } from "@/components/common/image-asset";
 import { useVisibility } from "@/hooks/use-visibility";
 import { useI18n } from "@/i18n/client";
 import { clamp } from "@/lib/math";
 import { prefersReducedMotion } from "@/lib/motion";
 
-function ProblemHeadline({ rotation }: { rotation: number }) {
+// One icon per place, in the order of `problem.places` in the dictionaries.
+const placeImages = [
+  "place-library.svg",
+  "place-lecture.svg",
+  "place-cafe.svg",
+  "place-club-fair.svg",
+];
+const placeImageShape = "mr-[0.16em] inline-block size-[0.92em] align-[-0.1em]";
+
+function ProblemHeadline({
+  rotation,
+  onChange,
+}: {
+  rotation: number;
+  onChange: () => void;
+}) {
   const { locale, t } = useI18n();
   const { problem } = t;
   // The hand-placed line breaks fit the English words only. Other languages
@@ -15,7 +31,7 @@ function ProblemHeadline({ rotation }: { rotation: number }) {
   const english = locale === "en";
   const problemWords = problem.places;
   const headline = useRef<HTMLHeadingElement>(null);
-  const slot = useRef<HTMLSpanElement>(null);
+  const slot = useRef<HTMLButtonElement>(null);
   const words = useRef<(HTMLSpanElement | null)[]>([]);
   const current = rotation % problemWords.length;
   const previous = (rotation - 1) % problemWords.length;
@@ -71,26 +87,31 @@ function ProblemHeadline({ rotation }: { rotation: number }) {
 
   return (
     <h2
-      className={`mx-auto max-w-[min(832px,calc(100%-2*var(--gutter)))] text-center max-[767px]:max-w-none ${english ? "text-wrap" : "text-balance"}`}
+      className={`mx-auto max-w-[min(960px,calc(100%-2*var(--gutter)))] text-center max-[767px]:max-w-none ${english ? "text-wrap" : "text-balance"}`}
       ref={headline}
     >
       <span className="inline-block" data-word-shift>
         {problem.start}
       </span>{" "}
       {english && <br className="problem-break before-word" />}
-      <span
+      <button
+        type="button"
         className="problem-word relative inline-block text-accent [clip-path:inset(-0.02em_-2em_-0.1em)]"
         ref={slot}
+        onClick={onChange}
+        title={problem.change}
         data-word-shift
       >
-        <span
-          className="invisible whitespace-nowrap before:content-[attr(data-word)]"
-          data-word={problemWords[0]}
-          aria-hidden="true"
-        />
+        <span className="invisible whitespace-nowrap" aria-hidden="true">
+          <span className={placeImageShape} />
+          <span
+            className="before:content-[attr(data-word)]"
+            data-word={problemWords[0]}
+          />
+        </span>
         {problemWords.map((word, index) => (
           <span
-            className="invisible absolute top-0 left-0 w-max whitespace-nowrap before:content-[attr(data-word)] data-[state]:visible data-[state=entering]:animate-[problem-word-in_600ms_var(--word-in)_both] data-[state=leaving]:animate-[problem-word-out_600ms_var(--word-out)_both]"
+            className="invisible absolute top-0 left-0 w-max whitespace-nowrap data-[state]:visible data-[state=entering]:animate-[problem-word-in_600ms_var(--word-in)_both] data-[state=leaving]:animate-[problem-word-out_600ms_var(--word-out)_both] motion-reduce:data-[state=entering]:animate-none motion-reduce:data-[state=leaving]:invisible"
             data-state={
               index === current
                 ? rotation === 0
@@ -104,15 +125,22 @@ function ProblemHeadline({ rotation }: { rotation: number }) {
               words.current[index] = element;
             }}
             aria-hidden={index !== current}
-            // Only the first place is written into the heading. The others
-            // are drawn by CSS, so search engines read one sentence.
-            data-word={index === 0 ? undefined : word}
             key={word}
           >
-            {index === 0 ? word : null}
+            <ImageAsset className={placeImageShape} file={placeImages[index]} />
+            {/* Only the first place is written into the heading. The others
+                are drawn by CSS, so search engines read one sentence. */}
+            {index === 0 ? (
+              word
+            ) : (
+              <span
+                className="before:content-[attr(data-word)]"
+                data-word={word}
+              />
+            )}
           </span>
         ))}
-      </span>{" "}
+      </button>{" "}
       <br className={english ? "problem-break after-word" : undefined} />
       <span className="inline-block" data-word-shift>
         {problem.but}
@@ -135,14 +163,18 @@ export function ProblemSection() {
   const small = useRef<HTMLDivElement>(null);
   const large = useRef<HTMLDivElement>(null);
 
+  const showNext = () => setRotation((value) => value + 1);
+
+  // Restarts after each change, so a clicked place gets its full turn.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `rotation` restarts the timer.
   useEffect(() => {
     if (!visible || prefersReducedMotion()) return;
-    const timer = window.setInterval(
+    const timer = window.setTimeout(
       () => setRotation((value) => value + 1),
       2500,
     );
-    return () => window.clearInterval(timer);
-  }, [visible]);
+    return () => window.clearTimeout(timer);
+  }, [visible, rotation]);
 
   useEffect(() => {
     let frame = 0;
@@ -199,7 +231,7 @@ export function ProblemSection() {
       ref={section}
     >
       <div className="relative flex h-[100svh] flex-col items-center justify-center gap-12 max-[767px]:h-auto max-[767px]:gap-8 max-[767px]:px-[var(--gutter)] max-[767px]:py-10">
-        <ProblemHeadline rotation={rotation} />
+        <ProblemHeadline rotation={rotation} onChange={showNext} />
         <div
           className="w-[320px] aspect-[720/404.4] max-[767px]:w-full max-[767px]:aspect-[4/3]"
           ref={small}
