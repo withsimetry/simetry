@@ -176,7 +176,9 @@ export const community: DocumentPage = {
           Buka profil orang itu, sembang anda atau rancangan, dan ketik bendera.
           Sebabnya ialah Gangguan, Menyamar sebagai orang lain, Bawah 18 tahun,
           Kandungan tidak sesuai dan Lain-lain. Orang itu tidak diberitahu
-          bahawa anda melaporkan atau menyekat mereka.
+          bahawa anda melaporkan atau menyekat mereka. Jika anda tidak dapat
+          menggunakan aplikasi, e-mel <Mail address={operator.supportEmail} />
+          dengan akaun atau kandungan yang terlibat dan perkara yang berlaku.
         </P>
         <List
           items={[

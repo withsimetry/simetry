@@ -100,7 +100,11 @@ export const terms: DocumentPage = {
         </P>
         <P>
           Post only what you have the right to use. We may hide or remove
-          content that breaks these terms or the law.
+          content that breaks these terms or the law. Before profile or plan
+          content is published, an external moderation provider checks the text
+          and relevant photos. Private chats are not automatically scanned by
+          this check. See the <A href="/privacy#moderation">privacy notice</A>
+          for details.
         </P>
       </Section>
 

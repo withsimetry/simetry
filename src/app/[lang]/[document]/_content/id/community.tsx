@@ -173,7 +173,10 @@ export const community: DocumentPage = {
           Buka profil orangnya, chat kalian, atau rencananya, lalu ketuk
           bendera. Alasannya: Pelecehan atau gangguan, Pura-pura jadi orang
           lain, Di bawah 18 tahun, Konten tidak pantas, dan Lainnya. Orangnya
-          tidak diberi tahu bahwa kamu melaporkan atau memblokirnya.
+          tidak diberi tahu bahwa kamu melaporkan atau memblokirnya. Jika kamu
+          tidak dapat memakai aplikasi, email{" "}
+          <Mail address={operator.supportEmail} />
+          dengan akun atau konten yang dimaksud dan ceritakan apa yang terjadi.
         </P>
         <List
           items={[

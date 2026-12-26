@@ -167,7 +167,9 @@ export const community: DocumentPage = {
           Open the person’s profile, your chat or the plan and tap the flag.
           Reasons are Harassment, Pretending to be someone else, Under 18,
           Inappropriate content and Something else. People are not told that you
-          reported or blocked them.
+          reported or blocked them. If you cannot use the app, email
+          <Mail address={operator.supportEmail} /> with the account or content
+          involved and what happened.
         </P>
         <List
           items={[

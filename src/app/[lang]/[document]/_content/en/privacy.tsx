@@ -280,11 +280,19 @@ export const privacy: DocumentPage = {
           an account.
         </P>
         <P>
-          Our moderation tools do not show private messages. Messages are not
-          end-to-end encrypted, so people who run our systems could technically
-          reach them; we allow that only when it is needed to keep the service
-          working and safe, or when the law requires it. We do not automatically
-          scan photos or messages.
+          Before you can publish a profile, an external moderation provider
+          checks its text and photos. Before a plan is published, the provider
+          checks its text and cover photo. The provider is selected through our
+          service configuration and receives the material needed for these
+          checks. A check can prevent content from being published; it does not
+          guarantee that every rule-breaking item will be caught.
+        </P>
+        <P>
+          Private chats are not automatically scanned by this moderation check.
+          Messages are not end-to-end encrypted, so authorised operators may
+          access them when needed to run or protect the service, handle a
+          report, or comply with law. A report may include information you
+          choose to send and the account numbers involved.
         </P>
       </Section>
 

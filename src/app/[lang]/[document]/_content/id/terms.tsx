@@ -106,7 +106,12 @@ export const terms: DocumentPage = {
         </P>
         <P>
           Unggah hanya yang berhak kamu pakai. Kami boleh menyembunyikan atau
-          menghapus konten yang melanggar ketentuan ini atau hukum.
+          menghapus konten yang melanggar ketentuan ini atau hukum. Sebelum
+          konten profil atau rencana diterbitkan, penyedia moderasi eksternal
+          memeriksa teks dan foto terkait. Pemeriksaan ini tidak memindai
+          obrolan pribadi secara otomatis. Lihat{" "}
+          <A href="/privacy#moderation">pemberitahuan privasi</A> untuk
+          detailnya.
         </P>
       </Section>
 
