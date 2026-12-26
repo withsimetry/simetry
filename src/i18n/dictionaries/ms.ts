@@ -41,6 +41,7 @@ export const ms: Dictionary = {
   problem: {
     start: "Pernah suka seseorang di",
     places: ["perpustakaan", "dewan kuliah", "kafe", "pesta kelab"],
+    change: "Tukar tempat",
     but: "tapi",
     you: "anda",
     rest: "tak pernah tegur.",
@@ -140,7 +141,8 @@ export const ms: Dictionary = {
   social: {
     title: "Ada persamaan sebelum date pertama",
     body: "Minat yang sama, isu yang anda berdua ambil berat, atau mahukan perkara yang sama. Profil Date menunjukkan persamaan anda, jadi mudah untuk bertegur sapa.",
-    photoAlt: "Dua pelajar duduk di lantai, tersenyum melihat komputer riba.",
+    photoAlt:
+      "Dua pelajar duduk di tangga kampus sambil ketawa, seorang memegang buku yang terbuka.",
     summary:
       "Simetry menunjukkan persamaan yang sudah anda ada. Contohnya, anda dan Riley sama-sama suka berlari, kopi dan membaca.",
     inCommon: "{count} persamaan",
@@ -173,7 +175,7 @@ export const ms: Dictionary = {
     body: "Intai aplikasi dating yang sedang kami reka.",
     date: {
       title: "Date orang sekampus",
-      body: "Setiap profil memaparkan fakulti di bawah nama, dengan logo universiti mereka di sebelahnya.",
+      body: "Setiap profil memaparkan fakulti dan logo universiti.",
       alt: "Skrin Date: foto pelajar dengan nama, fakulti dan logo universitinya, serta persamaan anda dengannya di bawahnya.",
     },
     profile: {
@@ -232,14 +234,14 @@ export const ms: Dictionary = {
     },
   },
   match: {
-    title: "Maya like anda.",
-    cardAlt: "Maya, contoh profil: pelajar Psikologi di Universitas Indonesia.",
+    title: "{name} like anda.",
+    cardAlt: "{name}, contoh profil: pelajar {major} di {university}.",
     body: "Leret kadnya ke kanan untuk like balik.",
     like: "Like",
     pass: "Langkau",
-    likeBack: "Like balik Maya",
+    likeBack: "Like balik {name}",
     you: "Anda",
-    line: "Anda dan Maya saling suka.",
+    line: "Anda dan {name} saling suka.",
     dialog: "Anda match",
     headline: "anda match😍",
     sayHello: "Tegur dia",

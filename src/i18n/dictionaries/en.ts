@@ -44,6 +44,7 @@ export const en = {
   problem: {
     start: "You had a crush at",
     places: ["the library", "a lecture", "the café", "a club fair"],
+    change: "Show another place",
     but: "but",
     you: "you",
     rest: "never said hi.",
@@ -142,7 +143,8 @@ export const en = {
   social: {
     title: "Something in common before the first date",
     body: "Shared interests, a cause you both care about, or wanting the same thing. Dating profiles show what you share, so saying hello is easy.",
-    photoAlt: "Two students sitting on the floor, smiling at a laptop.",
+    photoAlt:
+      "Two students sitting on campus steps and laughing, one holding an open book.",
     summary:
       "Simetry shows what you already have in common. For example, you and Riley both like running, coffee and reading.",
     inCommon: "{count} in common",
@@ -175,7 +177,7 @@ export const en = {
     body: "A look at the dating app we’re designing.",
     date: {
       title: "Date people from your campus",
-      body: "Each profile shows their faculty under their name, with their university’s logo beside it.",
+      body: "Every profile shows their faculty and university logo.",
       alt: "The Date screen: a student’s photo with their name, faculty and university logo, and what you have in common below it.",
     },
     profile: {
@@ -233,15 +235,14 @@ export const en = {
     },
   },
   match: {
-    title: "Maya liked you.",
-    cardAlt:
-      "Maya, a sample profile: a Psychology student at Universitas Indonesia.",
+    title: "{name} liked you.",
+    cardAlt: "{name}, a sample profile: a {major} student at {university}.",
     body: "Swipe her card right to like her back.",
     like: "Like",
     pass: "Pass",
-    likeBack: "Like Maya back",
+    likeBack: "Like {name} back",
     you: "You",
-    line: "You and Maya like each other.",
+    line: "You and {name} like each other.",
     dialog: "It is a match",
     headline: "it is a match😍",
     sayHello: "Say hello",

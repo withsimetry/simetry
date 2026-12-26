@@ -41,6 +41,7 @@ export const id: Dictionary = {
   problem: {
     start: "Pernah naksir orang di",
     places: ["perpustakaan", "kelas", "kafe", "pameran UKM"],
+    change: "Ganti tempat",
     but: "tapi",
     you: "kamu",
     rest: "nggak pernah nyapa.",
@@ -140,7 +141,8 @@ export const id: Dictionary = {
   social: {
     title: "Ada yang sama sebelum date pertama",
     body: "Minat yang sama, isu yang sama-sama kalian pedulikan, atau tujuan yang sama. Profil Date menunjukkan kesamaan kalian, jadi menyapa terasa gampang.",
-    photoAlt: "Dua mahasiswa duduk di lantai, tersenyum melihat laptop.",
+    photoAlt:
+      "Dua mahasiswa duduk di tangga kampus sambil tertawa, salah satunya memegang buku terbuka.",
     summary:
       "Simetry menunjukkan kesamaan yang sudah kalian punya. Misalnya, kamu dan Riley sama-sama suka lari, kopi, dan membaca.",
     inCommon: "{count} kesamaan",
@@ -173,7 +175,7 @@ export const id: Dictionary = {
     body: "Intip aplikasi kencan yang sedang kami rancang.",
     date: {
       title: "Date dengan orang sekampus",
-      body: "Setiap profil menampilkan fakultas di bawah nama, dengan logo kampusnya di sebelahnya.",
+      body: "Setiap profil menampilkan fakultas dan logo kampus.",
       alt: "Layar Date: foto mahasiswa dengan nama, fakultas, dan logo kampusnya, serta kesamaan kamu dengannya di bawahnya.",
     },
     profile: {
@@ -232,15 +234,14 @@ export const id: Dictionary = {
     },
   },
   match: {
-    title: "Maya like kamu.",
-    cardAlt:
-      "Maya, contoh profil: mahasiswi Psikologi di Universitas Indonesia.",
+    title: "{name} like kamu.",
+    cardAlt: "{name}, contoh profil: mahasiswi {major} di {university}.",
     body: "Geser kartunya ke kanan untuk like balik.",
     like: "Like",
     pass: "Lewati",
-    likeBack: "Like balik Maya",
+    likeBack: "Like balik {name}",
     you: "Kamu",
-    line: "Kamu dan Maya saling suka.",
+    line: "Kamu dan {name} saling suka.",
     dialog: "Kalian match",
     headline: "kalian match😍",
     sayHello: "Sapa dulu",

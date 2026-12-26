@@ -6,7 +6,7 @@ The live site presents example profiles, matches, and conversations through its 
 
 ## Visual identity
 
-The site looks like the Simetry app: a cool near-white canvas, solid white surfaces, charcoal to read and blue to act. Primary buttons are flat charcoal pills and secondary ones white pills with a hairline. Blue marks what is selected or in focus: the rotating phrase, shared-interest chips and the closing panel. White surfaces carry one soft shadow. The logo is the two-hook mark with the name ([public/brand](public/brand)), as in the app; the browser icon is the app icon.
+The site looks like the Simetry app: a cool near-white canvas, solid white surfaces, charcoal to read and blue to act. Primary buttons are flat charcoal pills and secondary ones white pills with a hairline. Blue marks what is selected or in focus: the rotating phrase, shared-interest chips and the closing panel. Yellow is the second brand colour, kept to small details: Maya's half of the date ticket, the soft glow in the Profile card and the waving hand on the match screen. The lock on that screen is pink (`#D33BBC`). White surfaces carry one soft shadow. The logo is the two-hook mark with the name ([public/brand](public/brand)), as in the app; the browser icon is the app icon.
 
 Phones show real app screens. The hero has no phones: campus logos are scattered around the headline at three depths, with no discs behind them. The closing panel uses the blue grain of the app's match card, Photos keep their original colours.
 
@@ -29,6 +29,7 @@ The source of truth is [colors.css](src/app/colors.css). The tokens are availabl
 | `accent` | `#2447FF` | Rotating headline phrase, selected chips and the blue panel |
 | `accent-soft` | `#E7ECFF` | Step panel |
 | `accent-deep` | `#173499` | Deep end of the blue panel |
+| `yellow` | `#FDC82C` | Second brand colour, small details |
 | `focus` | `#2447FF` | Keyboard focus outline; white on the blue panel |
 
 Use classes such as `bg-canvas text-foreground`, `bg-action-primary text-foreground-on-dark`, or `text-accent`. In component rules, use the same colours through variables such as `var(--color-accent)`. The RGB channel variables in the palette supply translucent fills, scrims, and shadows.

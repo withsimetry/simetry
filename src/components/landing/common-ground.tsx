@@ -6,7 +6,7 @@ import { useI18n } from "@/i18n/client";
 import { fill } from "@/i18n/fill";
 import { prefersReducedMotion } from "@/lib/motion";
 
-// One profile at a time. Interests that the visitor shares light up one by
+// The two in the section's photo, one profile at a time. Interests that the visitor shares light up one by
 // one, then the card suggests what to say first. `shared` must be a subset
 // of `interests`.
 const people = [
@@ -14,7 +14,7 @@ const people = [
     name: "Riley",
     major: "psychology",
     campus: "UI",
-    photo: "face-call.webp",
+    photo: "face-riley.webp",
     interests: ["running", "coffee", "reading", "cats", "baking"],
     shared: ["running", "coffee", "reading"],
     opener: "running",
@@ -23,19 +23,10 @@ const people = [
     name: "Morgan",
     major: "architecture",
     campus: "ITB",
-    photo: "face-library.webp",
+    photo: "face-morgan.webp",
     interests: ["anime", "journaling", "cooking", "filmAndTv", "chess"],
     shared: ["filmAndTv", "journaling"],
     opener: "journaling",
-  },
-  {
-    name: "Sam",
-    major: "computerScience",
-    campus: "BINUS",
-    photo: "face-cafe.webp",
-    interests: ["badminton", "boardGames", "videoGames", "coffee", "gym"],
-    shared: ["badminton", "videoGames", "coffee"],
-    opener: "badminton",
   },
 ] as const;
 
@@ -48,7 +39,7 @@ const fadeOut = 400;
 const glass =
   "rounded-3xl shadow-[inset_0_0_0_0.5px_#fffa,2px_2px_4px_#0001] [backdrop-filter:blur(20px)_saturate(1.8)]";
 const accentFill =
-  "bg-[radial-gradient(120%_180%_at_100%_100%,var(--color-accent-soft)_0%,rgb(var(--glow-rgb))_30%,var(--color-accent)_62%,var(--color-accent-deep)_100%)]";
+  "bg-[linear-gradient(115deg,var(--color-accent-deep)_0%,var(--color-accent)_60%,#4d6bff_100%)]";
 
 type Person = (typeof people)[number];
 
@@ -127,14 +118,14 @@ function ProfileCard({
   const done = lit === shared.length;
   return (
     <div
-      className={`relative animate-in bg-[rgb(var(--surface-rgb)/62%)] p-5 text-foreground fade-in-0 duration-500 [grid-area:1/1] [transform-origin:50%_100%] [transition:opacity_450ms_ease,translate_600ms_var(--ease-roll),scale_600ms_var(--ease-roll)] ${glass}`}
+      className={`relative animate-in bg-[rgb(var(--surface-rgb)/90%)] p-5 text-foreground fade-in-0 duration-500 [grid-area:1/1] [transform-origin:50%_100%] [transition:opacity_450ms_ease,translate_600ms_var(--ease-roll),scale_600ms_var(--ease-roll)] ${glass}`}
       style={placeStyle[place]}
       aria-hidden="true"
     >
       {/* Content stays faint until the card reaches the front. */}
       <div
         className="[transition:opacity_450ms_ease]"
-        style={{ opacity: place === "back" ? 0.35 : 1 }}
+        style={{ opacity: place === "back" ? 0 : 1 }}
       >
         <div className="flex items-center gap-3">
           {/* biome-ignore lint/performance/noImgElement: The supplied images are already sized and encoded for the site. */}
