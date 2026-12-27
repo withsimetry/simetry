@@ -14,7 +14,8 @@ the `staging` branch to create a Preview deployment. The stable staging domain
 is `https://web-stg.simetry.app`; generated Preview URLs remain behind SSO,
 while the stable domain is public so Apple can POST its OAuth callback. The
 `main` branch is reserved for production at `https://web.simetry.app` after
-production configuration and release review are complete. Do not push web
+production configuration and release review are complete. Vercel currently
+skips builds from `main` until production is explicitly opened. Do not push web
 changes to `main` as part of staging work.
 
 The staging API URL and OAuth client IDs belong in Vercel's Preview environment.
