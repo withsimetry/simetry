@@ -1,0 +1,15 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": [".next/**", "!.next/cache/**"]
+    },
+    "lint": { "outputs": [] },
+    "typegen": { "outputs": [".next/types/**", "next-env.d.ts"] },
+    "typecheck": { "dependsOn": ["typegen"], "outputs": [] },
+    "check:i18n": { "outputs": [] },
+    "dev": { "cache": false, "persistent": true },
+    "start": { "cache": false, "persistent": true }
+  }
+}
