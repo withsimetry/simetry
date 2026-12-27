@@ -10,16 +10,18 @@
 
 The web app has one Vercel project for both environments. Pushes to `staging`
 create Preview deployments. `web-stg.simetry.app` is attached to the `staging`
-branch. The team is on Hobby, which has no custom-environment slots. Vercel
-Authentication currently protects all deployments, including both custom
-domains, while public staging is blocked. Apple's public `form_post` callback
-cannot complete until a public staging environment is available.
+branch and is public. Vercel Authentication is disabled for the whole project,
+so generated Preview URLs are public too. Apple's public `form_post` callback
+can now reach the web app.
 
 Vercel classified the first deployment, from the `staging` branch, as a
-Production deployment. Its `web.simetry.app` alias is protected by SSO. The
-project's production branch remains `main`, and an Ignore Build Step currently
-skips builds from `main` until the app's production setup is reviewed. Do not
-describe the production domain as a ready production release.
+Production deployment. The `web.simetry.app` project domain has since been
+removed. Its DNS record still points to Vercel, so requests currently return
+Vercel's unassigned-domain 404. The default `simetry-web.vercel.app` alias
+still points to that first deployment from `staging` and is public while
+protection is disabled. The project's production branch remains `main`, and an
+Ignore Build Step currently skips builds from `main` until production setup is
+reviewed. Do not describe the production domain as a ready release.
 
 ## Staging configuration
 
@@ -39,20 +41,18 @@ exchange and revocation using the staging backend before release.
 
 ## Production gate
 
-`web.simetry.app` is verified and assigned to the first deployment, which came
-from `staging`. That deployment is protected by SSO. Production OAuth values
+`web.simetry.app` is not assigned to a Vercel project. Production OAuth values
 and a production API configuration are not in place. Keep production builds
 skipped until the app's production setup is reviewed and configured.
 
 ## Staging access decision
 
-The current two-project setup keeps every web deployment behind SSO, including
-`web-stg.simetry.app`. Vercel refused a custom environment because the team is
-on Hobby. The official Vercel environments documentation lists custom
-environments for Pro and Enterprise. The selected path is to keep these two
-projects and create a `staging` custom environment after the team has access to
-that feature. Vercel Authentication can then remain enabled for Preview URLs
-while the custom staging domain serves the staging environment publicly.
+The team is on Hobby, so Vercel refused a custom environment. The selected
+two-project setup currently has Vercel Authentication disabled to make the
+staging domain public. Generated Preview URLs are public while that setting is
+off. Vercel lists custom environments for Pro and Enterprise. If the team gets
+access to that feature, a `staging` custom environment can allow the staging
+domain to be public while restoring authentication to Preview URLs.
 
 Before opening production, confirm the web app has been reviewed and merged to
 `main`, configure production-only API and OAuth values in Vercel, then remove
