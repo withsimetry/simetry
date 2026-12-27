@@ -38,7 +38,7 @@ export const privacy: DocumentPage = {
         },
         {
           title: "Tanpa iklan atau penjualan data",
-          body: "Kami memakai aktivitas di app untuk menyesuaikan saran profil dan menghitung statistik Prime. Google juga mencantumkan penggunaan data untuk analitik di perangkat lunak loginnya.",
+          body: "Kami memakai aktivitas di app untuk menyesuaikan saran profil, menghitung statistik Prime, dan menghitung bagaimana Simetry dipakai. Google juga mencantumkan penggunaan data untuk analitik di perangkat lunak loginnya.",
         },
         {
           title: "Sebagian jawaban hanya untukmu",
@@ -87,8 +87,8 @@ export const privacy: DocumentPage = {
           jawab atasnya.
         </P>
         <P>
-          Pemberitahuan ini mencakup aplikasi ponsel Simetry dan situs ini.{" "}
-          Untuk pertanyaan privasi, kirim email ke{" "}
+          Pemberitahuan ini mencakup aplikasi ponsel Simetry, aplikasi web
+          Simetry, dan situs ini. Untuk pertanyaan privasi, kirim email ke{" "}
           <Mail address={operator.privacyEmail} />.
         </P>
       </Section>
@@ -100,7 +100,7 @@ export const privacy: DocumentPage = {
           rows={[
             [
               "Masuk",
-              "Alamat emailmu dan, jika kamu membuat kata sandi, nilai hash kata sandi dengan salt acak. Untuk masuk lewat Google, Apple, Microsoft, atau LinkedIn, kami memakai ID akun dari penyedia dan email yang dibagikan. Kami bisa menyarankan nama depan dari nama yang diberikan. Kami mencatat persetujuanmu atas pedoman komunitas.",
+              "Alamat emailmu dan, jika kamu membuat kata sandi, nilai hash kata sandi dengan salt acak. Untuk masuk lewat Google, Apple, Microsoft, atau LinkedIn, kami memakai ID akun dari penyedia dan email yang dibagikan. Kami bisa menyarankan nama depan dari nama yang diberikan. Untuk Apple, kami juga menyimpan token terenkripsi, hanya supaya kami bisa memutus Simetry dari Akun Apple-mu saat kamu menghapus akun. Kami mencatat persetujuanmu atas pedoman komunitas.",
             ],
             [
               "Verifikasi mahasiswa",
@@ -120,7 +120,7 @@ export const privacy: DocumentPage = {
             ],
             [
               "Chat",
-              "Pesan, foto, dan video yang kamu kirim, serta kapan kamu membaca sebuah percakapan.",
+              "Pesan, foto, dan video yang kamu kirim, balasan dan reaksimu, serta sampai mana kamu membaca sebuah percakapan.",
             ],
             [
               "Rencana Friends",
@@ -142,15 +142,15 @@ export const privacy: DocumentPage = {
             ],
             [
               "Keamanan",
-              "Orang yang kamu blokir, laporan yang kamu buat, dan laporan tentangmu.",
+              "Orang yang kamu blokir, laporan yang kamu buat, laporan tentangmu, dan tindakan staf kami terhadap akun atau profilmu.",
             ],
             [
               "Keanggotaan",
-              "Untuk memeriksa akses Plus dan Prime, kami memakai ID transaksi dan ID transaksi awal App Store, produk, tanggal pembelian dan kedaluwarsa, serta status langganan. Apple menangani pembayaran. Kami tidak menerima data kartumu.",
+              "Untuk memeriksa akses Plus dan Prime, membantumu soal pembelian, dan melihat apa yang dibeli anggota, kami memakai ID transaksi dan ID transaksi awal App Store, produk, harga, mata uang, tanggal pembelian dan kedaluwarsa, serta status langganan. Kami juga mencatat keanggotaan gratis yang diberikan staf kami kepadamu. Apple menangani pembayaran. Kami tidak menerima data kartumu.",
             ],
             [
               "Teknis",
-              "Sesi masuk, dan alamat jaringan (IP) selama kami memakainya untuk membatasi permintaan berulang. Log aplikasi kami tidak mencatat isi pesan, alamat email, atau apa yang kamu kirim dalam sebuah permintaan.",
+              "Sesi masuk, kapan kamu mendaftar, memverifikasi kampus, dan menyelesaikan profil, serta alamat jaringan (IP) selama kami memakainya untuk membatasi permintaan berulang. Server web di depan sistem kami juga mungkin menyimpan log akses biasa, berisi alamat jaringanmu dan alamat setiap permintaan. Log aplikasi kami tidak mencatat isi pesan, alamat email, atau apa yang kamu kirim dalam sebuah permintaan.",
             ],
           ]}
         />
@@ -222,9 +222,15 @@ export const privacy: DocumentPage = {
             ],
             [
               "Keanggotaan",
-              "Catatan pembelian",
+              "Catatan pembelian dan keanggotaan gratis",
               "Menyediakan yang kamu beli; kewajiban hukum",
             ],
+            [
+              "Memahami perkembangan Simetry",
+              "Kampus, pembelian, serta tanggal dan waktu pendaftaran, profil, like, match, rencana, dan pesan, tetapi tidak pernah isinya",
+              "Kepentingan sah kami untuk menjalankan dan memperbaiki Simetry",
+            ],
+
             [
               "Membuka kampus baru",
               "Pengajuan kampus, dari app atau situs ini",
@@ -251,6 +257,15 @@ export const privacy: DocumentPage = {
           like dan keputusan melewati profil berdasarkan ID foto tanpa
           menganalisis isi gambar untuk statistik ini.
         </P>
+        <P>
+          Kami juga menghitung berapa orang yang bergabung, menyelesaikan
+          profil, match, mengobrol, dan membeli keanggotaan, secara total dan
+          per kampus. Basis data statistik terpisah menyimpan yang diperlukan
+          untuk itu: nomor akun internal, kampus, tanggal dan waktu, serta
+          paket, harga, mata uang, dan status pengembalian dana pembelian.
+          Isinya tidak termasuk nama, alamat email, pesan, foto, atau jawaban
+          profil. Kami tidak memakai perusahaan analitik untuk ini.
+        </P>
       </Section>
 
       <Section id="visibility" title="Siapa yang bisa melihat">
@@ -274,18 +289,27 @@ export const privacy: DocumentPage = {
         </P>
         <H3>Match-mu</H3>
         <P>
-          Match bisa mengobrol denganmu, melihat kapan kamu membaca pesannya,
-          dan tetap melihat profilmu meski kamu menyembunyikannya atau mematikan
-          Date. Dari layar match, salah satu dari kalian bisa membagikan gambar
-          yang menampilkan kedua nama depan, foto utama, dan lambang kampus.
+          Match bisa mengobrol denganmu, melihat pesannya yang mana yang sudah
+          kamu baca, dan tetap melihat profilmu meski kamu menyembunyikannya
+          atau mematikan Date. Dari layar match, salah satu dari kalian bisa
+          membagikan gambar yang menampilkan kedua nama depan, foto utama, dan
+          lambang kampus.
         </P>
         <H3>Rencana Friends</H3>
         <P>
           Orang yang menjadi sasaran sebuah rencana bisa melihat nama depan,
           foto utama, kampus, fakultas, dan bio host serta orang-orang di
           dalamnya, termasuk yang tidak memakai Date. Anggota grup chat rencana
-          melihat apa yang kamu tulis di sana.
+          melihat apa yang kamu tulis di sana, reaksimu, dan sampai mana kamu
+          sudah membaca.
         </P>
+        <P>
+          Sebuah rencana bisa dibagikan lewat tautan. Siapa pun yang punya
+          tautannya, meski tanpa akun, bisa melihat judul, jenis, hari, dan sisa
+          tempat rencana itu. Mereka tidak melihat siapa yang ikut, tempatnya,
+          atau kampusnya.
+        </P>
+
         <H3>Kendalimu</H3>
         <List
           items={[
@@ -302,12 +326,23 @@ export const privacy: DocumentPage = {
 
       <Section id="moderation" title="Laporan dan moderasi">
         <P>
-          Laporan berisi alasan yang kamu pilih serta nomor akun internalmu dan
-          orang yang dilaporkan. Laporan tidak memuat pesan atau fotomu. Orang
-          itu tidak diberi tahu siapa pelapornya. Moderator berwenang bisa
-          menutup laporan, menyembunyikan profil dari Date, atau menangguhkan
-          akun.
+          Laporan berisi alasan yang kamu pilih, tanggalnya, serta nomor akun
+          internalmu dan orang yang dilaporkan. Laporan tidak memuat pesan atau
+          fotomu. Orang itu tidak diberi tahu siapa pelapornya. Staf berwenang
+          bisa menutup laporan, menyembunyikan profil, atau menangguhkan akun.
         </P>
+        <P>
+          Staf berwenang bisa mencari anggota lewat nama depan, alamat email,
+          atau nomor akun. Mereka melihat nama depan, foto, kampus, bio, dan
+          jawaban prompt anggota itu, laporan tentangnya beserta pelapornya,
+          tanggal dan status akun, serta keanggotaannya. Alat staf kami tidak
+          menampilkan alamat emailmu, like, match, agama, pandangan politik,
+          atau siapa yang ingin kamu temui. Kami mencatat setiap kali staf
+          mencari, membuka data anggota, atau mengubah sesuatu, dan alasannya
+          saat mereka menyembunyikan profil, menangguhkan akun, atau memberi
+          keanggotaan.
+        </P>
+
         <P>
           Alat moderasi kami tidak menampilkan pesan pribadi. Pesan tidak
           terenkripsi ujung ke ujung, jadi orang yang menjalankan sistem kami
@@ -329,7 +364,10 @@ export const privacy: DocumentPage = {
               "Hosting",
               "Penyedia hosting yang menjalankan server dan basis data kami.",
             ],
-            ["Penyimpanan foto", "Penyedia penyimpanan untuk foto profil."],
+            [
+              "Penyimpanan foto dan video",
+              "Penyedia penyimpanan untuk foto profil, serta foto dan video yang dikirim di chat.",
+            ],
             [
               "Pengiriman email",
               "Layanan email mengirim kode masuk dan verifikasi, petunjuk pengaturan ulang kata sandi, serta kabar soal kampus yang kamu tanyakan.",
@@ -346,7 +384,7 @@ export const privacy: DocumentPage = {
             ["LinkedIn", "Masuk dengan LinkedIn, kalau kamu memakainya."],
             [
               "Vercel",
-              "Menjalankan hosting situs ini, dan meneruskan apa yang kamu kirim darinya.",
+              "Menjalankan hosting situs ini dan aplikasi web, dan meneruskan apa yang kamu kirim dari keduanya.",
             ],
             [
               "Pihak berwenang",
@@ -417,6 +455,18 @@ export const privacy: DocumentPage = {
               "Sampai kamu atau lawan bicaramu menghapus akun. Unmatch atau blokir menghilangkan chat dari kedua layar, tetapi tidak dari server kami. Kamu belum bisa menghapus pesan satu per satu.",
             ],
             ["Laporan tentang akun aktif", "Selama akunnya ada."],
+            [
+              "Catatan staf tentang akunmu",
+              "Selama akunmu ada, dan dua tahun setelah kamu menghapusnya.",
+            ],
+            [
+              "Basis data statistik",
+              "Dibuat ulang dari catatan terkini, biasanya sekali sehari. Like, match, rencana, dan pesan dihitung untuk sekitar enam bulan.",
+            ],
+            [
+              "Kampus yang diusulkan sebelum masuk",
+              "Nama dan domain email kampus, tidak terhubung denganmu. Kami belum menetapkan batas waktunya.",
+            ],
           ]}
         />
         <H3>Saat kamu menghapus akun</H3>
@@ -426,8 +476,8 @@ export const privacy: DocumentPage = {
           kirim di grup chat, rencana yang kamu adakan, permintaan gabungmu,
           pengajuan kampus (termasuk yang dikirim lewat situs ini dengan alamat
           yang sama), dan catatan pembelian yang terhubung ke akunmu dihapus.
-          Chat pribadi juga hilang bagi lawan bicaramu. Ini tidak bisa
-          dibatalkan.
+          Chat pribadi juga hilang bagi lawan bicaramu. Basis data statistik
+          menyusul saat dibuat ulang berikutnya. Ini tidak bisa dibatalkan.
         </P>
         <P>
           Agar pembaruan langganan diproses sesuai urutan, kami dapat menyimpan
@@ -443,17 +493,28 @@ export const privacy: DocumentPage = {
           items={[
             "sidik acak berkunci dari alamat email kampusmu, yang tidak bisa dibaca balik menjadi alamatnya;",
             "blokir yang kamu buat dan blokir terhadapmu, terhubung ke nomor akun internal lamamu;",
-            "hubungan antara laporan tentangmu dan nomor itu.",
+            "hubungan antara laporan tentangmu dan nomor itu;",
+            "apakah staf kami menyembunyikan profilmu, dan catatan staf tentang nomor itu.",
           ]}
         />
+        <P>
+          Kalau masih ada laporan terbuka tentangmu saat kamu menghapus akun,
+          kami juga menyimpan salinan nama depan, kampus, bio, dan foto utamamu.
+          Hanya staf berwenang yang bisa melihatnya, untuk memutuskan laporan
+          itu. Kami menghapusnya saat laporan terbuka terakhir tentangmu
+          selesai, atau <strong>30 hari</strong> setelah kamu menghapus akun,
+          mana yang lebih dulu. Kalau kamu kembali sebelum itu, salinan ini
+          tetap menyertai laporan selama sisa 30 hari tersebut.
+        </P>
         <P>
           Kalau kamu kembali dalam dua tahun dengan alamat kampus yang sama,
           blokir dan laporan itu, serta keputusan apa pun untuk menyembunyikan
           profilmu, berlaku pada akun barumu. Setelah dua tahun, laporan yang
-          tersisa berisi alasan, hasil, nomor laporan, dan nomor akun
-          pelapornya, kalau dia masih anggota. Laporan itu tidak lagi menunjuk
-          kepadamu. Kami juga menyimpan nomor akun internal lamamu secara
-          terpisah, sebagai bukti bahwa akun itu sudah dihapus.
+          tersisa berisi alasan, tanggal, hasil, staf yang memutuskannya, nomor
+          laporan, dan nomor akun pelapornya, kalau dia masih anggota. Laporan
+          itu tidak lagi menunjuk kepadamu. Kami juga menyimpan nomor akun
+          internal lamamu secara terpisah, sebagai bukti bahwa akun itu sudah
+          dihapus.
         </P>
       </Section>
 
@@ -554,6 +615,13 @@ export const privacy: DocumentPage = {
           hosting situs kami, Vercel, mungkin menyimpan log server biasa,
           seperti alamat jaringan dan jenis browsermu. Orang dan percakapan
           dalam gambar di situs ini hanya contoh.
+        </P>
+        <P>
+          Aplikasi web Simetry, tempat kamu bisa masuk, memakai cookie hanya
+          supaya kamu tetap masuk, untuk menyelesaikan pendaftaran atau proses
+          masuk, dan untuk mengingat bahasamu. Kami tidak memasang cookie
+          analitik atau iklan di sana. Kalau masuk dengan Google tersedia di
+          sana, tombolnya dimuat dari Google.
         </P>
       </Section>
 

@@ -38,7 +38,7 @@ export const privacy: DocumentPage = {
         },
         {
           title: "Tiada iklan atau penjualan data",
-          body: "Kami menggunakan aktiviti dalam app untuk menyesuaikan cadangan profil dan mengira statistik Prime. Google turut menyatakan penggunaan data untuk analitik dalam perisian log masuknya.",
+          body: "Kami menggunakan aktiviti dalam app untuk menyesuaikan cadangan profil, mengira statistik Prime dan mengira cara Simetry digunakan. Google turut menyatakan penggunaan data untuk analitik dalam perisian log masuknya.",
         },
         {
           title: "Sesetengah jawapan hanya untuk anda",
@@ -88,8 +88,9 @@ export const privacy: DocumentPage = {
           bertanggungjawab ke atasnya.
         </P>
         <P>
-          Notis ini meliputi aplikasi mudah alih Simetry dan laman web ini.{" "}
-          Untuk soalan privasi, e-mel <Mail address={operator.privacyEmail} />.
+          Notis ini meliputi aplikasi mudah alih Simetry, aplikasi web Simetry
+          dan laman web ini. Untuk soalan privasi, e-mel{" "}
+          <Mail address={operator.privacyEmail} />.
         </P>
       </Section>
 
@@ -100,7 +101,7 @@ export const privacy: DocumentPage = {
           rows={[
             [
               "Log masuk",
-              "Alamat e-mel anda dan, jika anda menetapkan kata laluan, nilai cincangan kata laluan dengan salt rawak. Untuk log masuk melalui Google, Apple, Microsoft atau LinkedIn, kami menggunakan ID akaun daripada penyedia dan alamat e-mel yang dikongsi. Kami boleh mencadangkan nama pertama berdasarkan nama yang diberikan. Kami merekodkan persetujuan anda terhadap garis panduan komuniti.",
+              "Alamat e-mel anda dan, jika anda menetapkan kata laluan, nilai cincangan kata laluan dengan salt rawak. Untuk log masuk melalui Google, Apple, Microsoft atau LinkedIn, kami menggunakan ID akaun daripada penyedia dan alamat e-mel yang dikongsi. Kami boleh mencadangkan nama pertama berdasarkan nama yang diberikan. Untuk Apple, kami juga menyimpan token yang disulitkan, hanya supaya kami boleh memutuskan Simetry daripada Akaun Apple anda apabila anda memadam akaun. Kami merekodkan persetujuan anda terhadap garis panduan komuniti.",
             ],
             [
               "Pengesahan pelajar",
@@ -120,7 +121,7 @@ export const privacy: DocumentPage = {
             ],
             [
               "Sembang",
-              "Mesej, gambar dan video yang anda hantar, serta bila anda membaca sesuatu perbualan.",
+              "Mesej, gambar dan video yang anda hantar, balasan dan reaksi anda, serta setakat mana anda telah membaca sesuatu perbualan.",
             ],
             [
               "Rancangan Friends",
@@ -142,15 +143,15 @@ export const privacy: DocumentPage = {
             ],
             [
               "Keselamatan",
-              "Orang yang anda sekat, laporan yang anda buat dan laporan tentang anda.",
+              "Orang yang anda sekat, laporan yang anda buat, laporan tentang anda dan tindakan kakitangan kami terhadap akaun atau profil anda.",
             ],
             [
               "Keahlian",
-              "Untuk menyemak akses Plus dan Prime, kami menggunakan ID transaksi dan ID transaksi asal App Store, produk, tarikh pembelian dan tamat tempoh serta status langganan. Apple mengurus pembayaran. Kami tidak menerima butiran kad anda.",
+              "Untuk menyemak akses Plus dan Prime, membantu anda tentang pembelian dan melihat apa yang dibeli ahli, kami menggunakan ID transaksi dan ID transaksi asal App Store, produk, harga, mata wang, tarikh pembelian dan tamat tempoh serta status langganan. Kami juga merekodkan keahlian percuma yang diberikan kakitangan kami kepada anda. Apple mengurus pembayaran. Kami tidak menerima butiran kad anda.",
             ],
             [
               "Teknikal",
-              "Sesi log masuk, dan alamat rangkaian (IP) anda semasa kami menggunakannya untuk mengehadkan permintaan berulang. Log aplikasi kami tidak merekod kandungan mesej, alamat e-mel atau apa yang anda hantar dalam permintaan.",
+              "Sesi log masuk, bila anda mendaftar, mengesahkan universiti dan melengkapkan profil, serta alamat rangkaian (IP) anda semasa kami menggunakannya untuk mengehadkan permintaan berulang. Pelayan web di hadapan sistem kami juga mungkin menyimpan log akses biasa, dengan alamat rangkaian anda dan alamat setiap permintaan. Log aplikasi kami tidak merekod kandungan mesej, alamat e-mel atau apa yang anda hantar dalam permintaan.",
             ],
           ]}
         />
@@ -225,9 +226,15 @@ export const privacy: DocumentPage = {
             ],
             [
               "Keahlian",
-              "Rekod pembelian",
+              "Rekod pembelian dan keahlian percuma",
               "Menyediakan apa yang anda beli; kewajipan undang-undang",
             ],
+            [
+              "Memahami perkembangan Simetry",
+              "Universiti, pembelian, serta tarikh dan masa pendaftaran, profil, like, match, rancangan dan mesej, tetapi tidak sekali-kali kandungannya",
+              "Kepentingan sah kami untuk mengendalikan dan menambah baik Simetry",
+            ],
+
             [
               "Membuka universiti baharu",
               "Permintaan universiti, daripada app atau laman web ini",
@@ -255,6 +262,16 @@ export const privacy: DocumentPage = {
           keputusan. Kami mengira like dan langkauan berdasarkan ID gambar tanpa
           menganalisis kandungan gambar untuk statistik ini.
         </P>
+        <P>
+          Kami juga mengira bilangan orang yang menyertai, melengkapkan profil,
+          match, bersembang dan membeli keahlian, secara keseluruhan dan
+          mengikut universiti. Pangkalan data statistik yang berasingan
+          menyimpan apa yang diperlukan untuk itu: nombor akaun dalaman,
+          universiti, tarikh dan masa, serta pelan, harga, mata wang dan status
+          bayaran balik pembelian. Ia tidak menyimpan nama, alamat e-mel, mesej,
+          gambar atau jawapan profil. Kami tidak menggunakan syarikat analitik
+          untuk ini.
+        </P>
       </Section>
 
       <Section id="visibility" title="Siapa boleh melihat">
@@ -279,19 +296,27 @@ export const privacy: DocumentPage = {
         </P>
         <H3>Match anda</H3>
         <P>
-          Match boleh bersembang dengan anda, melihat bila anda membaca mesej
-          mereka dan terus melihat profil anda walaupun anda menyembunyikannya
-          atau mematikan Date. Daripada skrin match, sesiapa antara anda boleh
-          berkongsi gambar yang menunjukkan kedua-dua nama pertama, gambar utama
-          dan lambang universiti.
+          Match boleh bersembang dengan anda, melihat mesej mereka yang mana
+          telah anda baca dan terus melihat profil anda walaupun anda
+          menyembunyikannya atau mematikan Date. Daripada skrin match, sesiapa
+          antara anda boleh berkongsi gambar yang menunjukkan kedua-dua nama
+          pertama, gambar utama dan lambang universiti.
         </P>
         <H3>Rancangan Friends</H3>
         <P>
           Orang yang dibenarkan melihat sesuatu rancangan boleh melihat nama
           pertama, gambar utama, universiti, fakulti dan bio hos serta orang di
           dalamnya, termasuk mereka yang tidak menggunakan Date. Ahli sembang
-          kumpulan rancangan melihat apa yang anda tulis di situ.
+          kumpulan rancangan melihat apa yang anda tulis di situ, reaksi anda
+          dan setakat mana anda telah membaca.
         </P>
+        <P>
+          Sesuatu rancangan boleh dikongsi melalui pautan. Sesiapa yang
+          mempunyai pautan itu, walaupun tanpa akaun, boleh melihat tajuk,
+          jenis, hari dan baki tempat rancangan itu. Mereka tidak melihat siapa
+          yang menyertainya, tempatnya atau universitinya.
+        </P>
+
         <H3>Kawalan anda</H3>
         <List
           items={[
@@ -308,12 +333,24 @@ export const privacy: DocumentPage = {
 
       <Section id="moderation" title="Laporan dan moderasi">
         <P>
-          Sesuatu laporan mengandungi sebab yang anda pilih serta nombor akaun
-          dalaman anda dan orang yang dilaporkan. Ia tidak termasuk mesej atau
-          gambar anda. Orang itu tidak diberitahu siapa yang melaporkannya.
-          Moderator yang diberi kuasa boleh menolak laporan, menyembunyikan
-          profil daripada Date atau menggantung akaun.
+          Sesuatu laporan mengandungi sebab yang anda pilih, tarikhnya serta
+          nombor akaun dalaman anda dan orang yang dilaporkan. Ia tidak termasuk
+          mesej atau gambar anda. Orang itu tidak diberitahu siapa yang
+          melaporkannya. Kakitangan yang diberi kuasa boleh menolak laporan,
+          menyembunyikan profil atau menggantung akaun.
         </P>
+        <P>
+          Kakitangan yang diberi kuasa boleh mencari ahli melalui nama pertama,
+          alamat e-mel atau nombor akaun. Mereka melihat nama pertama, gambar,
+          universiti, bio dan jawapan prompt ahli itu, laporan tentangnya dan
+          siapa yang membuatnya, tarikh dan status akaun, serta keahliannya.
+          Alat kakitangan kami tidak memaparkan alamat e-mel anda, like, match,
+          agama, pandangan politik atau siapa yang anda mahu kenali. Kami
+          merekodkan setiap kali kakitangan mencari, membuka data ahli atau
+          membuat perubahan, serta sebabnya apabila mereka menyembunyikan
+          profil, menggantung akaun atau memberi keahlian.
+        </P>
+
         <P>
           Alat moderasi kami tidak memaparkan mesej peribadi. Mesej tidak
           disulitkan hujung ke hujung, jadi orang yang menjalankan sistem kami
@@ -336,7 +373,10 @@ export const privacy: DocumentPage = {
               "Pengehosan",
               "Penyedia pengehosan yang menjalankan pelayan dan pangkalan data kami.",
             ],
-            ["Storan gambar", "Penyedia storan untuk gambar profil."],
+            [
+              "Storan gambar dan video",
+              "Penyedia storan untuk gambar profil, serta gambar dan video yang dihantar dalam sembang.",
+            ],
             [
               "Penghantaran e-mel",
               "Perkhidmatan e-mel menghantar kod log masuk dan pengesahan, arahan penetapan semula kata laluan serta berita tentang universiti yang anda tanyakan.",
@@ -359,7 +399,7 @@ export const privacy: DocumentPage = {
             ],
             [
               "Vercel",
-              "Menjadi hos laman web ini, dan meneruskan apa yang anda hantar daripadanya.",
+              "Menjadi hos laman web ini dan aplikasi web, dan meneruskan apa yang anda hantar daripada kedua-duanya.",
             ],
             [
               "Pihak berkuasa",
@@ -430,6 +470,18 @@ export const privacy: DocumentPage = {
               "Sehingga anda atau orang itu memadam akaun. Unmatch atau menyekat membuang sembang daripada kedua-dua skrin tetapi tidak daripada pelayan kami. Anda belum boleh memadam mesej satu demi satu.",
             ],
             ["Laporan tentang akaun aktif", "Selagi akaun itu wujud."],
+            [
+              "Log kakitangan tentang akaun anda",
+              "Selagi akaun anda wujud, dan selama dua tahun selepas anda memadamnya.",
+            ],
+            [
+              "Pangkalan data statistik",
+              "Dibina semula daripada rekod semasa, biasanya sekali sehari. Like, match, rancangan dan mesej dikira untuk kira-kira enam bulan.",
+            ],
+            [
+              "Universiti yang dicadangkan sebelum log masuk",
+              "Nama dan domain e-mel universiti, tidak dipautkan kepada anda. Kami belum menetapkan tarikh tamatnya.",
+            ],
           ]}
         />
         <H3>Apabila anda memadam akaun</H3>
@@ -440,7 +492,8 @@ export const privacy: DocumentPage = {
           anda anjurkan, permintaan sertai anda, permintaan universiti (termasuk
           yang dihantar melalui laman web ini dengan alamat yang sama) dan rekod
           pembelian yang dipautkan kepada akaun anda dibuang. Sembang satu lawan
-          satu turut hilang bagi orang itu. Ini tidak boleh dibuat asal.
+          satu turut hilang bagi orang itu. Pangkalan data statistik menyusul
+          apabila ia dibina semula. Ini tidak boleh dibuat asal.
         </P>
         <P>
           Untuk memproses kemas kini langganan mengikut urutan, kami boleh
@@ -457,17 +510,29 @@ export const privacy: DocumentPage = {
           items={[
             "cap jari berkunci yang dirawakkan bagi alamat universiti anda, yang tidak boleh dibaca semula sebagai alamat itu;",
             "sekatan yang anda buat dan sekatan terhadap anda, dipautkan kepada nombor akaun dalaman lama anda;",
-            "kaitan antara laporan tentang anda dengan nombor itu.",
+            "kaitan antara laporan tentang anda dengan nombor itu;",
+            "sama ada kakitangan kami menyembunyikan profil anda, dan log kakitangan tentang nombor itu.",
           ]}
         />
+        <P>
+          Jika masih ada laporan terbuka tentang anda semasa anda memadam akaun,
+          kami juga menyimpan salinan nama pertama, universiti, bio dan gambar
+          utama anda. Hanya kakitangan yang diberi kuasa boleh melihatnya, untuk
+          memutuskan laporan itu. Kami memadamnya apabila laporan terbuka
+          terakhir tentang anda selesai, atau <strong>30 hari</strong> selepas
+          anda memadam akaun, yang mana lebih awal. Jika anda kembali sebelum
+          itu, salinan ini kekal bersama laporan sepanjang baki 30 hari
+          tersebut.
+        </P>
         <P>
           Jika anda kembali dalam tempoh dua tahun dengan alamat universiti yang
           sama, sekatan dan laporan itu, serta sebarang keputusan menyembunyikan
           profil anda, terpakai pada akaun baharu anda. Selepas dua tahun,
-          laporan yang tinggal mengandungi sebab, keputusan, nombor laporan dan
-          nombor akaun orang yang membuatnya, jika mereka masih ahli. Ia tidak
-          lagi merujuk kepada anda. Kami juga menyimpan nombor akaun dalaman
-          lama anda secara berasingan, sebagai bukti akaun itu telah dipadam.
+          laporan yang tinggal mengandungi sebab, tarikh, keputusan, kakitangan
+          yang memutuskannya, nombor laporan dan nombor akaun orang yang
+          membuatnya, jika mereka masih ahli. Ia tidak lagi merujuk kepada anda.
+          Kami juga menyimpan nombor akaun dalaman lama anda secara berasingan,
+          sebagai bukti akaun itu telah dipadam.
         </P>
       </Section>
 
@@ -572,6 +637,13 @@ export const privacy: DocumentPage = {
           Penyedia hos web kami, Vercel, mungkin menyimpan log pelayan biasa,
           seperti alamat rangkaian dan jenis pelayar anda. Orang dan perbualan
           dalam gambar di laman ini hanyalah contoh.
+        </P>
+        <P>
+          Aplikasi web Simetry, tempat anda boleh log masuk, menggunakan kuki
+          hanya supaya anda kekal log masuk, untuk menyelesaikan pendaftaran
+          atau log masuk, dan untuk mengingati bahasa anda. Kami tidak
+          menetapkan kuki analitik atau pengiklanan di situ. Jika log masuk
+          dengan Google ditawarkan di situ, butangnya dimuatkan daripada Google.
         </P>
       </Section>
 
