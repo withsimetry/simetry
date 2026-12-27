@@ -121,7 +121,7 @@ export function Plans({ id }: { id?: string }) {
   if (id) return <Detail key={id} id={id} changed={() => void mutate()} />;
   return (
     <>
-      <Bar title={t.navPlans}>
+      <Bar title={t.navPlans} brand>
         <button
           type="button"
           aria-label={t.planNew}
@@ -132,66 +132,68 @@ export function Plans({ id }: { id?: string }) {
           <span className="hidden md:block">{t.planNew}</span>
         </button>
       </Bar>
-      <div className="flex gap-6 border-b border-divider mb-5">
-        {[t.planExplore, t.planYours].map((title, i) => (
-          <button
-            type="button"
-            key={title}
-            aria-pressed={mine === !!i}
-            onClick={() => own(!!i)}
-            className="pb-3 text-foreground-muted aria-pressed:text-foreground border-b-[3px] border-transparent aria-pressed:border-accent"
-          >
-            {title}
-          </button>
-        ))}
-      </div>
-      <div className="flex gap-2">
-        <form
-          className="relative flex-1 min-w-0"
-          onSubmit={(e) => {
-            e.preventDefault();
-            search(String(new FormData(e.currentTarget).get("query")).trim());
-          }}
-        >
-          <input
-            className={`${field} pr-12`}
-            value={draft}
-            type="search"
-            maxLength={80}
-            placeholder={t.planSearch}
-            aria-label={t.planSearch}
-            name="query"
-            onChange={(e) => {
-              typeQuery(e.target.value);
-              if (!e.target.value) search("");
+      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div className="flex gap-6 max-md:border-b border-divider">
+          {[t.planExplore, t.planYours].map((title, i) => (
+            <button
+              type="button"
+              key={title}
+              aria-pressed={mine === !!i}
+              onClick={() => own(!!i)}
+              className="pb-3 md:pt-3 text-foreground-muted hover:text-foreground aria-pressed:text-foreground border-b-[3px] border-transparent aria-pressed:border-accent"
+            >
+              {title}
+            </button>
+          ))}
+        </div>
+        <div className="flex gap-2 md:w-[54%] lg:max-w-[504px]">
+          <form
+            className="relative flex-1 min-w-0"
+            onSubmit={(e) => {
+              e.preventDefault();
+              search(String(new FormData(e.currentTarget).get("query")).trim());
             }}
-          />
-          <button
-            type="submit"
-            aria-label={t.planSearch}
-            className="absolute right-0 p-3"
           >
-            <Search size={22} />
-          </button>
-        </form>
-        <label className="relative flex items-center gap-2 rounded-2xl bg-surface-muted px-3 text-sm focus-within:ring-2 ring-accent">
-          <CalendarDays size={20} />
-          {date || <span className="hidden sm:inline">{t.planAnyDate}</span>}
-          <input
-            type="date"
-            aria-label={t.planWhenTitle}
-            className="absolute inset-0 opacity-0 w-full"
-            value={date}
-            onClick={(e) => {
-              try {
-                e.currentTarget.showPicker?.();
-              } catch {}
-            }}
-            onChange={(e) => when(e.target.value)}
-          />
-        </label>
+            <input
+              className={`${field} pr-12`}
+              value={draft}
+              type="search"
+              maxLength={80}
+              placeholder={t.planSearch}
+              aria-label={t.planSearch}
+              name="query"
+              onChange={(e) => {
+                typeQuery(e.target.value);
+                if (!e.target.value) search("");
+              }}
+            />
+            <button
+              type="submit"
+              aria-label={t.planSearch}
+              className="absolute right-0 top-0 p-3"
+            >
+              <Search size={22} />
+            </button>
+          </form>
+          <label className="relative flex items-center gap-2 rounded-2xl bg-surface-muted px-3 text-sm focus-within:ring-2 ring-accent">
+            <CalendarDays size={20} />
+            {date || <span className="hidden sm:inline">{t.planAnyDate}</span>}
+            <input
+              type="date"
+              aria-label={t.planWhenTitle}
+              className="absolute inset-0 opacity-0 w-full"
+              value={date}
+              onClick={(e) => {
+                try {
+                  e.currentTarget.showPicker?.();
+                } catch {}
+              }}
+              onChange={(e) => when(e.target.value)}
+            />
+          </label>
+        </div>
       </div>
-      <div className="flex gap-2 overflow-x-auto py-4 px-1 mb-2 [scrollbar-width:none] whitespace-nowrap">
+      <div className="flex gap-2 overflow-x-auto md:flex-wrap py-4 -mx-1 px-1 mb-1 md:mb-3 [scrollbar-width:none] whitespace-nowrap">
         <Chip selected={!category} onClick={() => pick("")}>
           {t.planAll}
         </Chip>
@@ -259,7 +261,7 @@ export function Plans({ id }: { id?: string }) {
               )}
             </>
           )}
-          <div className="grid gap-6 sm:grid-cols-2 2xl:grid-cols-3">
+          <div className="grid gap-x-6 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
             {list
               .filter((p) => !today.includes(p))
               .map((p) => (
@@ -269,7 +271,7 @@ export function Plans({ id }: { id?: string }) {
                     onClick={() => go(`friends/${p.id}`)}
                     className="block w-full text-left space-y-3 group"
                   >
-                    <div className="relative rounded-3xl aspect-[1.72] overflow-hidden bg-surface-muted transition group-hover:brightness-95">
+                    <div className="relative rounded-[20px] aspect-[1.72] md:aspect-[1.6] overflow-hidden bg-surface-muted transition group-hover:brightness-95">
                       <Cover p={p} />
                       <span
                         className={`absolute bottom-3 left-3 px-3 py-1.5 text-sm rounded-full ${washes[p.category]}`}
@@ -279,8 +281,8 @@ export function Plans({ id }: { id?: string }) {
                     </div>
                     <div className="flex gap-3 items-center">
                       <Avatar person={p.host} size={42} />
-                      <div className="min-w-0">
-                        <h2 className="text-xl leading-tight tracking-tight truncate">
+                      <div className="min-w-0 space-y-1">
+                        <h2 className="text-lg leading-tight tracking-tight line-clamp-2 [overflow-wrap:anywhere]">
                           {p.title}
                         </h2>
                         <p className={`${caption} truncate`}>
@@ -392,7 +394,7 @@ function NewPlan({ changed }: { changed: () => void }) {
               placeholder={t.planPlaceHint}
             />
           </Label>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 min-[375px]:grid-cols-2 gap-3">
             <Label title={t.planWhenTitle}>
               <input name="date" className={field} type="date" />
             </Label>
@@ -469,11 +471,11 @@ function Detail({ id, changed }: { id: string; changed: () => void }) {
   return (
     <>
       <Bar title={t.navPlans} back={() => go("friends")} />
-      <div className="grid lg:grid-cols-2 gap-7">
-        <div className="space-y-4">
-          <div className="relative rounded-3xl overflow-hidden aspect-[4/3]">
-            <Cover p={p} />
-          </div>
+      <div className="grid md:grid-cols-2 gap-6 lg:gap-12">
+        <div className="relative rounded-3xl overflow-hidden aspect-[1.72] md:aspect-[4/3] md:sticky md:top-24 self-start">
+          <Cover p={p} />
+        </div>
+        <div className="min-w-0 space-y-5 [overflow-wrap:anywhere]">
           <h2 className="text-3xl tracking-tight break-words">{p.title}</h2>
           <Facts p={p} />
           <p className="flex gap-2 items-center">
@@ -483,8 +485,6 @@ function Detail({ id, changed }: { id: string; changed: () => void }) {
           <p className="whitespace-pre-wrap break-words">{p.details}</p>
           <p className={caption}>{t.planHostedBy}</p>
           <PersonLine person={p.host} />
-        </div>
-        <div className="space-y-5">
           {p.members?.length ? (
             <>
               <h2 className="text-xl">{t.planWhosIn}</h2>

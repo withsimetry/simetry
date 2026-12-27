@@ -515,6 +515,32 @@ sockets.on("connection", (socket, req) => {
       await tab("Date");
       await visible("Raka");
       await shot("date");
+      // Decisions must remain visible without covering the bio on small screens.
+      for (const [width, height] of [
+        [375, 812],
+        [768, 1024],
+        [1024, 768],
+        [1280, 800],
+        [1440, 900],
+        [1920, 1080],
+        [390, 844],
+      ]) {
+        await p.setViewportSize({ width, height });
+        const like = await p
+          .getByRole("button", { name: "Like", exact: true })
+          .boundingBox();
+        const nav = await p.getByRole("navigation").boundingBox();
+        const bio = await p
+          .getByText(person.bio, { exact: true })
+          .boundingBox();
+        assert(like && nav && bio);
+        assert(like.y >= 0 && like.y + like.height <= height, String(width));
+        if (width < 768) {
+          assert(like.y + like.height <= bio.y && bio.y < nav.y);
+        } else {
+          assert(like.x + like.width < bio.x && bio.y >= nav.y + nav.height);
+        }
+      }
       await button("Filters");
       await p.getByLabel("Minimum height (cm)", { exact: true }).fill("175");
       await p.getByLabel("Maximum height (cm)", { exact: true }).fill("160");

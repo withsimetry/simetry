@@ -1,6 +1,6 @@
 import { Heart, RotateCcw, SlidersHorizontal, X } from "lucide-react";
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { type ReactNode, useRef, useState } from "react";
 import useSWR, { useSWRConfig } from "swr";
 import directory from "@/lib/campuses.json";
 import { campus, type Person, pageURL, social } from "@/lib/social";
@@ -174,7 +174,11 @@ function Filters({ close, apply }: { close: () => void; apply: () => void }) {
 export function Portrait({
   person,
   decide,
+  extra,
+  actions,
 }: {
+  extra?: ReactNode;
+  actions?: ReactNode;
   person: Person;
   decide?: (like: boolean) => void;
 }) {
@@ -184,127 +188,149 @@ export function Portrait({
     start = useRef<number | null>(null);
   const ids = person.photo_ids ?? [],
     details = person.details;
+  const identity = (
+    <>
+      <h2 className="text-[34px] @min-[640px]:text-[38px] leading-tight tracking-tight [overflow-wrap:anywhere]">
+        {person.display_name}
+      </h2>
+      <p className="@min-[640px]:text-foreground-muted">
+        {campus(person.campus_id)}
+      </p>
+    </>
+  );
   return (
-    <div className="grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] gap-6">
-      <div
-        className="relative overflow-hidden rounded-[28px] bg-surface-muted h-[clamp(325px,54svh,640px)] lg:h-[min(65svh,680px)] touch-pan-y select-none motion-safe:transition-transform duration-100"
-        style={{
-          transform: `translateX(${offset}px) rotate(${offset / 22}deg)`,
-        }}
-        onPointerDown={(e) => {
-          if (decide && e.isPrimary && e.button === 0) {
-            start.current = e.clientX;
-            e.currentTarget.setPointerCapture(e.pointerId);
-          }
-        }}
-        onPointerMove={(e) => {
-          if (start.current !== null)
-            move(Math.min(140, Math.max(-140, e.clientX - start.current)));
-        }}
-        onPointerCancel={() => {
-          start.current = null;
-          move(0);
-        }}
-        onPointerUp={(e) => {
-          if (start.current === null) return;
-          const delta = e.clientX - start.current;
-          start.current = null;
-          move(0);
-          if (Math.abs(delta) > 90) decide?.(delta > 0);
-        }}
-      >
-        {ids[index] && (
-          <div className="absolute inset-0 pointer-events-none">
-            <Photo key={ids[index]} id={ids[index]} t={t} />
-          </div>
-        )}
-        <div className="absolute inset-0 bg-linear-to-t from-black/75 via-transparent to-black/20 pointer-events-none" />
-        <div className="absolute top-2 inset-x-3 flex gap-1">
-          {ids.map((id, i) => (
-            <button
-              key={id}
-              type="button"
-              onPointerDown={(e) => e.stopPropagation()}
-              aria-label={`${t.slide} ${i + 1}`}
-              className="flex-1 py-3"
-              onClick={() => select(i)}
-            >
-              <span
-                className={`block h-1 rounded-full ${i === index ? "bg-white" : "bg-white/40"}`}
-              />
-            </button>
-          ))}
-        </div>
-        <div
-          className="absolute right-4 top-12"
-          onPointerDown={(e) => e.stopPropagation()}
-        >
-          <Safety person={person} />
-        </div>
-        <div className="absolute bottom-6 left-6 right-6 text-white pointer-events-none">
-          <h2 className="text-[34px] leading-tight tracking-tight break-words">
-            {person.display_name}
-          </h2>
-          <p>{campus(person.campus_id)}</p>
-        </div>
-        {Math.abs(offset) > 35 && (
-          <span className="absolute left-5 top-12 bg-white text-accent rounded-full p-3">
-            {offset > 0 ? t.like : t.pass}
-          </span>
-        )}
-      </div>
-      <div className="space-y-5 lg:py-6 break-words">
-        {person.bio && (
-          <p className="text-xl whitespace-pre-wrap tracking-tight">
-            {person.bio}
-          </p>
-        )}
-        {[details?.looking_for, details?.interests].map((values, i) =>
-          values?.length ? (
-            <div key={i ? t.profileInterests : t.onboardingGoalTitle}>
-              <h3 className={`${caption} mb-3`}>
-                {i ? t.profileInterests : t.onboardingGoalTitle}
-              </h3>
-              <div className="flex flex-wrap gap-2">
-                {values.map((value) => (
-                  <span
-                    key={value}
-                    className="text-[15px] px-4 py-2.5 rounded-full bg-surface-muted"
+    <div className="@container">
+      <div className="grid @min-[640px]:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)] gap-5 @min-[640px]:gap-9 @min-[840px]:gap-12">
+        <div className="min-w-0 self-start @min-[640px]:sticky @min-[640px]:top-24">
+          <div
+            className="relative overflow-hidden rounded-[28px] bg-surface-muted aspect-[4/5] max-h-[min(58svh,550px)] @min-[640px]:max-h-[clamp(330px,calc(100svh-300px),620px)] w-full touch-pan-y select-none motion-safe:transition-transform duration-100"
+            style={{
+              transform: `translateX(${offset}px) rotate(${offset / 22}deg)`,
+            }}
+            onPointerDown={(e) => {
+              if (
+                decide &&
+                e.isPrimary &&
+                e.button === 0 &&
+                !(e.target instanceof Element && e.target.closest("button"))
+              ) {
+                start.current = e.clientX;
+                e.currentTarget.setPointerCapture(e.pointerId);
+              }
+            }}
+            onPointerMove={(e) => {
+              if (start.current !== null)
+                move(Math.min(140, Math.max(-140, e.clientX - start.current)));
+            }}
+            onPointerCancel={() => {
+              start.current = null;
+              move(0);
+            }}
+            onPointerUp={(e) => {
+              if (start.current === null) return;
+              const delta = e.clientX - start.current;
+              start.current = null;
+              move(0);
+              if (Math.abs(delta) > 90) decide?.(delta > 0);
+            }}
+          >
+            {ids[index] && (
+              <div className="absolute inset-0 pointer-events-none">
+                <Photo key={ids[index]} id={ids[index]} t={t} />
+              </div>
+            )}
+            <div className="absolute inset-0 bg-linear-to-t from-black/75 @min-[640px]:from-transparent via-transparent to-black/20 pointer-events-none" />
+            {ids.length > 1 && (
+              <div className="absolute top-2 inset-x-3 flex gap-1">
+                {ids.map((id, i) => (
+                  <button
+                    key={id}
+                    type="button"
+                    onPointerDown={(e) => e.stopPropagation()}
+                    aria-label={`${t.slide} ${i + 1}`}
+                    className="flex-1 py-3"
+                    onClick={() => select(i)}
                   >
-                    {(t.choiceLabel as Record<string, string>)[value] ?? value}
-                  </span>
+                    <span
+                      className={`block h-1 rounded-full ${i === index ? "bg-white" : "bg-white/40"}`}
+                    />
+                  </button>
                 ))}
               </div>
+            )}
+            <div
+              className={`absolute right-4 ${ids.length > 1 ? "top-12" : "top-4"}`}
+              onPointerDown={(e) => e.stopPropagation()}
+            >
+              <Safety person={person} />
             </div>
-          ) : null,
-        )}
-        {details?.prompts?.map((p) => (
-          <div
-            key={p.prompt_id}
-            className="bg-canvas p-5 rounded-3xl space-y-2"
-          >
-            <p className={caption}>
-              {(t.promptQuestion as Record<string, string>)[p.prompt_id]}
+            <div className="absolute bottom-6 left-6 right-6 text-white pointer-events-none @min-[640px]:hidden">
+              {identity}
+            </div>
+            {Math.abs(offset) > 35 && (
+              <span className="absolute left-5 top-12 bg-white text-accent rounded-full p-3">
+                {offset > 0 ? t.like : t.pass}
+              </span>
+            )}
+          </div>
+          {actions}
+        </div>
+        <div className="space-y-6 @min-[640px]:py-4 min-w-0 [overflow-wrap:anywhere]">
+          <div className="hidden @min-[640px]:block space-y-1">{identity}</div>
+          {person.bio && (
+            <p className="text-xl @min-[640px]:text-[22px] leading-snug whitespace-pre-wrap tracking-tight">
+              {person.bio}
             </p>
-            <p className="text-xl">{p.answer}</p>
-          </div>
-        ))}
-        {ids.length > 1 && (
-          <div className="flex gap-2 flex-wrap">
-            {ids.map((id, i) => (
-              <button
-                type="button"
-                key={id}
-                aria-label={`${t.slide} ${i + 1}`}
-                aria-pressed={i === index}
-                onClick={() => select(i)}
-                className="relative size-14 rounded-2xl overflow-hidden aria-pressed:ring-2 ring-accent ring-offset-2"
-              >
-                <Photo thumbnail id={id} t={t} />
-              </button>
-            ))}
-          </div>
-        )}
+          )}
+          {[details?.looking_for, details?.interests].map((values, i) =>
+            values?.length ? (
+              <div key={i ? t.profileInterests : t.onboardingGoalTitle}>
+                <h3 className={`${caption} mb-3`}>
+                  {i ? t.profileInterests : t.onboardingGoalTitle}
+                </h3>
+                <div className="flex flex-wrap gap-2">
+                  {values.map((value) => (
+                    <span
+                      key={value}
+                      className="text-[15px] px-4 py-2.5 rounded-full bg-surface-muted"
+                    >
+                      {(t.choiceLabel as Record<string, string>)[value] ??
+                        value}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ) : null,
+          )}
+          {details?.prompts?.map((p) => (
+            <div
+              key={p.prompt_id}
+              className="bg-canvas p-5 rounded-3xl space-y-2"
+            >
+              <p className={caption}>
+                {(t.promptQuestion as Record<string, string>)[p.prompt_id]}
+              </p>
+              <p className="text-xl">{p.answer}</p>
+            </div>
+          ))}
+          {extra}
+          {ids.length > 1 && (
+            <div className="flex gap-2 flex-wrap">
+              {ids.map((id, i) => (
+                <button
+                  type="button"
+                  key={id}
+                  aria-label={`${t.slide} ${i + 1}`}
+                  aria-pressed={i === index}
+                  onClick={() => select(i)}
+                  className="relative size-14 rounded-2xl overflow-hidden aria-pressed:ring-2 ring-accent ring-offset-2"
+                >
+                  <Photo thumbnail id={id} t={t} />
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );
@@ -408,7 +434,7 @@ export function People({ likes }: { likes: boolean }) {
         <State error={error} retry={mutate} />
       ) : likes && !data.revealed && data.total ? (
         <>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
             {data.previews?.map((preview, i) => (
               <div
                 key={preview.slice(-32) + String(i)}
@@ -449,7 +475,7 @@ export function People({ likes }: { likes: boolean }) {
           </Button>
         </Empty>
       ) : likes && !person ? (
-        <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
           {list.map((p) => (
             <button
               type="button"
@@ -461,39 +487,43 @@ export function People({ likes }: { likes: boolean }) {
               {p.photo_ids?.[0] && (
                 <Photo t={t} thumbnail id={p.photo_ids[0]} />
               )}
-              <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/80 to-transparent pt-10 pb-4 text-lg text-white">
+              <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/80 to-transparent pt-10 px-3 pb-4 text-lg text-white truncate">
                 {p.display_name}
               </span>
             </button>
           ))}
         </div>
       ) : person ? (
-        <div className="max-w-[930px] mx-auto">
-          <Portrait key={person.account_id} person={person} decide={decide} />
-          <div className="sticky bottom-[calc(64px+env(safe-area-inset-bottom))] md:bottom-0 bg-linear-to-t from-white via-white/95 to-transparent pt-6 pb-3">
-            {left === 0 && (
-              <p className={`${caption} text-center mb-2`}>{t.emptyLimit}</p>
-            )}
-            <div className="flex gap-6 justify-center lg:w-[52%]">
-              {[false, true].map((like) => (
-                <button
-                  type="button"
-                  aria-label={like ? t.like : t.pass}
-                  key={String(like)}
-                  className={`grid size-16 place-items-center rounded-full transition active:scale-90 shadow-md disabled:opacity-50 ${like ? "bg-accent text-white" : "bg-white border border-black/10"}`}
-                  disabled={a.busy || (like && left === 0)}
-                  onClick={() => decide(like)}
-                >
-                  {like ? (
-                    <Heart size={30} fill="currentColor" />
-                  ) : (
-                    <X size={30} />
-                  )}
-                </button>
-              ))}
+        <Portrait
+          key={person.account_id}
+          person={person}
+          decide={decide}
+          actions={
+            <div className="pt-4">
+              {left === 0 && (
+                <p className={`${caption} text-center mb-2`}>{t.emptyLimit}</p>
+              )}
+              <div className="flex gap-6 justify-center">
+                {[false, true].map((like) => (
+                  <button
+                    type="button"
+                    aria-label={like ? t.like : t.pass}
+                    key={String(like)}
+                    className={`grid size-14 md:size-16 place-items-center rounded-full transition motion-safe:hover:scale-105 active:scale-90 shadow-sm disabled:opacity-50 ${like ? "bg-accent text-white" : "bg-white border border-black/10"}`}
+                    disabled={a.busy || (like && left === 0)}
+                    onClick={() => decide(like)}
+                  >
+                    {like ? (
+                      <Heart size={30} fill="currentColor" />
+                    ) : (
+                      <X size={30} />
+                    )}
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
-        </div>
+          }
+        />
       ) : null}
       {match && (
         <Sheet title={t.matchTitle} close={() => show("")}>

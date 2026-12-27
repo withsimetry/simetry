@@ -118,9 +118,9 @@ export function Chats({ path }: { path: string }) {
     (r) => !r.plan && summaries.data && !r.summary?.last_message,
   );
   return (
-    <div className="md:grid md:grid-cols-[minmax(248px,36%)_1fr] h-[calc(100dvh-104px-env(safe-area-inset-bottom))] md:h-[calc(100dvh-80px)]">
+    <div className="md:grid md:grid-cols-[clamp(248px,31%,348px)_minmax(0,1fr)] md:grid-rows-[minmax(0,1fr)] h-[calc(100dvh-89px-env(safe-area-inset-bottom))] md:h-[calc(100dvh-121px)]">
       <div
-        className={`overflow-y-auto md:pr-5 md:border-r border-black/10 h-full ${path ? "max-md:hidden" : ""}`}
+        className={`overflow-y-auto md:pr-5 lg:pr-7 md:border-r border-black/10 h-full ${path ? "max-md:hidden" : ""}`}
       >
         <Bar title={t.navChats} />
         <input
@@ -204,7 +204,9 @@ export function Chats({ path }: { path: string }) {
           </>
         )}
       </div>
-      <div className={`h-full md:pl-5 min-w-0 ${!path ? "max-md:hidden" : ""}`}>
+      <div
+        className={`h-full md:pl-5 lg:pl-7 min-w-0 ${!path ? "max-md:hidden" : ""}`}
+      >
         {path ? (
           active && !error ? (
             <Thread key={active.path} room={active} />
@@ -234,7 +236,9 @@ export function Chats({ path }: { path: string }) {
             </>
           )
         ) : (
-          <Empty title={t.intro} art="love_letter" />
+          <div className="grid h-full place-items-center bg-canvas rounded-3xl">
+            <Empty title={t.intro} art="love_letter" />
+          </div>
         )}
       </div>
     </div>
@@ -358,7 +362,7 @@ function Thread({ room }: { room: Room }) {
         </Sheet>
       )}
       <div
-        className="flex-1 min-h-0 p-3 bg-canvas rounded-3xl overflow-y-auto space-y-2"
+        className="flex-1 min-h-0 p-3 md:p-6 bg-canvas rounded-3xl overflow-y-auto space-y-2"
         ref={scroller}
         onScroll={(e) => {
           const el = e.currentTarget;
@@ -386,7 +390,7 @@ function Thread({ room }: { room: Room }) {
                   </span>
                 )}
                 <div
-                  className={`max-w-[82%] rounded-2xl px-4 py-2.5 whitespace-pre-wrap break-words ${mine ? "bg-accent text-white" : "bg-white"}`}
+                  className={`max-w-[82%] md:max-w-[min(78%,32rem)] rounded-2xl px-4 py-2.5 whitespace-pre-wrap [overflow-wrap:anywhere] ${mine ? "bg-accent text-white" : "bg-white"}`}
                 >
                   {m.media_id && (
                     <div className="relative rounded-xl overflow-hidden w-[min(45vw,235px)] aspect-square">

@@ -81,6 +81,8 @@ export function Workspace({ profile, lang, change, logout, update }: Props) {
   const [tab, ...parts] = route.split("/"),
     id = parts[0];
   const t = dictionaries[lang];
+  const contentWidth =
+    tab === "friends" && !id ? "max-w-[1216px]" : "max-w-[984px]";
   function go(path: string) {
     location.hash = path;
   }
@@ -110,70 +112,71 @@ export function Workspace({ profile, lang, change, logout, update }: Props) {
       }}
     >
       <App.Provider value={{ t, me: profile, lang, go, refresh }}>
-        <main className="mx-auto max-w-[1440px] md:grid md:grid-cols-[88px_minmax(0,1fr)] lg:grid-cols-[242px_minmax(0,1fr)] min-h-svh">
-          <nav className="max-md:fixed inset-x-0 bottom-0 z-20 bg-white border-black/10 max-md:border-t md:border-r flex md:flex-col md:gap-2 md:px-3 lg:px-5 md:py-10 md:sticky md:top-0 md:h-dvh max-md:pb-[env(safe-area-inset-bottom)]">
-            <a
-              href="#friends"
-              className="max-md:hidden mb-7 lg:ml-4 text-accent text-[32px] tracking-tight"
-            >
-              <span className="max-lg:hidden">simetry</span>
-              <Image
-                className="lg:hidden mx-auto"
-                src="/icon.png"
-                alt="Simetry"
-                width={40}
-                height={40}
-              />
-            </a>
-            {[UsersRound, Heart, DateMark, MessagesSquare, UserRound].map(
-              (Icon, i) => (
-                <a
-                  key={tabs[i]}
-                  href={`#${tabs[i]}`}
-                  aria-label={names[i]}
-                  aria-current={tab === tabs[i] ? "page" : undefined}
-                  className="flex flex-1 md:flex-none max-md:flex-col items-center justify-center lg:justify-start gap-1 lg:gap-4 py-2 md:p-4 md:rounded-full max-md:min-h-[62px] text-foreground-muted md:text-foreground text-[11px] sm:text-xs md:text-lg hover:bg-canvas aria-[current=page]:text-accent md:aria-[current=page]:bg-accent-soft transition-colors"
-                >
-                  <span className="relative">
-                    {i === 4 && profile.photo_ids?.[0] ? (
-                      <span
-                        className={`relative block size-6 rounded-full overflow-hidden ring-2 ${tab === "profile" ? "ring-accent" : "ring-divider"}`}
-                      >
-                        <Photo
-                          thumbnail
-                          id={profile.photo_ids[0]}
-                          key={profile.photo_ids[0]}
-                          t={t}
-                        />
+        <main className="min-h-svh">
+          <nav className="fixed inset-x-0 bottom-0 z-20 border-black/10 bg-white max-md:border-t max-md:pb-[env(safe-area-inset-bottom)] md:sticky md:top-0 md:border-b">
+            <div className="mx-auto flex items-center max-w-[1320px] md:grid md:grid-cols-[1fr_auto_1fr] md:h-[72px] md:px-7 xl:px-12">
+              <a href="#friends" className="hidden md:block justify-self-start">
+                <Image
+                  src="/logo.svg"
+                  alt="Simetry"
+                  width={112}
+                  height={32}
+                  className="w-24 lg:w-28"
+                />
+              </a>
+              <div className="contents md:flex md:h-full md:gap-1 xl:gap-3">
+                {[UsersRound, Heart, DateMark, MessagesSquare, UserRound].map(
+                  (Icon, i) => (
+                    <a
+                      key={tabs[i]}
+                      href={`#${tabs[i]}`}
+                      aria-label={names[i]}
+                      aria-current={tab === tabs[i] ? "page" : undefined}
+                      title={names[i]}
+                      className="relative flex flex-1 md:flex-none max-lg:flex-col items-center justify-center gap-1 lg:gap-3 py-2 md:px-3 lg:px-5 max-md:min-h-[64px] text-foreground-muted text-[11px] sm:text-xs lg:text-base hover:text-foreground aria-[current=page]:text-accent transition-colors md:after:absolute md:after:bottom-0 md:after:inset-x-3 md:after:h-[3px] md:after:rounded-t-full aria-[current=page]:after:bg-accent"
+                    >
+                      <span className="relative">
+                        {i === 4 && profile.photo_ids?.[0] ? (
+                          <span
+                            className={`relative block size-6 rounded-full overflow-hidden ring-2 ${tab === "profile" ? "ring-accent" : "ring-divider"}`}
+                          >
+                            <Photo
+                              thumbnail
+                              id={profile.photo_ids[0]}
+                              key={profile.photo_ids[0]}
+                              t={t}
+                            />
+                          </span>
+                        ) : (
+                          <Icon
+                            size={24}
+                            strokeWidth={tab === tabs[i] ? 2 : 1.5}
+                            fill={
+                              tab === tabs[i] && (i === 1 || i === 2)
+                                ? "currentColor"
+                                : "none"
+                            }
+                          />
+                        )}
+                        {i === 1 && <LikeCount />}
                       </span>
-                    ) : (
-                      <Icon
-                        size={24}
-                        strokeWidth={tab === tabs[i] ? 2 : 1.5}
-                        fill={
-                          tab === tabs[i] && (i === 1 || i === 2)
-                            ? "currentColor"
-                            : "none"
-                        }
-                      />
-                    )}
-                    {i === 1 && <LikeCount />}
-                  </span>
-                  <span className="md:max-lg:sr-only">{names[i]}</span>
-                </a>
-              ),
-            )}
-            <a
-              href="#profile/settings"
-              className="hidden md:flex items-center justify-center lg:justify-start mt-auto gap-3 py-3 px-4 hover:bg-canvas rounded-full"
-              title={t.settings}
-            >
-              <Settings />
-              <span className="max-lg:sr-only">{t.settings}</span>
-            </a>
+                      <span>{names[i]}</span>
+                    </a>
+                  ),
+                )}
+              </div>
+              <a
+                href="#profile/settings"
+                className="hidden md:grid justify-self-end place-items-center size-11 hover:bg-surface-muted rounded-full text-foreground-secondary bg-canvas"
+                title={t.settings}
+              >
+                <Settings />
+                <span className="sr-only">{t.settings}</span>
+              </a>
+            </div>
           </nav>
           <section
-            className={`min-w-0 w-full mx-auto max-md:pb-[calc(90px+env(safe-area-inset-bottom))] md:p-10 ${tab === "chats" ? "p-4" : "max-w-[1120px] p-5 sm:p-6"}`}
+            className={`min-w-0 mx-auto w-full ${tab === "chats" ? "max-w-[1200px] px-4 py-3 md:px-8 md:py-6" : `${contentWidth} px-5 sm:px-8 pt-5 md:pt-8 pb-[calc(90px+env(safe-area-inset-bottom))] md:pb-12`}`}
           >
             {tab === "friends" ? (
               <Plans id={id} />
@@ -257,18 +260,18 @@ function Account({
         </button>
         <button
           type="button"
-          className={tool}
+          className={`${tool} md:hidden`}
           aria-label={t.settings}
           onClick={() => go("profile/settings")}
         >
           <Settings size={21} />
         </button>
       </Bar>
-      <MembershipLink />
+
       {!me.visible && (
         <p className="bg-accent-soft p-4 rounded-2xl mb-4">{t.profileHidden}</p>
       )}
-      <Portrait person={me} />
+      <Portrait person={me} extra={<MembershipLink />} />
     </>
   );
 }

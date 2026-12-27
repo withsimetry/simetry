@@ -34,21 +34,33 @@ export function useApp() {
 }
 export const tool =
   "size-10 shrink-0 rounded-full bg-surface-muted grid place-items-center hover:brightness-95 transition active:scale-95 disabled:opacity-50";
-export const heading = "text-[32px] leading-[1.12] tracking-[-.03em]";
+export const heading =
+  "text-[28px] sm:text-[32px] leading-[1.12] tracking-[-.03em]";
 export const caption = "text-sm text-foreground-muted";
 export function Bar({
+  brand,
   title,
   back,
   children,
 }: {
+  brand?: boolean;
   title: string;
   back?: () => void;
   children?: ReactNode;
 }) {
   const { t } = useApp();
   return (
-    <header className="flex items-center gap-3 mb-6">
+    <header className="flex items-center gap-3 mb-5 md:mb-6">
       <title>{title} · Simetry</title>
+      {brand && (
+        <Image
+          className="md:hidden -mr-1"
+          src="/mark.svg"
+          alt="Simetry"
+          width={26}
+          height={26}
+        />
+      )}
       {back && (
         <button
           type="button"
@@ -59,7 +71,9 @@ export function Bar({
           <ArrowLeft />
         </button>
       )}
-      <h1 className={`${heading} mr-auto`}>{title}</h1>
+      <h1 className={`${heading} mr-auto min-w-0 [overflow-wrap:anywhere]`}>
+        {title}
+      </h1>
       {children}
     </header>
   );
@@ -128,7 +142,7 @@ export function Empty({
   children?: ReactNode;
 }) {
   return (
-    <div className="mx-auto max-w-sm text-center py-14 space-y-3">
+    <div className="mx-auto max-w-sm text-center py-12 md:py-[min(12vh,120px)] space-y-3">
       <Image
         src={`/${art}_still.png`}
         width={116}
@@ -163,9 +177,9 @@ export function Sheet({
       aria-label={title}
       ref={ref}
       onCancel={close}
-      className="backdrop:bg-black/35 rounded-t-3xl md:rounded-3xl w-full max-w-[490px] max-h-[90dvh] mx-auto mt-auto md:my-auto p-6 space-y-5 outline-none overscroll-contain"
+      className="backdrop:bg-black/35 rounded-t-3xl md:rounded-3xl w-full max-w-[490px] max-h-[90dvh] mx-auto mt-auto md:my-auto px-5 md:px-6 pb-6 space-y-5 outline-none overscroll-contain scroll-pt-24"
     >
-      <header className="flex gap-3 items-center justify-between">
+      <header className="sticky top-0 z-10 bg-white pt-5 pb-3 flex gap-3 items-center justify-between">
         <h2 className="text-[26px] tracking-tight leading-tight">{title}</h2>
         <button
           type="button"

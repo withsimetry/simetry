@@ -423,7 +423,7 @@ export function Entry({ initial, signedIn, providers }: Props) {
           logout={logout}
         />
       ) : (
-        <main className="flex flex-col min-h-svh max-w-[1400px] mx-auto md:px-10 lg:px-16">
+        <main className="flex flex-col min-h-svh max-w-[1320px] mx-auto md:px-10 lg:px-12">
           <header className="flex justify-between items-center px-6 py-4 md:px-0 md:py-7">
             {back[step] ? (
               <button
@@ -442,9 +442,22 @@ export function Entry({ initial, signedIn, providers }: Props) {
                 <ArrowLeft size={24} strokeWidth={1.5} />
               </button>
             ) : (
-              <span className="text-accent text-[26px] leading-[1.12] tracking-[-.02em] md:text-[32px]">
-                simetry
-              </span>
+              <Image
+                src="/logo.svg"
+                alt="Simetry"
+                width={112}
+                height={32}
+                className="w-24 md:w-28"
+              />
+            )}
+            {back[step] && !signupStep && (
+              <Image
+                src="/logo.svg"
+                alt="Simetry"
+                width={98}
+                height={28}
+                className="absolute left-1/2 -translate-x-1/2 hidden md:block"
+              />
             )}
             {signupStep && (
               <div
@@ -477,15 +490,19 @@ export function Entry({ initial, signedIn, providers }: Props) {
               )}
             </div>
           </header>
-          <div className="flex flex-1 flex-col md:grid md:grid-cols-2 md:gap-10 lg:gap-20 md:pb-20">
-            <div className={first ? "flex flex-1" : "hidden md:flex"}>
-              <Campuses />
-            </div>
+          <div
+            className={`flex flex-1 flex-col md:pb-10 lg:pb-16 ${step === "setup" ? "" : "md:grid md:grid-cols-2 md:gap-10 lg:gap-20"}`}
+          >
+            {step !== "setup" && (
+              <div className={first ? "flex flex-1" : "hidden md:flex"}>
+                <Campuses />
+              </div>
+            )}
             <section
               className={`flex flex-col w-full mx-auto max-w-[500px] ${first ? "md:justify-center" : "max-md:flex-1"}`}
             >
               <div
-                className={`w-full px-6 md:px-0 lg:px-5 py-6 ${first ? "" : "md:my-auto"}`}
+                className={`w-full px-6 md:px-0 lg:px-5 py-4 ${first ? "" : "md:my-auto"}`}
               >
                 {notice && (
                   <p
@@ -538,7 +555,7 @@ export function Entry({ initial, signedIn, providers }: Props) {
                   >
                     <fieldset disabled={busy} className="min-w-0">
                       <div
-                        className={`flex flex-col gap-2 ${step === "login" || step === "register" ? "max-md:min-h-[calc(100svh-242px)]" : "max-md:min-h-[calc(100svh-172px)]"}`}
+                        className={`flex flex-col gap-2 ${step === "login" || step === "register" ? "" : "max-md:min-h-[calc(100svh-172px)]"}`}
                       >
                         {(step === "register" || otp) && (
                           <Image
