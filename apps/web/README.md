@@ -10,12 +10,11 @@ SIMETRY_API_URL=https://api-stg.simetry.app pnpm --filter @simetry/web dev
 Open http://localhost:3001. Staging writes real data and may send real emails. Use test accounts. Local mock gateways are allowed on loopback only outside Vercel. Use pnpm lint, pnpm typecheck, pnpm check:i18n and pnpm build at the root.
 
 Vercel deploys this package from the monorepo root `apps/web`. Push changes to
-the `staging` branch to create a Preview deployment. The stable staging domain
-is `https://web-stg.simetry.app`; generated Preview URLs remain behind SSO,
-while the stable domain is public so Apple can POST its OAuth callback. The
-`main` branch is reserved for production at `https://web.simetry.app` after
-production configuration and release review are complete. Do not push web
-changes to `main` as part of staging work.
+the `staging` branch to create a Preview deployment, and use `main` for the
+Production deployment. The stable staging domain is
+`https://web-stg.simetry.app`; generated Preview URLs remain behind SSO, while
+the stable domain is public so Apple can POST its OAuth callback. Production
+uses `https://web.simetry.app`.
 
 The staging API URL and OAuth client IDs belong in Vercel's Preview environment.
 Never copy Apple signing material or provider secrets to the browser app. Do
@@ -51,6 +50,22 @@ deployment only. Never copy a mobile signing key or provider secret to web.
   Accounts' `APPLE_CLIENT_IDS` alongside the existing mobile IDs. The Accounts
   service uses that allowlist to verify the web ID token. Check grant exchange
   and revocation with the existing backend signing configuration.
+
+## Production setup
+
+Configure the Vercel Production environment with `SIMETRY_API_URL` set to
+`https://api.simetry.app`, `SIMETRY_WEB_ORIGIN` set to
+`https://web.simetry.app`, and production OAuth client IDs. Provider secrets
+and Apple signing material stay on the backend; the browser app needs only
+public client IDs.
+
+Apple production sign-in requires a Services ID linked to the production App
+ID, `web.simetry.app`, and the HTTPS return URL ending in `/oauth/apple`. Set
+that Services ID as `OAUTH_APPLE_CLIENT_ID` in Vercel Production. The backend
+must allow the same ID in `APPLE_CLIENT_IDS` and set `APPLE_WEB_CLIENT_ID` and
+`OAUTH_WEB_ORIGIN=https://web.simetry.app` in its production configuration.
+Do not enable the web Apple flow until the Services ID and domain ownership
+are verified.
 
 Run `pnpm build` and `pnpm test:social` here for synthetic flows. Separately
 verify cancel, existing-account login, signup, linking and logout on staging
