@@ -2,14 +2,57 @@
   "$schema": "https://turbo.build/schema.json",
   "tasks": {
     "build": {
-      "dependsOn": ["^build"],
-      "outputs": [".next/**", "!.next/cache/**"]
+      "dependsOn": [
+        "^build"
+      ],
+      "outputs": [
+        ".next/**",
+        "!.next/cache/**"
+      ],
+      "env": [
+        "SIMETRY_API_URL",
+        "SIMETRY_WEB_ORIGIN",
+        "SITE_URL",
+        "GOOGLE_SITE_VERIFICATION",
+        "SIMETRY_API_CA",
+        "VERCEL_ENV",
+        "VERCEL_URL",
+        "OAUTH_*"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        ".env*"
+      ]
     },
-    "lint": { "outputs": [] },
-    "typegen": { "outputs": [".next/types/**", "next-env.d.ts"] },
-    "typecheck": { "dependsOn": ["typegen"], "outputs": [] },
-    "check:i18n": { "outputs": [] },
-    "dev": { "cache": false, "persistent": true },
-    "start": { "cache": false, "persistent": true }
+    "lint": {
+      "outputs": [],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/biome.json"
+      ]
+    },
+    "typegen": {
+      "outputs": [
+        ".next/types/**",
+        "next-env.d.ts"
+      ]
+    },
+    "typecheck": {
+      "dependsOn": [
+        "typegen"
+      ],
+      "outputs": []
+    },
+    "check:i18n": {
+      "outputs": []
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "start": {
+      "cache": false,
+      "persistent": true
+    }
   }
 }
