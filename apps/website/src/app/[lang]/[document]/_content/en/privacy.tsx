@@ -10,7 +10,7 @@ import {
   Section,
   Table,
 } from "../../_components/blocks";
-import { lastUpdated, operator } from "../operator";
+import { operator, privacyUpdated } from "../operator";
 import type { DocumentPage } from "../types";
 
 export const privacy: DocumentPage = {
@@ -18,7 +18,7 @@ export const privacy: DocumentPage = {
   description:
     "What Simetry collects, who can see it, how long it is kept and the choices you have.",
   lead: "A dating app holds personal things about you. This notice says what Simetry collects, who can see it, how long we keep it and what you can do about it.",
-  status: `Last updated ${lastUpdated.en}. Simetry has not launched yet; this notice takes effect when the app opens.`,
+  status: `Last updated ${privacyUpdated.en}. Simetry has not launched yet; this notice takes effect when the app opens.`,
   top: (
     <Highlights
       items={[
@@ -31,8 +31,8 @@ export const privacy: DocumentPage = {
           body: "We use it once to check that you are 18 or older, then discard it.",
         },
         {
-          title: "No ads or trackers",
-          body: "The app and this site have no advertising or analytics tools, and we do not sell your information.",
+          title: "No ads or sale of your data",
+          body: "We use activity in the app to personalise suggestions and calculate Prime statistics. Google’s sign-in software also declares analytics use.",
         },
         {
           title: "Some answers are only yours",
@@ -93,7 +93,7 @@ export const privacy: DocumentPage = {
           rows={[
             [
               "Sign-in",
-              "Your email address. If you choose Google, Apple, Microsoft or LinkedIn, the identifier they give us for your account and the email address they share. A record that you accepted the community guidelines.",
+              "Your email address and, if you set a password, a salted hash of it. For Google, Apple, Microsoft or LinkedIn sign-in, we use the provider’s account ID and any shared email address. We may suggest a first name from the name provided. We record your acceptance of the community guidelines.",
             ],
             [
               "Student verification",
@@ -139,7 +139,7 @@ export const privacy: DocumentPage = {
             ],
             [
               "Membership",
-              "For Plus and Prime: the store’s transaction number, the product and when it ends. Apple handles the payment; we do not receive your card details.",
+              "For Plus and Prime, we use App Store transaction and original transaction IDs, product, purchase and expiry dates, and subscription status to verify access. Apple handles payment. We do not receive your card details.",
             ],
             [
               "Technical",
@@ -148,10 +148,21 @@ export const privacy: DocumentPage = {
           ]}
         />
         <P>
-          The app asks only for the photos and videos you pick. It does not ask
-          for your location, contacts, camera or microphone, and it does not
-          send push notifications today. If that changes, we will ask for your
-          permission and update this notice first.
+          The app accesses the photos and videos you select. It does not ask for
+          device location, contacts, camera or microphone permissions.
+        </P>
+        <H3>Notifications on iOS</H3>
+        <P>
+          With your permission, we can send alerts about matches, messages and
+          Friends plans through Apple Push Notification service (APNs). We link
+          the APNs token, a random device ID, a hash of your session token,
+          platform, language and alert settings to your account.
+        </P>
+        <P>
+          Apple receives the device token, a generic alert, the event type and
+          relevant match, plan or message IDs. The alert does not include your
+          name or message text. You can turn off alerts in iOS Settings under
+          Notifications → Simetry.
         </P>
         <P>
           We remove location and device details from photos you upload. For
@@ -221,6 +232,15 @@ export const privacy: DocumentPage = {
           We do not use your information for advertising, and we do not make
           automated decisions about you that have legal or similarly serious
           effects.
+        </P>
+        <H3>Analytics in the app</H3>
+        <P>
+          We use preferences and activity to suggest profiles. For Prime
+          statistics, we count likes, passes and matches linked to accounts. We
+          use your time zone offset to group likes by day over 14 days. We show
+          results for a main photo after at least 20 decisions. We count likes
+          and passes by photo ID without analysing the image itself for these
+          statistics.
         </P>
       </Section>
 
@@ -303,13 +323,13 @@ export const privacy: DocumentPage = {
             ["Photo storage", "A storage provider that stores profile photos."],
             [
               "Email delivery",
-              "An email delivery service that sends your sign-in and verification codes, and news of a university you asked about.",
+              "An email service sends sign-in and verification codes, password reset instructions and updates on universities you asked about.",
             ],
             [
               "Apple",
-              "Sign in with Apple, if you use it, and purchases through the App Store.",
+              "Sign in with Apple, App Store purchases and delivery of optional notifications through APNs.",
             ],
-            ["Google", "Sign in with Google, if you use it."],
+            ["Google", "Google Sign-In and the SDK data uses described below."],
             ["Microsoft", "Sign in with Microsoft, if you use it."],
             ["LinkedIn", "Sign in with LinkedIn, if you use it."],
             [
@@ -322,6 +342,20 @@ export const privacy: DocumentPage = {
             ],
           ]}
         />
+        <H3>Google Sign-In on iOS</H3>
+        <P>
+          If you sign in with Google, Simetry uses your account ID, email and
+          any name provided. We do not request extra access to your phone number
+          or location.
+        </P>
+        <P>
+          Google’s privacy manifest for its sign-in SDK lists name, email, phone
+          number and approximate location for app functionality, device ID and
+          other usage data for analytics, and user ID and other data types for
+          both. Google declares these categories as linked to you and not used
+          for tracking. This list does not tell us which fields Google collects
+          during any particular sign-in.
+        </P>
         <P>
           Apple, Google, Microsoft, LinkedIn and Vercel handle information under
           their own privacy notices. If Simetry is ever merged or sold, we will
@@ -351,6 +385,10 @@ export const privacy: DocumentPage = {
             ["Code request counts", "One day."],
             ["Sign-in sessions", "Seven days, or until you sign out."],
             [
+              "Push registration",
+              "We check your session before sending. Turning off alerts or signing out does not itself erase the registration. It can be replaced or removed when a token becomes invalid, and is removed during account deletion.",
+            ],
+            [
               "Profile, photos and settings",
               "Until you change or remove them, or delete your account.",
             ],
@@ -372,8 +410,14 @@ export const privacy: DocumentPage = {
           Microsoft or LinkedIn, profile, photos, likes, passes, matches, chats,
           the messages you sent in group chats, the plans you host, your join
           requests, university requests (those left on this website with the
-          same addresses too) and purchase records are removed. A one-to-one
-          chat disappears for the other person too. This cannot be undone.
+          same addresses too) and purchase records linked to your account are
+          removed. A one-to-one chat disappears for the other person too. This
+          cannot be undone.
+        </P>
+        <P>
+          We can retain an Apple transaction ID, event timestamp, app and store
+          environment identifiers and revocation status separately, without your
+          Simetry account ID, to process subscription updates in order.
         </P>
         <P>
           So that deleting an account is not a way past a block or a report, we

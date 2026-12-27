@@ -3,7 +3,10 @@ import { shareImage } from "@/data/share-image";
 import { absoluteUrl } from "@/data/site";
 import { alternates, localePath, locales } from "@/i18n/config";
 import { documentNames } from "./[lang]/[document]/_content/names";
-import { lastUpdatedOn } from "./[lang]/[document]/_content/operator";
+import {
+  lastUpdatedOn,
+  privacyUpdatedOn,
+} from "./[lang]/[document]/_content/operator";
 
 // The home page's own pictures, for image search. The washes and blurs
 // behind them are decoration and stay out.
@@ -37,7 +40,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
         ? {
             images: [shareImage.path(locale), ...homeImages].map(absoluteUrl),
           }
-        : { lastModified: lastUpdatedOn }),
+        : {
+            lastModified:
+              path === "/privacy" ? privacyUpdatedOn : lastUpdatedOn,
+          }),
       alternates: {
         languages: Object.fromEntries(
           Object.entries(alternates(locale, path).languages).map(

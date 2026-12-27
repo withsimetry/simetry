@@ -21,3 +21,11 @@ export const lastUpdated = {
   id: "25 Desember 2026",
   ms: "25 Disember 2026",
 };
+
+/** The privacy notice was revised separately from the other documents. */
+export const privacyUpdatedOn = "2026-12-27";
+export const privacyUpdated = {
+  en: "27 December 2026",
+  id: "27 Desember 2026",
+  ms: "27 Disember 2026",
+};
