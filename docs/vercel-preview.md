@@ -26,3 +26,10 @@ specific override is needed.
 - Confirm the existing `simetry` project continues to use the repository root.
 
 The production project is not changed by this setup.
+
+## Migration review branch
+
+The migration lives on `chore/monorepo-migration`. Non-main branch changes
+should create protected Preview deployments in `simetry-website-preview`.
+Review previews at their Vercel deployment URL. The existing `simetry` project
+still serves production from the repository root until the cutover is reviewed.
