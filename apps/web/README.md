@@ -11,13 +11,13 @@ Open http://localhost:3001. Staging writes real data and may send real emails. U
 
 Vercel deploys this package from the monorepo root `apps/web`. Push changes to
 the `staging` branch to create a Preview deployment. The stable staging domain
-is `https://web-stg.simetry.app`. Vercel Authentication currently protects
-both the Preview URL and this branch-specific domain, so Apple's public
-`form_post` callback cannot complete yet. The
-`main` branch is reserved for production at `https://web.simetry.app` after
-production configuration and release review are complete. Vercel currently
-skips builds from `main` until production is explicitly opened. Do not push web
-changes to `main` as part of staging work.
+is `https://web-stg.simetry.app`. Vercel Authentication currently protects all
+deployments in the project, including this domain, until a public staging
+environment is available. Apple's public `form_post` callback cannot complete
+while SSO is enabled. The `main` branch is reserved for production at
+`https://web.simetry.app` after production configuration and release review are
+complete. Vercel currently skips builds from `main` until production is
+explicitly opened. Do not push web changes to `main` as part of staging work.
 
 The staging API URL and OAuth client IDs belong in Vercel's Preview environment.
 Never copy Apple signing material or provider secrets to the browser app. Do
