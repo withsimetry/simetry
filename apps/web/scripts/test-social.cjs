@@ -11,7 +11,7 @@ let tier = "prime",
   incognito = false,
   video = false,
   expiry = "2099-01-01T00:00:00Z";
-let applePayload;
+let applePayload, linkedinPayload;
 const videoSample = "scripts/fixtures/blue.mp4";
 const sample = "public/plans/plan_hangout_1.jpg";
 const me = {
@@ -96,6 +96,7 @@ const server = http
         ["apple", "linkedin", "google", "microsoft"].includes(body.provider),
       );
       if (body.provider === "apple") applePayload = body;
+      if (body.provider === "linkedin") linkedinPayload = body;
       out = { signup_grant: "mock-private-grant", suggested_name: "Test only" };
     } else if (path === "auth/password/session")
       out = { session_token: "test" };
@@ -339,7 +340,7 @@ sockets.on("connection", (socket, req) => {
           const start = await p.request.get(`${path}?start=1`, {
             maxRedirects,
           });
-          if (provider === "apple")
+          if (provider === "apple" || provider === "linkedin")
             transactionCookie =
               start.headers()["set-cookie"]?.split(";", 1)[0] ?? "";
           return Object.fromEntries(
@@ -418,12 +419,30 @@ sockets.on("connection", (socket, req) => {
               );
         if (provider === "linkedin") {
           assert(state.startsWith("web."));
+          const transaction = JSON.parse(
+            decodeURIComponent(
+              transactionCookie.slice(transactionCookie.indexOf("=") + 1),
+            ),
+          );
+          assert.equal(transaction.state, state);
+          assert.equal(
+            state.slice("web.".length),
+            require("node:crypto")
+              .createHash("sha256")
+              .update(transaction.verifier)
+              .digest("base64url"),
+          );
           const callback = await p.context().newPage();
           await callback.route(`${origin}/?oauth=done`, (r) =>
             r.fulfill({ body: "done" }),
           );
           await callback.goto(`${path}#ticket=mock&state=${state}`);
           await callback.waitForURL(`${origin}/?oauth=done`, { timeout: 5000 });
+          assert.equal(linkedinPayload.provider, "linkedin");
+          assert.equal(
+            linkedinPayload.id_token,
+            `mock.${transaction.verifier}`,
+          );
           await callback.close();
         } else if (provider === "microsoft") {
           assert.equal(code_challenge_method, "S256");
