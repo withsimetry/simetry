@@ -10,7 +10,7 @@ import {
   Section,
   Table,
 } from "../../_components/blocks";
-import { lastUpdated, operator } from "../operator";
+import { operator, privacyUpdated } from "../operator";
 import type { DocumentPage } from "../types";
 
 export const privacy: DocumentPage = {
@@ -20,7 +20,7 @@ export const privacy: DocumentPage = {
   lead: "Aplikasi kencan menyimpan hal-hal pribadi tentangmu. Pemberitahuan ini menjelaskan apa yang dikumpulkan Simetry, siapa yang bisa melihatnya, berapa lama kami menyimpannya, dan apa yang bisa kamu lakukan.",
   status: (
     <>
-      Terakhir diperbarui {lastUpdated.id}. Simetry belum diluncurkan;
+      Terakhir diperbarui {privacyUpdated.id}. Simetry belum diluncurkan;
       pemberitahuan ini berlaku saat app dibuka. Halaman ini terjemahan dari{" "}
       <A href="/en/privacy">versi bahasa Inggris</A>.
     </>
@@ -37,8 +37,8 @@ export const privacy: DocumentPage = {
           body: "Kami memakainya sekali untuk mengecek usiamu 18 tahun atau lebih, lalu membuangnya.",
         },
         {
-          title: "Tanpa iklan atau pelacak",
-          body: "App dan situs ini tidak punya alat iklan atau analitik, dan kami tidak menjual informasimu.",
+          title: "Tanpa iklan atau penjualan data",
+          body: "Kami memakai aktivitas di app untuk menyesuaikan saran profil dan menghitung statistik Prime. Google juga mencantumkan penggunaan data untuk analitik di perangkat lunak loginnya.",
         },
         {
           title: "Sebagian jawaban hanya untukmu",
@@ -100,7 +100,7 @@ export const privacy: DocumentPage = {
           rows={[
             [
               "Masuk",
-              "Alamat emailmu. Kalau kamu memilih Google, Apple, Microsoft, atau LinkedIn, pengenal yang mereka berikan untuk akunmu dan alamat email yang mereka bagikan. Catatan bahwa kamu menyetujui pedoman komunitas.",
+              "Alamat emailmu dan, jika kamu membuat kata sandi, nilai hash kata sandi dengan salt acak. Untuk masuk lewat Google, Apple, Microsoft, atau LinkedIn, kami memakai ID akun dari penyedia dan email yang dibagikan. Kami bisa menyarankan nama depan dari nama yang diberikan. Kami mencatat persetujuanmu atas pedoman komunitas.",
             ],
             [
               "Verifikasi mahasiswa",
@@ -146,7 +146,7 @@ export const privacy: DocumentPage = {
             ],
             [
               "Keanggotaan",
-              "Untuk Plus dan Prime: nomor transaksi toko, produknya, dan kapan berakhir. Apple menangani pembayaran; kami tidak menerima data kartumu.",
+              "Untuk memeriksa akses Plus dan Prime, kami memakai ID transaksi dan ID transaksi awal App Store, produk, tanggal pembelian dan kedaluwarsa, serta status langganan. Apple menangani pembayaran. Kami tidak menerima data kartumu.",
             ],
             [
               "Teknis",
@@ -155,10 +155,21 @@ export const privacy: DocumentPage = {
           ]}
         />
         <P>
-          App hanya meminta foto dan video yang kamu pilih. App tidak meminta
-          lokasi, kontak, kamera, atau mikrofonmu, dan saat ini tidak mengirim
-          notifikasi push. Kalau itu berubah, kami akan meminta izinmu dan
-          memperbarui pemberitahuan ini lebih dulu.
+          App mengakses foto dan video yang kamu pilih. App tidak meminta izin
+          untuk mengakses lokasi perangkat, kontak, kamera, atau mikrofon.
+        </P>
+        <H3>Notifikasi di iOS</H3>
+        <P>
+          Dengan izinmu, kami bisa mengirim notifikasi tentang match, pesan, dan
+          rencana Friends lewat Apple Push Notification service (APNs). Kami
+          mengaitkan token APNs, ID perangkat acak, hash token sesi, platform,
+          bahasa, dan pengaturan notifikasi dengan akunmu.
+        </P>
+        <P>
+          Apple menerima token perangkat, notifikasi umum, jenis peristiwa, dan
+          ID match, rencana, atau pesan yang terkait. Notifikasi tidak memuat
+          namamu atau isi pesan. Kamu bisa mematikannya di Pengaturan iOS
+          melalui Pemberitahuan → Simetry.
         </P>
         <P>
           Kami menghapus detail lokasi dan perangkat dari foto yang kamu unggah.
@@ -229,6 +240,16 @@ export const privacy: DocumentPage = {
         <P>
           Kami tidak memakai informasimu untuk iklan, dan kami tidak membuat
           keputusan otomatis tentangmu yang berdampak hukum atau sama seriusnya.
+        </P>
+        <H3>Analitik di app</H3>
+        <P>
+          Kami memakai preferensi dan aktivitas untuk menyarankan profil. Untuk
+          statistik Prime, kami menghitung like, keputusan melewati profil, dan
+          match yang terkait dengan akun. Kami memakai selisih waktu lokalmu
+          dari UTC untuk mengelompokkan like per hari selama 14 hari. Statistik
+          foto utama muncul setelah sedikitnya 20 keputusan. Kami menghitung
+          like dan keputusan melewati profil berdasarkan ID foto tanpa
+          menganalisis isi gambar untuk statistik ini.
         </P>
       </Section>
 
@@ -311,13 +332,16 @@ export const privacy: DocumentPage = {
             ["Penyimpanan foto", "Penyedia penyimpanan untuk foto profil."],
             [
               "Pengiriman email",
-              "Layanan email yang mengirim kode masuk dan verifikasimu, serta kabar soal kampus yang kamu tanyakan.",
+              "Layanan email mengirim kode masuk dan verifikasi, petunjuk pengaturan ulang kata sandi, serta kabar soal kampus yang kamu tanyakan.",
             ],
             [
               "Apple",
-              "Masuk dengan Apple, kalau kamu memakainya, dan pembelian lewat App Store.",
+              "Masuk dengan Apple, pembelian di App Store, dan pengiriman notifikasi opsional lewat APNs.",
             ],
-            ["Google", "Masuk dengan Google, kalau kamu memakainya."],
+            [
+              "Google",
+              "Google Sign-In dan penggunaan data oleh SDK seperti dijelaskan di bawah.",
+            ],
             ["Microsoft", "Masuk dengan Microsoft, kalau kamu memakainya."],
             ["LinkedIn", "Masuk dengan LinkedIn, kalau kamu memakainya."],
             [
@@ -330,6 +354,21 @@ export const privacy: DocumentPage = {
             ],
           ]}
         />
+        <H3>Google Sign-In di iOS</H3>
+        <P>
+          Jika kamu masuk lewat Google, Simetry memakai ID akun, email, dan nama
+          jika tersedia. Kami tidak meminta akses tambahan ke nomor telepon atau
+          lokasimu.
+        </P>
+        <P>
+          Dalam manifes privasi SDK untuk login, Google mencantumkan nama,
+          email, nomor telepon, dan perkiraan lokasi untuk fungsi app, ID
+          perangkat dan data penggunaan lainnya untuk analitik, serta ID
+          pengguna dan jenis data lainnya untuk keduanya. Google menyatakan
+          kategori ini terkait denganmu dan tidak digunakan untuk pelacakan.
+          Daftar ini tidak menunjukkan data mana yang Google kumpulkan setiap
+          kali kamu masuk.
+        </P>
         <P>
           Apple, Google, Microsoft, LinkedIn, dan Vercel mengelola informasi
           berdasarkan pemberitahuan privasi mereka sendiri. Kalau Simetry suatu
@@ -361,6 +400,10 @@ export const privacy: DocumentPage = {
             ["Hitungan permintaan kode", "Satu hari."],
             ["Sesi masuk", "Tujuh hari, atau sampai kamu keluar."],
             [
+              "Pendaftaran notifikasi",
+              "Kami memeriksa sesi sebelum mengirim notifikasi. Mematikan notifikasi atau keluar dari akun tidak otomatis menghapus pendaftaran. Pendaftaran bisa diganti atau dihapus jika token tidak valid, dan dihapus saat akun dihapus.",
+            ],
+            [
               "Profil, foto, dan pengaturan",
               "Sampai kamu mengubah atau menghapusnya, atau menghapus akunmu.",
             ],
@@ -382,8 +425,14 @@ export const privacy: DocumentPage = {
           LinkedIn, profil, foto, like, lewati, match, chat, pesan yang kamu
           kirim di grup chat, rencana yang kamu adakan, permintaan gabungmu,
           pengajuan kampus (termasuk yang dikirim lewat situs ini dengan alamat
-          yang sama), dan catatan pembelian dihapus. Chat pribadi juga hilang
-          bagi lawan bicaramu. Ini tidak bisa dibatalkan.
+          yang sama), dan catatan pembelian yang terhubung ke akunmu dihapus.
+          Chat pribadi juga hilang bagi lawan bicaramu. Ini tidak bisa
+          dibatalkan.
+        </P>
+        <P>
+          Agar pembaruan langganan diproses sesuai urutan, kami dapat menyimpan
+          ID transaksi Apple, waktu peristiwa, pengenal app dan lingkungan App
+          Store, serta status pencabutan secara terpisah tanpa ID akun Simetry.
         </P>
         <P>
           Supaya menghapus akun tidak menjadi cara lolos dari blokir atau

@@ -10,7 +10,7 @@ import {
   Section,
   Table,
 } from "../../_components/blocks";
-import { lastUpdated, operator } from "../operator";
+import { operator, privacyUpdated } from "../operator";
 import type { DocumentPage } from "../types";
 
 export const privacy: DocumentPage = {
@@ -20,8 +20,8 @@ export const privacy: DocumentPage = {
   lead: "Aplikasi dating menyimpan perkara peribadi tentang anda. Notis ini menerangkan apa yang Simetry kumpulkan, siapa yang boleh melihatnya, berapa lama kami menyimpannya dan apa yang anda boleh buat.",
   status: (
     <>
-      Kemas kini terakhir {lastUpdated.ms}. Simetry belum dilancarkan; notis ini
-      berkuat kuasa apabila app dibuka. Halaman ini ialah terjemahan{" "}
+      Kemas kini terakhir {privacyUpdated.ms}. Simetry belum dilancarkan; notis
+      ini berkuat kuasa apabila app dibuka. Halaman ini ialah terjemahan{" "}
       <A href="/en/privacy">versi bahasa Inggeris</A>.
     </>
   ),
@@ -37,8 +37,8 @@ export const privacy: DocumentPage = {
           body: "Kami menggunakannya sekali untuk menyemak anda berumur 18 tahun ke atas, kemudian membuangnya.",
         },
         {
-          title: "Tiada iklan atau penjejak",
-          body: "App dan laman ini tiada alat pengiklanan atau analitik, dan kami tidak menjual maklumat anda.",
+          title: "Tiada iklan atau penjualan data",
+          body: "Kami menggunakan aktiviti dalam app untuk menyesuaikan cadangan profil dan mengira statistik Prime. Google turut menyatakan penggunaan data untuk analitik dalam perisian log masuknya.",
         },
         {
           title: "Sesetengah jawapan hanya untuk anda",
@@ -100,7 +100,7 @@ export const privacy: DocumentPage = {
           rows={[
             [
               "Log masuk",
-              "Alamat e-mel anda. Jika anda memilih Google, Apple, Microsoft atau LinkedIn, pengecam yang mereka berikan untuk akaun anda dan alamat e-mel yang mereka kongsikan. Rekod bahawa anda menerima garis panduan komuniti.",
+              "Alamat e-mel anda dan, jika anda menetapkan kata laluan, nilai cincangan kata laluan dengan salt rawak. Untuk log masuk melalui Google, Apple, Microsoft atau LinkedIn, kami menggunakan ID akaun daripada penyedia dan alamat e-mel yang dikongsi. Kami boleh mencadangkan nama pertama berdasarkan nama yang diberikan. Kami merekodkan persetujuan anda terhadap garis panduan komuniti.",
             ],
             [
               "Pengesahan pelajar",
@@ -146,7 +146,7 @@ export const privacy: DocumentPage = {
             ],
             [
               "Keahlian",
-              "Untuk Plus dan Prime: nombor transaksi gedung, produk dan bila ia tamat. Apple mengurus pembayaran; kami tidak menerima butiran kad anda.",
+              "Untuk menyemak akses Plus dan Prime, kami menggunakan ID transaksi dan ID transaksi asal App Store, produk, tarikh pembelian dan tamat tempoh serta status langganan. Apple mengurus pembayaran. Kami tidak menerima butiran kad anda.",
             ],
             [
               "Teknikal",
@@ -155,10 +155,23 @@ export const privacy: DocumentPage = {
           ]}
         />
         <P>
-          App hanya meminta gambar dan video yang anda pilih. Ia tidak meminta
-          lokasi, kenalan, kamera atau mikrofon anda, dan buat masa ini tidak
-          menghantar pemberitahuan tolak. Jika itu berubah, kami akan meminta
-          kebenaran anda dan mengemas kini notis ini dahulu.
+          App mengakses gambar dan video yang anda pilih. App tidak meminta
+          kebenaran untuk mengakses lokasi peranti, kenalan, kamera atau
+          mikrofon.
+        </P>
+        <H3>Pemberitahuan pada iOS</H3>
+        <P>
+          Dengan kebenaran anda, kami boleh menghantar pemberitahuan tentang
+          match, mesej dan rancangan Friends melalui Apple Push Notification
+          service (APNs). Kami memautkan token APNs, ID peranti rawak, nilai
+          cincangan token sesi, platform, bahasa dan tetapan pemberitahuan
+          kepada akaun anda.
+        </P>
+        <P>
+          Apple menerima token peranti, pemberitahuan umum, jenis peristiwa dan
+          ID match, rancangan atau mesej yang berkaitan. Pemberitahuan tidak
+          mengandungi nama anda atau teks mesej. Anda boleh mematikannya dalam
+          Tetapan iOS melalui Pemberitahuan → Simetry.
         </P>
         <P>
           Kami membuang butiran lokasi dan peranti daripada gambar yang anda
@@ -231,6 +244,16 @@ export const privacy: DocumentPage = {
           Kami tidak menggunakan maklumat anda untuk pengiklanan, dan kami tidak
           membuat keputusan automatik tentang anda yang mempunyai kesan
           undang-undang atau kesan seserius itu.
+        </P>
+        <H3>Analitik dalam app</H3>
+        <P>
+          Kami menggunakan pilihan dan aktiviti anda untuk mencadangkan profil.
+          Untuk statistik Prime, kami mengira like, langkauan dan match yang
+          dipautkan kepada akaun. Kami menggunakan perbezaan waktu tempatan anda
+          daripada UTC untuk mengumpulkan like mengikut hari selama 14 hari.
+          Statistik gambar utama dipaparkan selepas sekurang-kurangnya 20
+          keputusan. Kami mengira like dan langkauan berdasarkan ID gambar tanpa
+          menganalisis kandungan gambar untuk statistik ini.
         </P>
       </Section>
 
@@ -316,13 +339,16 @@ export const privacy: DocumentPage = {
             ["Storan gambar", "Penyedia storan untuk gambar profil."],
             [
               "Penghantaran e-mel",
-              "Perkhidmatan e-mel yang menghantar kod log masuk dan pengesahan anda, serta berita tentang universiti yang anda tanyakan.",
+              "Perkhidmatan e-mel menghantar kod log masuk dan pengesahan, arahan penetapan semula kata laluan serta berita tentang universiti yang anda tanyakan.",
             ],
             [
               "Apple",
-              "Log masuk dengan Apple, jika anda menggunakannya, dan pembelian melalui App Store.",
+              "Log masuk dengan Apple, pembelian melalui App Store dan penghantaran pemberitahuan pilihan melalui APNs.",
             ],
-            ["Google", "Log masuk dengan Google, jika anda menggunakannya."],
+            [
+              "Google",
+              "Google Sign-In dan penggunaan data oleh SDK seperti yang diterangkan di bawah.",
+            ],
             [
               "Microsoft",
               "Log masuk dengan Microsoft, jika anda menggunakannya.",
@@ -341,6 +367,21 @@ export const privacy: DocumentPage = {
             ],
           ]}
         />
+        <H3>Google Sign-In pada iOS</H3>
+        <P>
+          Jika anda log masuk melalui Google, Simetry menggunakan ID akaun,
+          e-mel dan nama jika diberikan. Kami tidak meminta akses tambahan
+          kepada nombor telefon atau lokasi anda.
+        </P>
+        <P>
+          Dalam manifes privasi SDK log masuknya, Google menyenaraikan nama,
+          e-mel, nombor telefon dan anggaran lokasi untuk fungsi app, ID peranti
+          dan data penggunaan lain untuk analitik, serta ID pengguna dan jenis
+          data lain untuk kedua-duanya. Google menyatakan kategori ini dipautkan
+          kepada anda dan tidak digunakan untuk penjejakan. Senarai ini tidak
+          menunjukkan data yang dikumpulkan oleh Google setiap kali anda log
+          masuk.
+        </P>
         <P>
           Apple, Google, Microsoft, LinkedIn dan Vercel mengendalikan maklumat
           di bawah notis privasi mereka sendiri. Jika Simetry digabungkan atau
@@ -372,6 +413,10 @@ export const privacy: DocumentPage = {
             ["Kiraan permintaan kod", "Satu hari."],
             ["Sesi log masuk", "Tujuh hari, atau sehingga anda log keluar."],
             [
+              "Pendaftaran pemberitahuan",
+              "Kami menyemak sesi anda sebelum menghantar pemberitahuan. Mematikan pemberitahuan atau log keluar tidak memadamkan pendaftaran secara automatik. Pendaftaran boleh diganti atau dipadamkan jika token tidak sah, dan dipadamkan apabila akaun dipadamkan.",
+            ],
+            [
               "Profil, gambar dan tetapan",
               "Sehingga anda menukar atau membuangnya, atau memadam akaun anda.",
             ],
@@ -394,8 +439,14 @@ export const privacy: DocumentPage = {
           sembang, mesej yang anda hantar dalam sembang kumpulan, rancangan yang
           anda anjurkan, permintaan sertai anda, permintaan universiti (termasuk
           yang dihantar melalui laman web ini dengan alamat yang sama) dan rekod
-          pembelian dibuang. Sembang satu lawan satu turut hilang bagi orang
-          itu. Ini tidak boleh dibuat asal.
+          pembelian yang dipautkan kepada akaun anda dibuang. Sembang satu lawan
+          satu turut hilang bagi orang itu. Ini tidak boleh dibuat asal.
+        </P>
+        <P>
+          Untuk memproses kemas kini langganan mengikut urutan, kami boleh
+          menyimpan ID transaksi Apple, masa peristiwa, pengecam app dan
+          persekitaran App Store serta status pembatalan secara berasingan tanpa
+          ID akaun Simetry.
         </P>
         <P>
           Supaya memadam akaun bukan jalan untuk mengelak sekatan atau laporan,

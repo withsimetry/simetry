@@ -141,8 +141,7 @@ export const ms: Dictionary = {
   social: {
     title: "Ada persamaan sebelum date pertama",
     body: "Minat yang sama, isu yang anda berdua ambil berat, atau mahukan perkara yang sama. Profil Date menunjukkan persamaan anda, jadi mudah untuk bertegur sapa.",
-    photoAlt:
-      "Dua pelajar duduk di lantai, tersenyum melihat komputer riba.",
+    photoAlt: "Dua pelajar duduk di lantai, tersenyum melihat komputer riba.",
     summary:
       "Simetry menunjukkan persamaan yang sudah anda ada. Contohnya, anda dan Riley sama-sama suka berlari, kopi dan membaca.",
     inCommon: "{count} persamaan",

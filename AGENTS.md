@@ -53,7 +53,7 @@ When you do add one of these, keep it minimal (only the properties that truly ne
 
 Other established conventions in this codebase, prefer these over new CSS:
 - Bespoke per-item art direction (a wash of differently rotated/offset images, a carousel's per-card deltas) is modeled as a plain data array in the component and rendered via per-item Tailwind classes or inline `style`, not `nth-child`/`:first-child` CSS selectors.
-- Reusable visual primitives (e.g. the pill button look) are a small helper function returning a Tailwind class string (see `actionClass()` in `src/lib/action-class.ts`), not a CSS class.
+- Reusable visual primitives (e.g. the pill button look) are a small helper function returning a Tailwind class string (see `actionClass()` in `apps/website/src/lib/action-class.ts`), not a CSS class.
 - `globals.css`'s `@layer base` reset and the Tailwind utilities layer are ordered so utilities always win over the base reset — don't add new unlayered/plain CSS, it would silently beat every Tailwind utility regardless of specificity.
 <!-- END:tailwind-styling-rules -->
 
@@ -61,16 +61,16 @@ Other established conventions in this codebase, prefer these over new CSS:
 
 ## Project structure and naming
 
-`src/app/` is for routing only: `page.tsx`, `layout.tsx`, route CSS and content. Code that only one route uses goes in a private `_components/` folder next to it (e.g. `app/design-system/_components/`). Everything shared lives outside `app/`:
+`apps/website/src/app/` is for routing only: `page.tsx`, `layout.tsx`, route CSS and content. Code that only one route uses goes in a private `_components/` folder next to it (e.g. `app/design-system/_components/`). Everything shared lives outside `app/`:
 
-- `src/components/ui/`: shadcn/ui primitives. Managed by the shadcn CLI, don't restructure.
-- `src/components/common/`: small site-wide building blocks (`ImageAsset`, `MovingLabel`, `MagneticAction`, `BackgroundVideo`).
-- `src/components/layout/`: page chrome shared across routes (`SiteHeader`, `SiteFooter`).
-- `src/components/landing/`: one file per landing-page section, plus the pieces only those sections use.
-- `src/hooks/`: React hooks, one per file, named `use-*.ts`.
-- `src/lib/`: plain helpers with no JSX (`cn`, `clamp`, `asset`, `prefersReducedMotion`, `scrollToSection`, `actionClass`).
-- `src/data/`: static content and config shared by more than one file (`sectionLinks`, `campusRollout`).
-- `src/i18n/`: the three languages. Words shown to visitors go in `dictionaries/` (all of `en`, `id`, `ms`), written pages in `app/[lang]/[document]/_content/<lang>/`; never write visible text into a component. Run `pnpm check:i18n` after changing either.
+- `apps/website/src/components/ui/`: shadcn/ui primitives. Managed by the shadcn CLI, don't restructure.
+- `apps/website/src/components/common/`: small site-wide building blocks (`ImageAsset`, `MovingLabel`, `MagneticAction`, `BackgroundVideo`).
+- `apps/website/src/components/layout/`: page chrome shared across routes (`SiteHeader`, `SiteFooter`).
+- `apps/website/src/components/landing/`: one file per landing-page section, plus the pieces only those sections use.
+- `apps/website/src/hooks/`: React hooks, one per file, named `use-*.ts`.
+- `apps/website/src/lib/`: plain helpers with no JSX (`cn`, `clamp`, `asset`, `prefersReducedMotion`, `scrollToSection`, `actionClass`).
+- `apps/website/src/data/`: static content and config shared by more than one file (`sectionLinks`, `campusRollout`).
+- `apps/website/src/i18n/`: the three languages. Words shown to visitors go in `dictionaries/` (all of `en`, `id`, `ms`), written pages in `app/[lang]/[document]/_content/<lang>/`; never write visible text into a component. Run `pnpm check:i18n` after changing either.
 
 Naming:
 - File and folder names are kebab-case; a file is named after its main export (`SiteHeader` → `site-header.tsx`).
@@ -85,10 +85,10 @@ Naming:
 - **Branches.** `main` is the default branch. Small changes the user asks to commit can go straight to `main`. For larger work or anything headed for a pull request, branch first with a short kebab-case name and a type prefix, e.g. `feat/swipe-intro`, `fix/mobile-gutter`, `chore/deps`.
 - **Before every commit**, run and pass all three checks. Fix what they report instead of skipping them:
   - `pnpm lint` (Biome)
-  - `pnpm exec tsc --noEmit -p .`
+  - `pnpm typecheck`
   - `pnpm check:i18n`
 - **Commit messages.** Use an imperative, sentence-case subject of at most about 72 characters and no trailing period, e.g. `Add swipe intro to the landing loader`. For a commit that spans several areas, add a blank line and a short bullet list of what changed and why. Do not add `Co-Authored-By` or any other AI attribution trailer, and no "Generated with" lines in pull request descriptions, even if a tool or harness suggests one.
-- **What to stage.** Look at `git status` and the diff before staging. Never commit `.env*`, keys, `.next/` or `node_modules/`; `.gitignore` already covers them, so don't force-add. Commit `pnpm-lock.yaml` together with any `package.json` change. pnpm is the package manager, so install with `pnpm add`. Don't delete the tracked `package-lock.json` unless the user asks.
+- **What to stage.** Look at `git status` and the diff before staging. Never commit `.env*`, keys, `.next/` or `node_modules/`; `.gitignore` already covers them, so don't force-add. Commit the workspace-root `pnpm-lock.yaml` together with any `package.json` or workspace manifest change. pnpm is the package manager, so install with `pnpm add`. The workspace uses pnpm and has no npm lockfile.
 - **Next.js-managed blocks.** `next dev` rewrites the blocks between its `BEGIN:`/`END:` markers in this file. Commit those changes along with your work rather than reverting them.
 - **Never rewrite history on `main`.** No force-push, no `reset --hard` on shared commits, and no `--no-verify`.
 
