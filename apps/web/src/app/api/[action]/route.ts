@@ -25,6 +25,7 @@ const routes = {
   link: "account/sign-in-methods/link",
   account: "account",
   logout: "auth/session",
+  deleteAccount: "account",
   accept: "account/guidelines",
   campusSend: "account/campus/verification",
   campus: "account/campus",
@@ -104,7 +105,7 @@ export async function POST(req: NextRequest, ctx: Context) {
   }
   const method = ["photo", "profile", "account", "faculties"].includes(action)
     ? "GET"
-    : action === "remove" || action === "logout"
+    : ["remove", "logout", "deleteAccount"].includes(action)
       ? "DELETE"
       : action === "draft"
         ? "PUT"
@@ -127,6 +128,7 @@ export async function POST(req: NextRequest, ctx: Context) {
       });
     const out = await result.json().catch(() => ({}));
     if (!result.ok) return json({ error: out.error }, result.status);
+    if (action === "deleteAccount") await save("session_token", "");
     if (
       action === "password" ||
       action === "signup" ||

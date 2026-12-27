@@ -3,6 +3,10 @@ import { cookie, gateway, sameOrigin, save } from "@/lib/gateway";
 
 // No arbitrary upstream URLs or headers. IDs occupy one path segment.
 const allowed = [
+  "GET account/emails",
+  "GET account/sign-in-methods",
+  "PUT profile/photo-order",
+  "POST plans/:id/share",
   "GET billing/entitlements",
   "GET discovery/privacy",
   "PUT discovery/privacy",

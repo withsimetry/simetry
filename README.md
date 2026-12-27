@@ -5,7 +5,7 @@ A pnpm and Turborepo workspace for Simetry web projects.
 ## Apps
 
 - apps/website is the existing marketing website.
-- apps/web is reserved for the future Simetry web application.
+- apps/web is the Simetry web application: Friends, Liked You, Date, Chats and Profile in the browser.
 
 ## Requirements
 

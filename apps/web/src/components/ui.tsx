@@ -1,22 +1,13 @@
-import {
-  ArrowRight,
-  Check,
-  ChevronDown,
-  Eye,
-  EyeOff,
-  Globe2,
-  LoaderCircle,
-} from "lucide-react";
-
 import { type ComponentProps, type ReactNode, useState } from "react";
 import type { Language, Words } from "@/lib/client";
+import { Check, ChevronDown, Eye, EyeOff, Globe, Loader, Next } from "./icons";
 
 export const field =
-  "w-full min-w-0 rounded-2xl border border-transparent bg-surface-muted px-4 h-12 text-base transition focus:border-accent focus:outline-1 focus:outline-accent placeholder:text-foreground-muted disabled:opacity-60";
+  "w-full min-w-0 rounded-2xl border border-divider bg-surface px-4 h-12 text-base transition-colors hover:border-foreground-muted/60 focus:border-accent focus:outline-1 focus:outline-offset-0 focus:outline-accent aria-invalid:border-destructive placeholder:text-foreground-muted disabled:bg-surface-muted disabled:text-foreground-muted";
 export const prominent =
-  "w-full min-w-0 rounded-full bg-white border border-black/12 px-5 h-[60px] text-lg tracking-[-.015em] placeholder:text-foreground-muted focus:outline-1 focus:outline-accent focus:border-accent";
+  "w-full min-w-0 rounded-2xl bg-surface border border-divider px-5 h-14 text-lg tracking-[-.015em] transition-colors hover:border-foreground-muted/60 placeholder:text-foreground-muted focus:outline-1 focus:outline-offset-0 focus:outline-accent focus:border-accent";
 export const link =
-  "text-accent hover:underline underline-offset-4 disabled:text-foreground-muted text-[15px]";
+  "inline-flex min-h-6 items-center text-accent hover:underline underline-offset-4 disabled:text-foreground-muted disabled:no-underline text-[15px]";
 export const subtle =
   "text-foreground-muted text-lg leading-[1.5] tracking-[-.015em]";
 export function Title({
@@ -39,33 +30,48 @@ export function Title({
     </header>
   );
 }
+const looks = {
+  primary: "bg-accent text-white enabled:hover:bg-[#1c3be0]",
+  secondary:
+    "bg-surface text-foreground border border-divider enabled:hover:bg-canvas",
+  charcoal: "bg-foreground text-white enabled:hover:bg-[#2b3140]",
+  danger: "bg-[#fdecea] text-destructive enabled:hover:bg-[#fbdcd8]",
+};
+/** Also for links that act as buttons. Unavailable is grey, never a pale blue. */
+export const pill = (look: keyof typeof looks = "primary", small = false) =>
+  `inline-flex items-center justify-center gap-2 rounded-full font-medium text-center transition active:scale-[.98] disabled:active:scale-100 disabled:border-transparent disabled:bg-surface-muted disabled:text-foreground-muted ${small ? "min-h-10 px-4 text-[15px]" : "min-h-[52px] px-6 text-base"} ${looks[look]}`;
 export function Button({
   busy,
   secondary,
   charcoal,
+  danger,
+  small,
+  className,
   children,
   ...props
 }: ComponentProps<"button"> & {
   busy?: boolean;
   secondary?: boolean;
   charcoal?: boolean;
+  danger?: boolean;
+  small?: boolean;
 }) {
+  const look = danger
+    ? "danger"
+    : secondary
+      ? "secondary"
+      : charcoal
+        ? "charcoal"
+        : "primary";
   return (
     <button
-      type="submit"
+      type={props.onClick ? "button" : "submit"}
       {...props}
       disabled={busy || props.disabled}
       aria-busy={busy}
-      className={
-        "flex items-center justify-center gap-2 w-full min-h-[52px] rounded-full px-6 text-base font-medium transition enabled:active:scale-[.98] disabled:opacity-50 " +
-        (secondary
-          ? "bg-white border border-black/12 hover:bg-canvas"
-          : charcoal
-            ? "bg-foreground hover:brightness-125 text-white"
-            : "bg-accent hover:brightness-95 text-white")
-      }
+      className={`${pill(look, small)} ${className ?? (small ? "" : "w-full")}`}
     >
-      {busy && <LoaderCircle size={20} className="motion-safe:animate-spin" />}
+      {busy && <Loader size={20} className="motion-safe:animate-spin" />}
       {children}
     </button>
   );
@@ -144,10 +150,10 @@ export function Chip({
       disabled={disabled}
       onClick={onClick}
       className={
-        "inline-flex items-center gap-1.5 rounded-full px-4 h-10 border text-[15px] transition disabled:opacity-50 " +
+        "inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full px-4 h-10 border text-[15px] transition disabled:bg-surface-muted disabled:border-transparent disabled:text-foreground-muted " +
         (selected
           ? "bg-accent-soft text-accent-deep border-accent"
-          : "bg-surface-muted border-transparent hover:brightness-95")
+          : "bg-surface border-divider enabled:hover:bg-canvas")
       }
     >
       {selected && <Check size={15} />}
@@ -166,7 +172,7 @@ export function Locale({
 }) {
   return (
     <label className="relative flex items-center gap-2 text-sm rounded-full px-3 h-10 bg-canvas hover:bg-surface-muted focus-within:ring-2 ring-accent">
-      <Globe2 size={17} strokeWidth={1.5} />
+      <Globe size={18} />
       {{ en: "English", id: "Indonesia", ms: "Melayu" }[lang]}
       <ChevronDown size={15} />
       <select
@@ -198,12 +204,12 @@ export function NextButton({
       title={label}
       aria-busy={busy}
       disabled={disabled || busy}
-      className="size-[60px] ml-auto bg-accent text-white rounded-full grid place-items-center transition enabled:hover:brightness-95 enabled:active:scale-95 disabled:opacity-40"
+      className="size-14 ml-auto bg-accent text-white rounded-full grid place-items-center transition enabled:hover:bg-[#1c3be0] enabled:active:scale-95 disabled:bg-surface-muted disabled:text-foreground-muted"
     >
       {busy ? (
-        <LoaderCircle className="motion-safe:animate-spin" />
+        <Loader size={26} className="motion-safe:animate-spin" />
       ) : (
-        <ArrowRight size={32} strokeWidth={1.5} />
+        <Next size={28} />
       )}
     </button>
   );
@@ -227,7 +233,7 @@ export function OptionRow({
       disabled={disabled}
       aria-pressed={selected}
       onClick={onClick}
-      className="min-h-16 w-full px-5 py-2 flex items-center text-left gap-4 rounded-[20px] border-[1.5px] border-black/12 transition enabled:active:scale-[.98] enabled:hover:border-accent/50 aria-pressed:bg-accent-soft aria-pressed:border-accent disabled:opacity-50"
+      className="min-h-16 w-full px-5 py-2 flex items-center text-left gap-4 rounded-[20px] border border-divider bg-surface transition enabled:active:scale-[.98] enabled:hover:border-accent/50 aria-pressed:bg-accent-soft aria-pressed:border-accent disabled:bg-surface-muted disabled:border-transparent disabled:text-foreground-muted"
     >
       {emoji && (
         <span className="text-[26px]" aria-hidden="true">

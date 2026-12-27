@@ -72,6 +72,15 @@ Other established conventions in this codebase, prefer these over new CSS:
 - `apps/website/src/data/`: static content and config shared by more than one file (`sectionLinks`, `campusRollout`).
 - `apps/website/src/i18n/`: the three languages. Words shown to visitors go in `dictionaries/` (all of `en`, `id`, `ms`), written pages in `app/[lang]/[document]/_content/<lang>/`; never write visible text into a component. Run `pnpm check:i18n` after changing either.
 
+`apps/web/src/` is the web application:
+
+- `app/(app)/`: one address per screen. A page may read its first data on the server (`lib/first.ts`), only when it is opened from its address.
+- `components/app/`: the shell and the shared parts (`kit.tsx`: page, sheet, empty, failed, waiting). Use these before making a new one.
+- `components/{chats,people,plans,profile}/`: the screens of each feature.
+- `lib/`: no JSX. Texts live in `en.json`, `id.json` and `ms.json`; only the server imports `words.ts`, so the browser gets one language.
+- The gateway allows 180 requests a minute per account. Read through SWR with the settings in `components/app/data.ts`, and never load a list's details for rows that are not on screen.
+- `pnpm --dir apps/web test:social` runs the main flow against a mock after a build.
+
 Naming:
 - File and folder names are kebab-case; a file is named after its main export (`SiteHeader` → `site-header.tsx`).
 - Components are PascalCase named exports; only Next special files (`page`, `layout`) use `export default`. Landing sections end in `Section` (`StepsSection`).

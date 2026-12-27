@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { cookies } from "next/headers";
+import { BrokenWords } from "@/components/broken";
+import { language } from "@/lib/member";
+import { words } from "@/lib/words";
 import "./globals.css";
 export const metadata: Metadata = {
   title: "Simetry",
@@ -10,11 +12,26 @@ export default async function Layout({
 }: {
   children: React.ReactNode;
 }) {
-  const lang = (await cookies()).get("language")?.value;
+  const lang = await language();
+  const t = words[lang];
   return (
-    <html lang={lang === "id" || lang === "ms" ? lang : "en"}>
+    <html lang={lang}>
       <body className="bg-white text-foreground font-sans antialiased">
-        {children}
+        <BrokenWords
+          value={{
+            crashTitle: t.crashTitle,
+            crashBody: t.crashBody,
+            loadFailedTitle: t.loadFailedTitle,
+            waitNotice: t.waitNotice,
+            serverError: t.serverError,
+            notFoundTitle: t.notFoundTitle,
+            notFoundBody: t.notFoundBody,
+            goHome: t.goHome,
+            tryAgain: t.tryAgain,
+          }}
+        >
+          {children}
+        </BrokenWords>
       </body>
     </html>
   );

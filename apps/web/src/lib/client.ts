@@ -1,9 +1,22 @@
-import en from "./en.json";
-import id from "./id.json";
-import ms from "./ms.json";
-export const dictionaries = { en, id, ms };
+import type en from "./en.json";
+
 export type Words = typeof en;
-export type Language = keyof typeof dictionaries;
+export type Language = "en" | "id" | "ms";
+/** Another language, read when someone picks it. */
+export const wordsOf = async (lang: Language): Promise<Words> =>
+  (
+    await {
+      en: () => import("./en.json"),
+      id: () => import("./id.json"),
+      ms: () => import("./ms.json"),
+    }[lang]()
+  ).default;
+/** Remembered for the server, which sends every page in it. */
+export function keepLanguage(lang: Language) {
+  // biome-ignore lint/suspicious/noDocumentCookie: Public locale preference for server rendering.
+  document.cookie = `language=${lang}; Max-Age=31536000; Path=/; SameSite=Lax`;
+  document.documentElement.lang = lang;
+}
 export const site = (lang: Language) =>
   `https://www.simetry.app${lang === "en" ? "" : `/${lang}`}`;
 
@@ -54,7 +67,7 @@ export class ApiError extends Error {
   messageFor(t: Words) {
     if (this.status === 429) return t.errorRateLimited;
     if (this.reason === "content_rejected") return t.errorContentRejected;
-    if (this.status >= 500) return t.errorNetwork;
+    if (this.status >= 500) return t.serverError;
     if (this.reason === "expired") return t.passwordGrantExpired;
     if (this.action === "login" && this.status === 401)
       return t.passwordIncorrect;

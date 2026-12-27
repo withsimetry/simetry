@@ -1,15 +1,24 @@
-import { ArrowLeft, Plus, X } from "lucide-react";
-import Image from "next/image";
 import { type FormEvent, useEffect, useEffectEvent, useState } from "react";
+import {
+  genders,
+  goals,
+  habits,
+  interests,
+  politics,
+  religion,
+  smoking,
+} from "@/lib/choices";
 import {
   ApiError,
   api,
   complete,
   type Details,
   type Profile,
-  request,
   type Words,
 } from "@/lib/client";
+import { prepare } from "@/lib/image";
+import { Back, Close, Plus } from "./icons";
+import { Photo } from "./photo";
 import {
   Button,
   Chip,
@@ -32,113 +41,12 @@ const marks: Record<string, string> = {
   new_friends: "🤝",
   unsure: "🤷",
 };
-export const genders = ["woman", "man", "nonbinary"];
-export const goals = [
-  "life_partner",
-  "long_term",
-  "casual",
-  "new_friends",
-  "unsure",
-];
-export const interests =
-  "aromatherapy astrology deep_chats journaling mindfulness nutrition badminton basketball bouldering bowling gym running baking board_games chess cooking programming reading video_games cats coffee action anime comedy crime documentary".split(
-    " ",
-  );
-const habits = ["frequently", "socially", "rarely", "never"];
-const smoking = ["smoker", "sometimes_smoke", "non_smoker"];
-const religion =
-  "islam protestant catholic hindu buddhist confucian another_belief no_religion private_answer".split(
-    " ",
-  );
-const politics =
-  "progressive moderate conservative other_views no_affiliation private_answer".split(
-    " ",
-  );
 type Props = {
   t: Words;
   pendingName: string;
   display: (profile: Profile) => void;
   expired: () => void;
 };
-export async function prepare(file: File) {
-  if (
-    !["image/jpeg", "image/png"].includes(file.type) ||
-    file.size > 20 * 1024 * 1024
-  )
-    throw new ApiError("upload", 413);
-  const bitmap = await createImageBitmap(file);
-  const scale = Math.min(1, 1440 / Math.max(bitmap.width, bitmap.height));
-  const canvas = document.createElement("canvas");
-  canvas.width = Math.max(1, Math.round(bitmap.width * scale));
-  canvas.height = Math.max(1, Math.round(bitmap.height * scale));
-  const ctx = canvas.getContext("2d");
-  if (!ctx) throw Error();
-  ctx.fillStyle = "#fff";
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-  bitmap.close();
-  const result = await new Promise<Blob | null>((resolve) =>
-    canvas.toBlob(resolve, "image/jpeg", 0.88),
-  );
-  if (!result || result.size > 2097152) throw new ApiError("upload", 413);
-  return result;
-}
-export function Photo({
-  id,
-  t,
-  thumbnail = false,
-}: {
-  id: string;
-  t: Words;
-  thumbnail?: boolean;
-}) {
-  const [src, set] = useState("");
-  const [retry, count] = useState(0);
-  const [failed, fail] = useState(false);
-  useEffect(() => {
-    if (retry) set("");
-    let url = "",
-      active = true;
-    request("photo", { id })
-      .then((r) => r.blob())
-      .then((blob) => {
-        if (active) {
-          url = URL.createObjectURL(blob);
-          set(url);
-        }
-      })
-      .catch(() => fail(true));
-    return () => {
-      active = false;
-      if (url) URL.revokeObjectURL(url);
-    };
-  }, [id, retry]);
-  if (failed && thumbnail) return <span>…</span>;
-  if (failed)
-    return (
-      <button
-        type="button"
-        className={link}
-        onClick={() => {
-          fail(false);
-          count(retry + 1);
-        }}
-      >
-        {t.tryAgain}
-      </button>
-    );
-  return src ? (
-    <Image
-      unoptimized
-      src={src}
-      alt={thumbnail ? "" : t.slide}
-      fill
-      className="object-cover"
-    />
-  ) : (
-    <span className="animate-pulse">{t.busy}</span>
-  );
-}
 export function Setup({ t, pendingName, display, expired }: Props) {
   const [profile, set] = useState<Profile>({});
   const [faculties, options] = useState<{ id: string; name: string }[]>([]);
@@ -387,7 +295,7 @@ export function Setup({ t, pendingName, display, expired }: Props) {
                   fail("");
                 }}
               >
-                <ArrowLeft size={21} strokeWidth={1.5} />
+                <Back />
               </button>
             )}
             <progress
@@ -541,14 +449,14 @@ export function Setup({ t, pendingName, display, expired }: Props) {
                       key={id}
                       className="relative overflow-hidden rounded-2xl aspect-[4/5] bg-canvas grid place-items-center"
                     >
-                      <Photo t={t} id={id} />
+                      <Photo id={id} eager />
                       <button
                         type="button"
                         aria-label={t.remove}
                         className="absolute top-2 right-2 p-1 bg-white rounded-full"
                         onClick={() => photo(id)}
                       >
-                        <X size={18} />
+                        <Close size={18} />
                       </button>
                     </div>
                   ))}
@@ -574,7 +482,7 @@ export function Setup({ t, pendingName, display, expired }: Props) {
             )}
           </div>
           {error && (
-            <p role="alert" className="text-red-800">
+            <p role="alert" className="text-destructive">
               {error}
             </p>
           )}

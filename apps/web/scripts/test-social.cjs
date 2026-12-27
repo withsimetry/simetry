@@ -219,6 +219,7 @@ const server = http
           { room_id: "room", unread: true, last_message: seed[0] },
         ],
       };
+    else if (path === "faculties") out = { faculties: [] };
     else if (path === "reports") reported = true;
     else if (path === "blocks") blocked = true;
     else {
@@ -288,8 +289,18 @@ sockets.on("connection", (socket, req) => {
     });
     const button = (name) =>
       p.getByRole("button", { name, exact: true }).first().click();
+    // The menu's name may carry a count: "Chats, 1".
     const tab = (name) =>
+      p
+        .getByRole("navigation")
+        .getByRole("link", { name: new RegExp(`^${name}( \\d+)?$`) })
+        .click();
+    const openLink = (name) =>
       p.getByRole("link", { name, exact: true }).first().click();
+    const write = async (words) => {
+      await p.getByPlaceholder("Write a message").fill(words);
+      await button("Send");
+    };
     const visible = (s) =>
       p
         .getByText(s, { exact: true })
@@ -480,6 +491,9 @@ sockets.on("connection", (socket, req) => {
       await p.fill("input[type=email]", "test@example.org");
       await p.fill("[name=password]", "fake-password");
       await button("Sign in");
+      await p.waitForURL(`${origin}/date`);
+      await visible("Raka");
+      await tab("Friends");
       await visible(plans[0].title);
       await shot("friends");
       await p.setViewportSize({ width: 390, height: 844 });
@@ -491,20 +505,21 @@ sockets.on("connection", (socket, req) => {
       await button("Ask to join");
       await visible("Waiting for the host");
       await tab("Friends");
-      await button("New plan");
-      await p.fill("input[name=title]", "Book club");
+      await openLink("New plan");
+      await p.getByLabel("Title").fill("Book club");
       await button("Post plan");
       await visible("Count me in");
       await button("Accept");
+      await button("Lock it in with 1");
       await button("Lock it in");
-      await button("Confirm");
       await button("Open group chat");
       await visible(seed[0].body);
       assert(approved);
-      await p.fill('input[placeholder="Write a message"]', "Hello group");
-      await button("Send");
+      await write("Hello group");
       await visible("Hello group");
       assert(seen);
+      // A conversation takes a phone's whole screen; its way out is Back.
+      await openLink("Back");
       await tab("Liked You");
       await p
         .getByText("Raka", { exact: true })
@@ -529,7 +544,8 @@ sockets.on("connection", (socket, req) => {
         const like = await p
           .getByRole("button", { name: "Like", exact: true })
           .boundingBox();
-        const nav = await p.getByRole("navigation").boundingBox();
+        const box = await p.getByRole("navigation").boundingBox();
+        const nav = box && { ...box, right: box.x + box.width };
         const bio = await p
           .getByText(person.bio, { exact: true })
           .boundingBox();
@@ -538,7 +554,12 @@ sockets.on("connection", (socket, req) => {
         if (width < 768) {
           assert(like.y + like.height <= bio.y && bio.y < nav.y);
         } else {
-          assert(like.x + like.width < bio.x && bio.y >= nav.y + nav.height);
+          // Beside the menu, and never over the words.
+          assert(like.x > nav.right && bio.x > nav.right, String(width));
+          assert(
+            like.y + like.height <= bio.y || bio.y + bio.height <= like.y,
+            String(width),
+          );
         }
       }
       await button("Filters");
@@ -553,11 +574,17 @@ sockets.on("connection", (socket, req) => {
       await button("Say hello");
       await visible(seed[0].body);
       assert.equal(await p.getByText("Hello group").count(), 0);
-      await p.fill('input[placeholder="Write a message"]', "Hi there");
-      await button("Send");
+      await write("Hi there");
       await button("Retry sending");
       await visible("Hi there");
+      await p
+        .getByRole("button", { name: "Retry sending", exact: true })
+        .waitFor({ state: "hidden" });
+      await p
+        .getByText("Sending", { exact: true })
+        .waitFor({ state: "hidden" });
       assert.equal(retries, 1);
+      assert.equal(await p.getByText("Hi there", { exact: true }).count(), 1);
       await shot("thread");
       await p.setViewportSize({ width: 1366, height: 850 });
       await shot("chats");
@@ -596,6 +623,7 @@ sockets.on("connection", (socket, req) => {
         r.url().includes("media%2Ffile"),
       );
       await p.locator("input[type=file]").setInputFiles(sample);
+      await button("Send photo");
       await uploaded;
       assert(threads.get("matches/room").at(-1).media_id);
       await p.locator("input[type=file]").setInputFiles({
@@ -606,31 +634,38 @@ sockets.on("connection", (socket, req) => {
       await visible("Use an MP4 or MOV up to 4 MiB.");
       assert(!video);
       await p.locator("input[type=file]").setInputFiles(videoSample);
-      await p.locator("video").waitFor();
+      await button("Send video");
+      await p.locator("ol video").waitFor();
       await p.waitForFunction(
-        () => document.querySelector("video")?.readyState >= 1,
+        () => document.querySelector("ol video")?.readyState >= 1,
       );
       assert(video);
-      await button("More");
-      await button("Report");
-      await button("Report");
+      await button("More: Raka");
+      await p.getByRole("button", { name: /^Report/ }).click();
+      await button("Harassment");
       await visible("Thanks. We will take a look.");
       assert(reported);
-      await p.keyboard.press("Escape");
-      await button("More");
-      await button("Block");
+      await button("More: Raka");
+      await p.getByRole("button", { name: /^Block/ }).click();
       await button("Block");
       await visible("Choose a conversation");
       assert(blocked);
+      // Links from the hash version of the app still open.
+      await p.goto(`${origin}/#chats/plans/newid`);
+      await p.waitForURL(`${origin}/chats/plans/newid`);
+      await visible("Hello group");
       await tab("Profile");
-      await button("Edit profile");
-      await p.fill("textarea", "Bio updated");
+      await openLink("Edit profile");
+      await p.getByLabel("About me").fill("Bio updated");
       await button("Save");
       await visible("Bio updated");
-      await button("Membership");
+      await p
+        .getByRole("main")
+        .getByRole("link", { name: /Membership/ })
+        .click();
       await visible("Simetry Prime");
       await visible("60%");
-      await p.getByRole("switch").click();
+      await p.getByRole("switch").press("Space");
       await p.waitForFunction(
         () => document.querySelector("[role=switch]")?.checked,
       );
@@ -645,7 +680,7 @@ sockets.on("connection", (socket, req) => {
       assert.equal(await p.getByRole("switch").count(), 0);
       expiry = "2000-01-01T00:00:00Z";
       await button("Refresh status");
-      await visible("Simetry Free");
+      await visible("Free");
       assert.equal(await p.getByText("60%").count(), 0);
       await tab("Profile");
       await visible("Bio updated");
@@ -654,26 +689,33 @@ sockets.on("connection", (socket, req) => {
       remaining = 0;
       await p.reload({ waitUntil: "networkidle" });
       await tab("Liked You");
-      await visible("Open Simetry on your phone to manage your membership.");
+      await visible(
+        "Open the Simetry mobile app to subscribe or manage your plan.",
+      );
       assert.equal(await p.getByText("Raka", { exact: true }).count(), 0);
       await tab("Date");
-      await visible("No likes left for now. Try again later.");
+      await p
+        .getByText("No likes left for now. Try again later.")
+        .filter({ visible: true })
+        .waitFor();
       assert(
         await p.getByRole("button", { name: "Like", exact: true }).isDisabled(),
       );
+      await tab("Settings");
+      await p.getByRole("switch", { name: /Show me in Date/ }).press("Space");
+      await p.waitForFunction(
+        () => !document.querySelector("[role=switch]").checked,
+      );
       await tab("Profile");
-      await button("Edit profile");
-      await p.getByLabel("Show me in Date").uncheck();
-      await button("Save");
-      await visible("Your profile is hidden from Discover.");
+      await visible("Your profile is hidden from Date");
       await tab("Date");
-      await visible("Your profile is hidden from Discover.");
+      await visible("Your profile is hidden from Date");
       await tab("Profile");
 
       for (const lang of ["id", "ms", "en"]) {
-        await p.locator('a[href="#profile/settings"]').click();
+        await p.locator('nav a[href="/settings"]').click();
         await p.locator("select").selectOption(lang);
-        await p.locator('nav a[href="#friends"]').last().click();
+        await p.locator('nav a[href="/friends"]').last().click();
         await visible(plans[0].title);
         for (const width of [320, 390, 768, 1024, 1440]) {
           await p.setViewportSize({ width, height: 820 });

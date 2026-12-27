@@ -21,6 +21,9 @@ export type Plan = {
   members?: Person[];
   requests?: Person[];
   status?: "open" | "locked" | "cancelled" | "ended";
+  audience?: string;
+  targets?: { campus_id: string; faculty_ids?: string[] }[];
+  gender?: string;
   my_role?: "host" | "member" | "requested" | "none";
 };
 export type Message = {
@@ -31,12 +34,15 @@ export type Message = {
   sent_at: string;
   media_id?: string;
   media_type?: string;
+  is_reply?: boolean;
+  reply_to_message_id?: string;
 };
-export type Match = { id: string; partner_id: string };
+export type Match = { id: string; partner_id: string; matched_at?: string };
 export type Summary = {
   room_id: string;
   last_message?: Message;
   unread?: boolean;
+  has_unread_incoming?: boolean;
 };
 export type Payload = {
   entitlements?: { tier?: string; expires_at?: string };
@@ -58,6 +64,13 @@ export type Payload = {
   profile?: Person;
   profiles?: Person[];
   likes_remaining?: number;
+  likes_reset_at?: string;
+  campus_email?: string;
+  personal_email?: string;
+  has_password?: boolean;
+  providers?: string[];
+  emails?: string[];
+  photo_ids?: string[];
   total?: number;
   revealed?: boolean;
   previews?: string[];
@@ -93,7 +106,11 @@ export async function call(
     },
   );
   if (!r.ok) {
-    if (r.status === 401) location.replace("/");
+    // The page they were on opens again once they are back in.
+    if (r.status === 401)
+      location.replace(
+        `/?next=${encodeURIComponent(location.pathname + location.search)}`,
+      );
     throw new ApiError(
       path,
       r.status,
@@ -112,12 +129,19 @@ export async function social(
 }
 export function message(t: Words, e: unknown) {
   if (!(e instanceof ApiError)) return t.errorNetwork;
+  if (e.status === 429 && e.action === "likes") return t.emptyLimit;
+  if (e.status === 429 && e.action === "plans") return t.planLimit;
+  if (e.status === 429) return t.waitNotice;
+  if (e.status >= 500) return t.serverError;
+  if (e.status === 422 && e.action.startsWith("plans"))
+    return e.reason === "content_rejected"
+      ? t.errorContentRejected
+      : t.planNotAllowed;
   if (e.status === 404) return t.missing;
   if (e.status === 409) return t.conflict;
   if (e.status === 403 || e.status === 402) return t.restricted;
   if (e.action === "video") return t.webVideoLimit;
   if (e.status === 413) return t.uploadError;
-  if (e.status === 429 && e.action === "likes") return t.emptyLimit;
   return e.messageFor(t);
 }
 export async function pages<T>(
