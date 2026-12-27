@@ -1,36 +1,45 @@
-# Website preview on Vercel
+# Simetry Vercel projects
 
-The production project remains the existing `simetry` project, connected to
-`withsimetry/simetry` with production branch `main` and root directory
-`apps/website`. The existing live deployment stays active until a new commit
-reaches `main`.
+## Project layout
 
-The isolated preview project is `simetry-website-preview`. It connects to the
-same repository with root directory `apps/website`, Next.js framework,
-Node.js 26.x, and source files outside the root directory included. Its
-production branch is `main`, so `chore/monorepo-migration` creates Preview
-deployments. It has no production domain. Preview deployments use Vercel
-Authentication.
+- `simetry` serves the existing marketing website from `apps/website` on
+  `www.simetry.app`. Keep its production branch on `main`.
+- `simetry-web` serves the web app from `apps/web` in this repository. Keep its
+  production branch on `main`. Vercel includes files outside the app root so
+  the workspace package `@simetry/design-tokens` is available during builds.
 
-The workspace uses pnpm 12.11.2. Vercel should install from the workspace
-root using `pnpm-lock.yaml`, then build `apps/website`. Keep the Root
-Directory setting as `apps/website` and leave install, build, and output
-commands on automatic detection unless a Vercel preview build shows that a
-specific override is needed.
+The web app has one Vercel project for both environments. Pushes to `staging`
+create Preview deployments. `web-stg.simetry.app` is attached to the `staging`
+branch and is public for the Apple OAuth callback. Generated Preview URLs keep
+Vercel Authentication. `main` is reserved for production at `web.simetry.app`.
+Vercel currently skips builds from `main` until production is approved and the
+web app is ready there.
 
-## Cutover checks
+## Staging configuration
 
-- Review a successful preview build from the migration branch.
-- Confirm the three locale routes, campus interactions, shared-plan routes,
-  redirects, sitemap, and robots output.
-- Compare mobile and desktop layouts against `www.simetry.app`.
-- Confirm all existing production environment variables are still present.
-- Confirm the `simetry` project uses `apps/website` and production remains on `main`.
+Set these values on the `simetry-web` Preview environment only:
 
-The live project settings now point to the workspace app. The production deployment has not changed yet.
+- `SIMETRY_API_URL` points to `https://api-stg.simetry.app`.
+- `SIMETRY_WEB_ORIGIN` is `https://web-stg.simetry.app`.
+- OAuth client IDs are the staging registrations. LinkedIn's gateway callback
+  is `https://api-stg.simetry.app/v1/auth/linkedin/callback`.
+- Apple's Services ID is `app.simetry.stg.web`, linked to the staging App ID
+  and configured with the staging web origin and `/oauth/apple` callback.
 
-## Migration review branch
+Do not place provider secrets or Apple signing material in the browser app.
+The staging backend must also allowlist `app.simetry.stg.web` in
+`APPLE_CLIENT_IDS` while retaining its existing mobile IDs. Verify Apple grant
+exchange and revocation using the staging backend before release.
 
-The migration lives on `chore/monorepo-migration`. Non-main branch changes
-should create protected Preview deployments in `simetry-website-preview`.
-Review previews at their Vercel deployment URL. The existing `simetry` project keeps its production branch on `main`.
+## Production gate
+
+The production web domain has been added to `simetry-web`, but Vercel is waiting
+for its domain verification DNS record. No production deployment or production
+OAuth configuration is in place. Add the TXT verification record and the
+Vercel CNAME for `web.simetry.app` in Cloudflare when production DNS is
+authorized. Keep production builds skipped until the production OAuth
+registrations, API settings, and release review are complete.
+
+Before opening production, confirm the web app has been reviewed and merged to
+`main`, configure production-only API and OAuth values in Vercel, then remove
+the temporary `main` Ignore Build Step.
