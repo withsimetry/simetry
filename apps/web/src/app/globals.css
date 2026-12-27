@@ -1,0 +1,30 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@simetry/design-tokens/colors.css";
+@font-face {
+  font-family: "General Sans";
+  src: url("/general-sans-medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@theme {
+  --font-sans: "General Sans", Arial, sans-serif;
+}
+@layer base {
+  button:enabled,
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+}
+@keyframes campus-drift {
+  from {
+    translate: -3px 5px;
+  }
+  to {
+    translate: 4px -5px;
+  }
+}

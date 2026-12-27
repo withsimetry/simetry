@@ -1,0 +1,7 @@
+{
+  "name": "@simetry/design-tokens",
+  "private": true,
+  "exports": {
+    "./colors.css": "./colors.css"
+  }
+}
