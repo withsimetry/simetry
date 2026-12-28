@@ -54,6 +54,22 @@ deployment only. Never copy a mobile signing key or provider secret to web.
   service uses that allowlist to verify the web ID token. Check grant exchange
   and revocation with the existing backend signing configuration.
 
+## Production setup
+
+Configure the Vercel Production environment with `SIMETRY_API_URL` set to
+`https://api.simetry.app`, `SIMETRY_WEB_ORIGIN` set to
+`https://web.simetry.app`, and production OAuth client IDs. Provider secrets
+and Apple signing material stay on the backend; the browser app needs only
+public client IDs.
+
+Apple production sign-in requires a Services ID linked to the production App
+ID, `web.simetry.app`, and the HTTPS return URL ending in `/oauth/apple`. Set
+that Services ID as `OAUTH_APPLE_CLIENT_ID` in Vercel Production. The backend
+must allow the same ID in `APPLE_CLIENT_IDS` and set `APPLE_WEB_CLIENT_ID` and
+`OAUTH_WEB_ORIGIN=https://web.simetry.app` in its production configuration.
+Do not enable the web Apple flow until the Services ID and domain ownership
+are verified.
+
 Run `pnpm build` and `pnpm test:social` here for synthetic flows. Separately
 verify cancel, existing-account login, signup, linking and logout on staging
 with real test identities. Do not share callback URLs, cookies or tokens.

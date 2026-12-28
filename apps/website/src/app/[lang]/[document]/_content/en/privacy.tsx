@@ -32,7 +32,7 @@ export const privacy: DocumentPage = {
         },
         {
           title: "No ads or sale of your data",
-          body: "We use activity in the app to personalise suggestions and calculate Prime statistics. Google’s sign-in software also declares analytics use.",
+          body: "We use activity in the app to personalise suggestions, calculate Prime statistics and count how Simetry is used. Google’s sign-in software also declares analytics use.",
         },
         {
           title: "Some answers are only yours",
@@ -81,8 +81,9 @@ export const privacy: DocumentPage = {
           for it.
         </P>
         <P>
-          This notice covers the Simetry mobile app and this website. For
-          privacy questions, write to <Mail address={operator.privacyEmail} />.
+          This notice covers the Simetry mobile app, the Simetry web app and
+          this website. For privacy questions, write to{" "}
+          <Mail address={operator.privacyEmail} />.
         </P>
       </Section>
 
@@ -93,7 +94,7 @@ export const privacy: DocumentPage = {
           rows={[
             [
               "Sign-in",
-              "Your email address and, if you set a password, a salted hash of it. For Google, Apple, Microsoft or LinkedIn sign-in, we use the provider’s account ID and any shared email address. We may suggest a first name from the name provided. We record your acceptance of the community guidelines.",
+              "Your email address and, if you set a password, a salted hash of it. For Google, Apple, Microsoft or LinkedIn sign-in, we use the provider’s account ID and any shared email address. We may suggest a first name from the name provided. For Apple, we also keep an encrypted token, only so that we can disconnect Simetry from your Apple Account when you delete your account. We record your acceptance of the community guidelines.",
             ],
             [
               "Student verification",
@@ -113,7 +114,7 @@ export const privacy: DocumentPage = {
             ],
             [
               "Chats",
-              "Messages, photos and videos you send, and when you have read a conversation.",
+              "Messages, photos and videos you send, your replies and reactions, and how far you have read a conversation.",
             ],
             [
               "Friends plans",
@@ -135,15 +136,15 @@ export const privacy: DocumentPage = {
             ],
             [
               "Safety",
-              "People you block, reports you make and reports about you.",
+              "People you block, reports you make and reports about you, and what our staff did with your account or profile.",
             ],
             [
               "Membership",
-              "For Plus and Prime, we use App Store transaction and original transaction IDs, product, purchase and expiry dates, and subscription status to verify access. Apple handles payment. We do not receive your card details.",
+              "For Plus and Prime, we use App Store transaction and original transaction IDs, product, price, currency, purchase and expiry dates, and subscription status to verify access, help you with a purchase and see what members buy. We also record a free membership our staff give you. Apple handles payment. We do not receive your card details.",
             ],
             [
               "Technical",
-              "Sign-in sessions, and your network (IP) address while we use it to limit repeated requests. Our application logs do not record message content, email addresses or what you send in a request.",
+              "Sign-in sessions, when you signed up, verified your university and finished your profile, and your network (IP) address while we use it to limit repeated requests. The web server in front of our system may also keep ordinary access logs, with your network address and the address of each request. Our application logs do not record message content, email addresses or what you send in a request.",
             ],
           ]}
         />
@@ -213,9 +214,15 @@ export const privacy: DocumentPage = {
             ],
             [
               "Memberships",
-              "Purchase records",
+              "Purchase records and free memberships",
               "Providing what you bought; legal duties",
             ],
+            [
+              "Understand how Simetry is doing",
+              "Universities, purchases, and the dates and times of sign-ups, profiles, likes, matches, plans and messages, but never what they say",
+              "Our legitimate interest in running and improving Simetry",
+            ],
+
             [
               "Open new universities",
               "University requests, from the app or this website",
@@ -242,6 +249,15 @@ export const privacy: DocumentPage = {
           and passes by photo ID without analysing the image itself for these
           statistics.
         </P>
+        <P>
+          We also count how many people join, finish a profile, match, chat and
+          buy a membership, in total and per university. A separate statistics
+          database holds what these counts need: internal account numbers,
+          universities, dates and times, and the plan, price, currency and
+          refund status of purchases. It holds no names, email addresses,
+          messages, photos or profile answers. We do not use an analytics
+          company for this.
+        </P>
       </Section>
 
       <Section id="visibility" title="Who can see it">
@@ -265,18 +281,24 @@ export const privacy: DocumentPage = {
         </P>
         <H3>Your matches</H3>
         <P>
-          Matches can chat with you, see when you have read their messages and
-          keep seeing your profile even if you hide it or turn Date off. From
-          the match screen, either of you can share a picture showing both first
-          names, main photos and university marks.
+          Matches can chat with you, see which of their messages you have read
+          and keep seeing your profile even if you hide it or turn Date off.
+          From the match screen, either of you can share a picture showing both
+          first names, main photos and university marks.
         </P>
         <H3>Friends plans</H3>
         <P>
           People a plan is open to can see the first name, main photo,
           university, faculty and bio of the host and the people in it, even
           those who do not use Date. Members of a plan’s group chat see what you
-          write there.
+          write there, your reactions and how far you have read.
         </P>
+        <P>
+          A plan can be shared with a link. Anyone who has the link, even
+          without an account, can see the plan’s title, type, day and free
+          places. They do not see who takes part, the place or the university.
+        </P>
+
         <H3>Your controls</H3>
         <List
           items={[
@@ -293,12 +315,23 @@ export const privacy: DocumentPage = {
 
       <Section id="moderation" title="Reports and moderation">
         <P>
-          A report holds the reason you pick and the internal account numbers of
-          you and the person reported. It does not include your messages or
-          photos. The person is not told who reported them. Authorised
-          moderators can dismiss a report, hide a profile from Date or suspend
-          an account.
+          A report holds the reason you pick, the date and the internal account
+          numbers of you and the person reported. It does not include your
+          messages or photos. The person is not told who reported them.
+          Authorised staff can dismiss a report, hide a profile or suspend an
+          account.
         </P>
+        <P>
+          Authorised staff can look up a member by first name, email address or
+          account number. They see the member’s first name, photos, university,
+          bio and prompt answers, reports about them and who made those reports,
+          account dates and status, and membership. Our staff tools do not show
+          your email addresses, likes, matches, religion, political views or who
+          you want to meet. We log each time staff search, open a member or make
+          a change, and why they hid a profile, suspended an account or gave a
+          membership.
+        </P>
+
         <P>
           Our moderation tools do not show private messages. Messages are not
           end-to-end encrypted, so people who run our systems could technically
@@ -320,7 +353,10 @@ export const privacy: DocumentPage = {
               "Hosting",
               "A hosting provider that runs our servers and database.",
             ],
-            ["Photo storage", "A storage provider that stores profile photos."],
+            [
+              "Photo and video storage",
+              "A storage provider that stores profile photos, and the photos and videos sent in chats.",
+            ],
             [
               "Email delivery",
               "An email service sends sign-in and verification codes, password reset instructions and updates on universities you asked about.",
@@ -334,7 +370,7 @@ export const privacy: DocumentPage = {
             ["LinkedIn", "Sign in with LinkedIn, if you use it."],
             [
               "Vercel",
-              "Hosts this website, and passes on what you send from it.",
+              "Hosts this website and the web app, and passes on what you send from them.",
             ],
             [
               "Authorities",
@@ -402,6 +438,18 @@ export const privacy: DocumentPage = {
               "Until you or the other person deletes their account. Unmatching or blocking removes a chat from both screens but not from our servers. You cannot delete single messages yet.",
             ],
             ["Reports about an active account", "While the account exists."],
+            [
+              "Staff log about your account",
+              "While your account exists, and for two years after you delete it.",
+            ],
+            [
+              "Statistics database",
+              "Rebuilt from current records, normally once a day. Likes, matches, plans and messages are counted for about six months.",
+            ],
+            [
+              "Missing universities suggested before signing in",
+              "The university’s name and email domain, not linked to you. We have not set an end date.",
+            ],
           ]}
         />
         <H3>When you delete your account</H3>
@@ -411,8 +459,9 @@ export const privacy: DocumentPage = {
           the messages you sent in group chats, the plans you host, your join
           requests, university requests (those left on this website with the
           same addresses too) and purchase records linked to your account are
-          removed. A one-to-one chat disappears for the other person too. This
-          cannot be undone.
+          removed. A one-to-one chat disappears for the other person too. The
+          statistics database follows the next time it is rebuilt. This cannot
+          be undone.
         </P>
         <P>
           We can retain an Apple transaction ID, event timestamp, app and store
@@ -428,17 +477,28 @@ export const privacy: DocumentPage = {
           items={[
             "a scrambled, keyed fingerprint of your university address, from which the address cannot be read;",
             "blocks you made and blocks against you, linked to your old internal account number;",
-            "the link between reports about you and that number.",
+            "the link between reports about you and that number;",
+            "whether our staff hid your profile, and the staff log about that number.",
           ]}
         />
+        <P>
+          If a report about you is still open when you delete your account, we
+          also keep a copy of your first name, campus, bio and main photo. Only
+          authorised staff can see it, to decide on the report. We delete it
+          when the last open report about you is resolved, or{" "}
+          <strong>30 days</strong> after you delete your account, whichever
+          comes first. If you come back before then, it stays with the report
+          for the rest of those 30 days.
+        </P>
         <P>
           If you come back within two years with the same university address,
           those blocks and reports, and any decision to hide your profile, apply
           to your new account. After two years a report that remains has its
-          reason, its outcome, a report number and the account number of the
-          person who made it, if they are still a member. It no longer points to
-          you. We also keep your old internal account number on its own, as
-          proof that the account was deleted.
+          reason, its dates, its outcome and who on our staff decided it, a
+          report number and the account number of the person who made it, if
+          they are still a member. It no longer points to you. We also keep your
+          old internal account number on its own, as proof that the account was
+          deleted.
         </P>
       </Section>
 
@@ -535,6 +595,12 @@ export const privacy: DocumentPage = {
           analytics or advertising. Our web host, Vercel, may keep ordinary
           server logs, such as your network address and browser type. The people
           and conversations in pictures on this site are examples.
+        </P>
+        <P>
+          The Simetry web app, where you can sign in, uses cookies only to keep
+          you signed in, to finish signing up or signing in, and to remember
+          your language. It uses no analytics or advertising cookies of ours. If
+          Google sign-in is offered there, the button loads from Google.
         </P>
       </Section>
 
