@@ -345,7 +345,7 @@ export const support: DocumentPage = {
               answer: (
                 <P>
                   Keanggotaan diperpanjang otomatis sampai kamu membatalkannya
-                  di pengaturan langganan App Store. Harga dan durasinya
+                  di langganan App Store atau Google Play. Harga dan durasinya
                   ditampilkan sebelum kamu membeli.
                 </P>
               ),
@@ -364,9 +364,13 @@ export const support: DocumentPage = {
               question: "Bisakah aku minta pengembalian dana?",
               answer: (
                 <P>
-                  Pembayaran ditangani Apple, jadi ajukan ke Apple di{" "}
+                  Ajukan ke toko tempat kamu membeli: Apple di{" "}
                   <A href="https://reportaproblem.apple.com">
                     reportaproblem.apple.com
+                  </A>{" "}
+                  atau Google di{" "}
+                  <A href="https://play.google.com/store/account/orderhistory">
+                    play.google.com
                   </A>
                   . Ini tidak membatasi hakmu berdasarkan hukum perlindungan
                   konsumen.
@@ -386,14 +390,19 @@ export const support: DocumentPage = {
               answer: (
                 <>
                   <P>
-                    Batalkan dulu langganan Plus atau Prime di pengaturan App
-                    Store. Menghapus akun tidak membatalkannya. Lalu buka
-                    Profil, Pengaturan, Hapus akun.
+                    Batalkan dulu langganan Plus atau Prime di langganan App
+                    Store atau Google Play. Menghapus akun tidak membatalkannya.
+                    Lalu buka Profil, Pengaturan, Hapus akun.
                   </P>
                   <P>
                     Profil, foto, match, dan pesanmu dihapus permanen. Sebagian
                     catatan keamanan disimpan selama dua tahun.{" "}
                     <A href="/privacy#retention">Lihat apa yang disimpan.</A>
+                  </P>
+                  <P>
+                    <A href="/delete-account">
+                      Semua langkahnya, dengan atau tanpa app
+                    </A>
                   </P>
                 </>
               ),

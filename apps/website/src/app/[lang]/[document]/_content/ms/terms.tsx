@@ -30,7 +30,7 @@ export const terms: DocumentPage = {
         },
         {
           title: "Keahlian diperbaharui sendiri",
-          body: "Batalkan dalam tetapan langganan App Store. Memadam akaun tidak membatalkan keahlian.",
+          body: "Batalkan dalam langganan App Store atau Google Play. Memadam akaun tidak membatalkan keahlian.",
         },
         {
           title: "Berjumpa dengan berhati-hati",
@@ -55,7 +55,7 @@ export const terms: DocumentPage = {
     ["ending", "Menamatkan akaun"],
     ["service", "Perkhidmatan"],
     ["liability", "Tanggungjawab kami"],
-    ["apple", "App daripada Apple"],
+    ["apple", "App daripada Apple atau Google"],
     ["changes", "Perubahan dan hubungan"],
   ],
   body: (
@@ -161,10 +161,10 @@ export const terms: DocumentPage = {
         </P>
         <List
           items={[
-            "Keahlian dijual untuk satu bulan atau tiga bulan melalui App Store milik Apple. Harga dan tempohnya ditunjukkan sebelum anda membeli.",
-            "Keahlian diperbaharui secara automatik pada harga dan tempoh yang sama sehingga anda membatalkannya. Batalkan dalam tetapan langganan App Store, sekurang-kurangnya 24 jam sebelum tempoh semasa tamat.",
+            "Keahlian dijual untuk satu bulan atau tiga bulan melalui App Store pada iPhone dan Google Play pada Android. Harga dan tempohnya ditunjukkan sebelum anda membeli.",
+            "Keahlian diperbaharui secara automatik pada harga dan tempoh yang sama sehingga anda membatalkannya. Batalkan dalam tetapan langganan gedung tempat anda membeli, sekurang-kurangnya 24 jam sebelum tempoh semasa tamat.",
             "Memadam app atau akaun tidak membatalkan keahlian, begitu juga penggantungan.",
-            "Apple menerima bayaran dan menguruskan bayaran balik, di bawah termanya sendiri. Ini tidak mengehadkan hak anda di bawah undang-undang pengguna.",
+            "Gedung tempat anda membeli, Apple atau Google, menerima bayaran dan menguruskan bayaran balik di bawah termanya sendiri. Ini tidak mengehadkan hak anda di bawah undang-undang pengguna.",
             "Ciri dan had boleh berubah. Jika perubahan menghilangkan sesuatu yang penting yang telah anda bayar, kami memberitahu anda terlebih dahulu.",
           ]}
         />
@@ -215,14 +215,16 @@ export const terms: DocumentPage = {
         </P>
       </Section>
 
-      <Section id="apple" title="App daripada Apple">
+      <Section id="apple" title="App daripada Apple atau Google">
         <P>
           App untuk iPhone dilesenkan kepada anda di bawah{" "}
           <A href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">
             perjanjian lesen standard Apple
           </A>
-          . Apple bukan pihak dalam terma ini dan tidak bertanggungjawab atas
-          perkhidmatan Simetry.
+          . Pada Android, anda boleh memasang dan menggunakan app di bawah terma
+          ini, pada peranti yang dibenarkan Google Play. Apple dan Google bukan
+          pihak dalam terma ini dan tidak bertanggungjawab atas perkhidmatan
+          Simetry.
         </P>
       </Section>
 

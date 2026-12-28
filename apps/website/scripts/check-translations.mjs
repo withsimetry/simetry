@@ -25,7 +25,15 @@ const shared = new Set([
   "journaling",
 ]);
 
-const pages = ["community", "privacy", "support", "terms", "updates"];
+const pages = [
+  "child-safety",
+  "community",
+  "delete-account",
+  "privacy",
+  "support",
+  "terms",
+  "updates",
+];
 const content = "src/app/[lang]/[document]/_content";
 const problems = [];
 

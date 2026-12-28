@@ -140,7 +140,7 @@ export const privacy: DocumentPage = {
             ],
             [
               "Membership",
-              "For Plus and Prime, we use App Store transaction and original transaction IDs, product, price, currency, purchase and expiry dates, and subscription status to verify access, help you with a purchase and see what members buy. We also record a free membership our staff give you. Apple handles payment. We do not receive your card details.",
+              "For Plus and Prime, we use App Store transaction and original transaction IDs or the Google Play purchase token, product, price, currency, purchase and expiry dates, and subscription status to verify access, help you with a purchase and see what members buy. We also record a free membership our staff give you. Apple or Google handles payment. On Android we give Google Play a random code for your account, so that a purchase reaches the right one. We do not receive your card details.",
             ],
             [
               "Technical",
@@ -152,12 +152,13 @@ export const privacy: DocumentPage = {
           The app accesses the photos and videos you select. It does not ask for
           device location, contacts, camera or microphone permissions.
         </P>
-        <H3>Notifications on iOS</H3>
+        <H3>Notifications</H3>
         <P>
-          With your permission, we can send alerts about matches, messages and
-          Friends plans through Apple Push Notification service (APNs). We link
-          the APNs token, a random device ID, a hash of your session token,
-          platform, language and alert settings to your account.
+          The Android app does not send notifications yet. On iOS, with your
+          permission, we can send alerts about matches, messages and Friends
+          plans through Apple Push Notification service (APNs). We link the APNs
+          token, a random device ID, a hash of your session token, platform,
+          language and alert settings to your account.
         </P>
         <P>
           Apple receives the device token, a generic alert, the event type and
@@ -365,7 +366,10 @@ export const privacy: DocumentPage = {
               "Apple",
               "Sign in with Apple, App Store purchases and delivery of optional notifications through APNs.",
             ],
-            ["Google", "Google Sign-In and the SDK data uses described below."],
+            [
+              "Google",
+              "Google Sign-In, the data uses described below, and Google Play purchases and subscription checks on Android.",
+            ],
             ["Microsoft", "Sign in with Microsoft, if you use it."],
             ["LinkedIn", "Sign in with LinkedIn, if you use it."],
             [
@@ -378,19 +382,20 @@ export const privacy: DocumentPage = {
             ],
           ]}
         />
-        <H3>Google Sign-In on iOS</H3>
+        <H3>Google Sign-In</H3>
         <P>
           If you sign in with Google, Simetry uses your account ID, email and
           any name provided. We do not request extra access to your phone number
           or location.
         </P>
         <P>
-          Google’s privacy manifest for its sign-in SDK lists name, email, phone
-          number and approximate location for app functionality, device ID and
-          other usage data for analytics, and user ID and other data types for
-          both. Google declares these categories as linked to you and not used
-          for tracking. This list does not tell us which fields Google collects
-          during any particular sign-in.
+          On Android, Google Play services on your phone handles the sign-in. On
+          iOS, Google’s privacy manifest for its sign-in SDK lists name, email,
+          phone number and approximate location for app functionality, device ID
+          and other usage data for analytics, and user ID and other data types
+          for both. Google declares these categories as linked to you and not
+          used for tracking. This list does not tell us which fields Google
+          collects during any particular sign-in.
         </P>
         <P>
           Apple, Google, Microsoft, LinkedIn and Vercel handle information under
@@ -579,7 +584,8 @@ export const privacy: DocumentPage = {
           Simetry is only for people aged 18 or older. If you think a member is
           under 18, report them and choose “Under 18”, or write to{" "}
           <Mail address={operator.privacyEmail} />. We suspend accounts that
-          belong to anyone under 18.
+          belong to anyone under 18. See our{" "}
+          <A href="/child-safety">child safety standards</A>.
         </P>
       </Section>
 

@@ -24,7 +24,7 @@ export const terms: DocumentPage = {
         },
         {
           title: "Memberships renew on their own",
-          body: "Cancel in your App Store subscription settings. Deleting your account does not cancel a membership.",
+          body: "Cancel in your App Store or Google Play subscriptions. Deleting your account does not cancel a membership.",
         },
         {
           title: "Meet with care",
@@ -49,7 +49,7 @@ export const terms: DocumentPage = {
     ["ending", "Ending your account"],
     ["service", "The service"],
     ["liability", "What we are responsible for"],
-    ["apple", "The app from Apple"],
+    ["apple", "The app from Apple or Google"],
     ["changes", "Changes and contact"],
   ],
   body: (
@@ -152,10 +152,10 @@ export const terms: DocumentPage = {
         </P>
         <List
           items={[
-            "Memberships are sold for one month or three months through Apple’s App Store. The price and length are shown before you buy.",
-            "A membership renews automatically at the same price and length until you cancel. Cancel in your App Store subscription settings, at least 24 hours before the current period ends.",
+            "Memberships are sold for one month or three months through the App Store on iPhone and Google Play on Android. The price and length are shown before you buy.",
+            "A membership renews automatically at the same price and length until you cancel. Cancel in the subscription settings of the store you bought from, at least 24 hours before the current period ends.",
             "Deleting the app or your account does not cancel a membership, and neither does a suspension.",
-            "Apple takes the payment and handles refunds, under its own terms. This does not limit any rights you have under consumer law.",
+            "The store you bought from, Apple or Google, takes the payment and handles refunds under its own terms. This does not limit any rights you have under consumer law.",
             "Features and limits may change. If a change takes away something important that you have paid for, we tell you in advance.",
           ]}
         />
@@ -203,14 +203,15 @@ export const terms: DocumentPage = {
         </P>
       </Section>
 
-      <Section id="apple" title="The app from Apple">
+      <Section id="apple" title="The app from Apple or Google">
         <P>
           The app for iPhone is licensed to you under{" "}
           <A href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">
             Apple’s standard licence agreement
           </A>
-          . Apple is not a party to these terms and is not responsible for the
-          Simetry service.
+          . On Android, you may install and use the app under these terms, on
+          devices where Google Play lets you. Neither Apple nor Google is a
+          party to these terms or responsible for the Simetry service.
         </P>
       </Section>
 

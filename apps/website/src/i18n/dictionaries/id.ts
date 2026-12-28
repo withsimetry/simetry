@@ -23,6 +23,7 @@ export const id: Dictionary = {
     terms: "Ketentuan Layanan",
     guidelines: "Pedoman Komunitas",
     support: "Bantuan",
+    childSafety: "Keselamatan anak",
     updates: "Kabar terbaru",
   },
   store: {
@@ -343,6 +344,8 @@ export const id: Dictionary = {
       terms: "Ketentuan",
       community: "Komunitas",
       support: "Bantuan",
+      "child-safety": "Keselamatan anak",
+      "delete-account": "Hapus akun",
       changelog: "Kabar",
     },
     back: "Kembali ke beranda",

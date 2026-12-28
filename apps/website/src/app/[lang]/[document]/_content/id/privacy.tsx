@@ -146,7 +146,7 @@ export const privacy: DocumentPage = {
             ],
             [
               "Keanggotaan",
-              "Untuk memeriksa akses Plus dan Prime, membantumu soal pembelian, dan melihat apa yang dibeli anggota, kami memakai ID transaksi dan ID transaksi awal App Store, produk, harga, mata uang, tanggal pembelian dan kedaluwarsa, serta status langganan. Kami juga mencatat keanggotaan gratis yang diberikan staf kami kepadamu. Apple menangani pembayaran. Kami tidak menerima data kartumu.",
+              "Untuk memeriksa akses Plus dan Prime, membantumu soal pembelian, dan melihat apa yang dibeli anggota, kami memakai ID transaksi dan ID transaksi awal App Store atau token pembelian Google Play, produk, harga, mata uang, tanggal pembelian dan kedaluwarsa, serta status langganan. Kami juga mencatat keanggotaan gratis yang diberikan staf kami kepadamu. Apple atau Google menangani pembayaran. Di Android, kami memberi Google Play kode acak untuk akunmu supaya pembelian masuk ke akun yang benar. Kami tidak menerima data kartumu.",
             ],
             [
               "Teknis",
@@ -158,12 +158,13 @@ export const privacy: DocumentPage = {
           App mengakses foto dan video yang kamu pilih. App tidak meminta izin
           untuk mengakses lokasi perangkat, kontak, kamera, atau mikrofon.
         </P>
-        <H3>Notifikasi di iOS</H3>
+        <H3>Notifikasi</H3>
         <P>
-          Dengan izinmu, kami bisa mengirim notifikasi tentang match, pesan, dan
-          rencana Friends lewat Apple Push Notification service (APNs). Kami
-          mengaitkan token APNs, ID perangkat acak, hash token sesi, platform,
-          bahasa, dan pengaturan notifikasi dengan akunmu.
+          App Android belum mengirim notifikasi. Di iOS, dengan izinmu, kami
+          bisa mengirim notifikasi tentang match, pesan, dan rencana Friends
+          lewat Apple Push Notification service (APNs). Kami mengaitkan token
+          APNs, ID perangkat acak, hash token sesi, platform, bahasa, dan
+          pengaturan notifikasi dengan akunmu.
         </P>
         <P>
           Apple menerima token perangkat, notifikasi umum, jenis peristiwa, dan
@@ -378,7 +379,7 @@ export const privacy: DocumentPage = {
             ],
             [
               "Google",
-              "Google Sign-In dan penggunaan data oleh SDK seperti dijelaskan di bawah.",
+              "Google Sign-In, penggunaan data seperti dijelaskan di bawah, serta pembelian dan pemeriksaan langganan Google Play di Android.",
             ],
             ["Microsoft", "Masuk dengan Microsoft, kalau kamu memakainya."],
             ["LinkedIn", "Masuk dengan LinkedIn, kalau kamu memakainya."],
@@ -392,14 +393,15 @@ export const privacy: DocumentPage = {
             ],
           ]}
         />
-        <H3>Google Sign-In di iOS</H3>
+        <H3>Google Sign-In</H3>
         <P>
           Jika kamu masuk lewat Google, Simetry memakai ID akun, email, dan nama
           jika tersedia. Kami tidak meminta akses tambahan ke nomor telepon atau
           lokasimu.
         </P>
         <P>
-          Dalam manifes privasi SDK untuk login, Google mencantumkan nama,
+          Di Android, proses masuk ditangani layanan Google Play di ponselmu. Di
+          iOS, dalam manifes privasi SDK untuk login, Google mencantumkan nama,
           email, nomor telepon, dan perkiraan lokasi untuk fungsi app, ID
           perangkat dan data penggunaan lainnya untuk analitik, serta ID
           pengguna dan jenis data lainnya untuk keduanya. Google menyatakan
@@ -599,6 +601,7 @@ export const privacy: DocumentPage = {
           ada anggota di bawah 18 tahun, laporkan dan pilih “Di bawah 18 tahun”,
           atau kirim email ke <Mail address={operator.privacyEmail} />. Kami
           menangguhkan akun milik siapa pun yang berusia di bawah 18 tahun.
+          Lihat <A href="/child-safety">standar keselamatan anak</A> kami.
         </P>
       </Section>
 
