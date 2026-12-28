@@ -1,9 +1,11 @@
-/** The five footer pages, by their address. */
+/** The written pages, by their address. */
 export const documentNames = [
   "privacy",
   "terms",
   "community",
   "support",
+  "child-safety",
+  "delete-account",
   "changelog",
 ] as const;
 

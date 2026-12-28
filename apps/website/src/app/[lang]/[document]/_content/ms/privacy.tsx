@@ -147,7 +147,7 @@ export const privacy: DocumentPage = {
             ],
             [
               "Keahlian",
-              "Untuk menyemak akses Plus dan Prime, membantu anda tentang pembelian dan melihat apa yang dibeli ahli, kami menggunakan ID transaksi dan ID transaksi asal App Store, produk, harga, mata wang, tarikh pembelian dan tamat tempoh serta status langganan. Kami juga merekodkan keahlian percuma yang diberikan kakitangan kami kepada anda. Apple mengurus pembayaran. Kami tidak menerima butiran kad anda.",
+              "Untuk menyemak akses Plus dan Prime, membantu anda tentang pembelian dan melihat apa yang dibeli ahli, kami menggunakan ID transaksi dan ID transaksi asal App Store atau token pembelian Google Play, produk, harga, mata wang, tarikh pembelian dan tamat tempoh serta status langganan. Kami juga merekodkan keahlian percuma yang diberikan kakitangan kami kepada anda. Apple atau Google mengurus pembayaran. Pada Android, kami memberi Google Play kod rawak untuk akaun anda supaya pembelian sampai ke akaun yang betul. Kami tidak menerima butiran kad anda.",
             ],
             [
               "Teknikal",
@@ -160,13 +160,13 @@ export const privacy: DocumentPage = {
           kebenaran untuk mengakses lokasi peranti, kenalan, kamera atau
           mikrofon.
         </P>
-        <H3>Pemberitahuan pada iOS</H3>
+        <H3>Pemberitahuan</H3>
         <P>
-          Dengan kebenaran anda, kami boleh menghantar pemberitahuan tentang
-          match, mesej dan rancangan Friends melalui Apple Push Notification
-          service (APNs). Kami memautkan token APNs, ID peranti rawak, nilai
-          cincangan token sesi, platform, bahasa dan tetapan pemberitahuan
-          kepada akaun anda.
+          App Android belum menghantar pemberitahuan. Pada iOS, dengan kebenaran
+          anda, kami boleh menghantar pemberitahuan tentang match, mesej dan
+          rancangan Friends melalui Apple Push Notification service (APNs). Kami
+          memautkan token APNs, ID peranti rawak, nilai cincangan token sesi,
+          platform, bahasa dan tetapan pemberitahuan kepada akaun anda.
         </P>
         <P>
           Apple menerima token peranti, pemberitahuan umum, jenis peristiwa dan
@@ -387,7 +387,7 @@ export const privacy: DocumentPage = {
             ],
             [
               "Google",
-              "Google Sign-In dan penggunaan data oleh SDK seperti yang diterangkan di bawah.",
+              "Google Sign-In, penggunaan data seperti yang diterangkan di bawah, serta pembelian dan semakan langganan Google Play pada Android.",
             ],
             [
               "Microsoft",
@@ -407,20 +407,21 @@ export const privacy: DocumentPage = {
             ],
           ]}
         />
-        <H3>Google Sign-In pada iOS</H3>
+        <H3>Google Sign-In</H3>
         <P>
           Jika anda log masuk melalui Google, Simetry menggunakan ID akaun,
           e-mel dan nama jika diberikan. Kami tidak meminta akses tambahan
           kepada nombor telefon atau lokasi anda.
         </P>
         <P>
-          Dalam manifes privasi SDK log masuknya, Google menyenaraikan nama,
-          e-mel, nombor telefon dan anggaran lokasi untuk fungsi app, ID peranti
-          dan data penggunaan lain untuk analitik, serta ID pengguna dan jenis
-          data lain untuk kedua-duanya. Google menyatakan kategori ini dipautkan
-          kepada anda dan tidak digunakan untuk penjejakan. Senarai ini tidak
-          menunjukkan data yang dikumpulkan oleh Google setiap kali anda log
-          masuk.
+          Pada Android, log masuk diuruskan oleh perkhidmatan Google Play pada
+          telefon anda. Pada iOS, dalam manifes privasi SDK log masuknya, Google
+          menyenaraikan nama, e-mel, nombor telefon dan anggaran lokasi untuk
+          fungsi app, ID peranti dan data penggunaan lain untuk analitik, serta
+          ID pengguna dan jenis data lain untuk kedua-duanya. Google menyatakan
+          kategori ini dipautkan kepada anda dan tidak digunakan untuk
+          penjejakan. Senarai ini tidak menunjukkan data yang dikumpulkan oleh
+          Google setiap kali anda log masuk.
         </P>
         <P>
           Apple, Google, Microsoft, LinkedIn dan Vercel mengendalikan maklumat
@@ -620,7 +621,8 @@ export const privacy: DocumentPage = {
           Simetry hanya untuk orang berumur 18 tahun ke atas. Jika anda rasa
           seorang ahli berumur bawah 18 tahun, laporkan dan pilih “Bawah 18
           tahun”, atau e-mel <Mail address={operator.privacyEmail} />. Kami
-          menggantung akaun milik sesiapa yang berumur bawah 18 tahun.
+          menggantung akaun milik sesiapa yang berumur bawah 18 tahun. Lihat{" "}
+          <A href="/child-safety">standard keselamatan kanak-kanak</A> kami.
         </P>
       </Section>
 

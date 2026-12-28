@@ -342,8 +342,8 @@ export const support: DocumentPage = {
               answer: (
                 <P>
                   A membership renews automatically until you cancel it in your
-                  App Store subscription settings. The price and length are
-                  shown before you buy.
+                  App Store or Google Play subscriptions. The price and length
+                  are shown before you buy.
                 </P>
               ),
             },
@@ -361,9 +361,13 @@ export const support: DocumentPage = {
               question: "Can I get a refund?",
               answer: (
                 <P>
-                  Payments are handled by Apple, so ask Apple at{" "}
+                  Ask the store you bought from: Apple at{" "}
                   <A href="https://reportaproblem.apple.com">
                     reportaproblem.apple.com
+                  </A>{" "}
+                  or Google at{" "}
+                  <A href="https://play.google.com/store/account/orderhistory">
+                    play.google.com
                   </A>
                   . This does not limit any rights you have under consumer law.
                 </P>
@@ -382,14 +386,19 @@ export const support: DocumentPage = {
               answer: (
                 <>
                   <P>
-                    Cancel any Plus or Prime subscription in your App Store
-                    settings first. Deleting your account does not cancel it.
-                    Then open Profile, Settings, Delete account.
+                    Cancel any Plus or Prime subscription in your App Store or
+                    Google Play subscriptions first. Deleting your account does
+                    not cancel it. Then open Profile, Settings, Delete account.
                   </P>
                   <P>
                     Your profile, photos, matches and messages are removed for
                     good. Some safety records stay for two years.{" "}
                     <A href="/privacy#retention">See what stays.</A>
+                  </P>
+                  <P>
+                    <A href="/delete-account">
+                      All the steps, with or without the app
+                    </A>
                   </P>
                 </>
               ),

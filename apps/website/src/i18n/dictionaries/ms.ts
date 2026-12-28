@@ -23,6 +23,7 @@ export const ms: Dictionary = {
     terms: "Terma Perkhidmatan",
     guidelines: "Garis Panduan Komuniti",
     support: "Bantuan",
+    childSafety: "Keselamatan kanak-kanak",
     updates: "Berita terkini",
   },
   store: {
@@ -344,6 +345,8 @@ export const ms: Dictionary = {
       terms: "Terma",
       community: "Komuniti",
       support: "Bantuan",
+      "child-safety": "Keselamatan kanak-kanak",
+      "delete-account": "Padam akaun",
       changelog: "Berita",
     },
     back: "Kembali ke laman utama",

@@ -13,13 +13,13 @@ export const operator = {
 };
 
 /** The same day for the sitemap. Change both together. */
-export const lastUpdatedOn = "2026-12-25";
+export const lastUpdatedOn = "2026-12-28";
 
 /** The day the pages were last changed, shown under each title. */
 export const lastUpdated = {
-  en: "25 December 2026",
-  id: "25 Desember 2026",
-  ms: "25 Disember 2026",
+  en: "28 December 2026",
+  id: "28 Desember 2026",
+  ms: "28 Disember 2026",
 };
 
 /** The privacy notice was revised separately from the other documents. */

@@ -24,6 +24,7 @@ export const en = {
     terms: "Terms of service",
     guidelines: "Community guidelines",
     support: "Support",
+    childSafety: "Child safety",
     updates: "Updates",
   },
   store: {
@@ -345,6 +346,8 @@ export const en = {
       terms: "Terms",
       community: "Community",
       support: "Support",
+      "child-safety": "Child safety",
+      "delete-account": "Delete your account",
       changelog: "Updates",
     },
     back: "Back to the home page",
