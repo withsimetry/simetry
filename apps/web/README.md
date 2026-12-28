@@ -13,11 +13,9 @@ Vercel deploys this package from the monorepo root `apps/web`. Push changes to
 the `staging` branch to create a Preview deployment. The stable staging domain
 is `https://web-stg.simetry.app` and is public so Apple's `form_post` callback
 can reach the app. Vercel Authentication is disabled for the whole project,
-which also makes generated Preview URLs public. The `web.simetry.app` domain
-is reserved for production and currently has no project mapping. The `main`
-branch is reserved for production after configuration and release review.
-Vercel currently skips builds from `main`. Do not push web changes to `main` as
-part of staging work.
+which also makes generated Preview URLs public. Pushes to `main` create the
+Production deployment at `https://web.simetry.app`, so check changes on staging
+first. See [the Vercel notes](../../docs/vercel-preview.md) for the release flow.
 
 The staging API URL and OAuth client IDs belong in Vercel's Preview environment.
 Never copy Apple signing material or provider secrets to the browser app. Do
@@ -67,8 +65,8 @@ ID, `web.simetry.app`, and the HTTPS return URL ending in `/oauth/apple`. Set
 that Services ID as `OAUTH_APPLE_CLIENT_ID` in Vercel Production. The backend
 must allow the same ID in `APPLE_CLIENT_IDS` and set `APPLE_WEB_CLIENT_ID` and
 `OAUTH_WEB_ORIGIN=https://web.simetry.app` in its production configuration.
-Do not enable the web Apple flow until the Services ID and domain ownership
-are verified.
+The Services ID in use is `app.simetry.web`. Verify a complete Apple sign-in
+and revocation on production before relying on it.
 
 Run `pnpm build` and `pnpm test:social` here for synthetic flows. Separately
 verify cancel, existing-account login, signup, linking and logout on staging

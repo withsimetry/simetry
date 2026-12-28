@@ -14,14 +14,18 @@ branch and is public. Vercel Authentication is disabled for the whole project,
 so generated Preview URLs are public too. Apple's public `form_post` callback
 can now reach the web app.
 
-Vercel classified the first deployment, from the `staging` branch, as a
-Production deployment. The `web.simetry.app` project domain has since been
-removed. Its DNS record still points to Vercel, so requests currently return
-Vercel's unassigned-domain 404. The default `simetry-web.vercel.app` alias
-still points to that first deployment from `staging` and is public while
-protection is disabled. The project's production branch remains `main`, and an
-Ignore Build Step currently skips builds from `main` until production setup is
-reviewed. Do not describe the production domain as a ready release.
+Pushes to `main` create Production deployments. `web.simetry.app` serves the
+latest one and is public. A push to `main` that touches the web app therefore
+goes live, so check the change on `web-stg.simetry.app` first. The default
+`simetry-web.vercel.app` alias is public too, but it shows no provider buttons
+because it is not the canonical origin.
+
+## Release flow
+
+Land work on `staging`, check it on `web-stg.simetry.app`, then bring the same
+commits to `main` with a fast-forward or a normal merge. Do not squash
+`staging` into `main`: Git then loses the shared history and the next merge
+conflicts on every web app file.
 
 ## Staging configuration
 
@@ -39,11 +43,22 @@ The staging backend must also allowlist `app.simetry.stg.web` in
 `APPLE_CLIENT_IDS` while retaining its existing mobile IDs. Verify Apple grant
 exchange and revocation using the staging backend before release.
 
-## Production gate
+## Production configuration
 
-`web.simetry.app` is not assigned to a Vercel project. Production OAuth values
-and a production API configuration are not in place. Keep production builds
-skipped until the app's production setup is reviewed and configured.
+Set these values on the `simetry-web` Production environment only:
+
+- `SIMETRY_API_URL` points to `https://api.simetry.app`.
+- `SIMETRY_WEB_ORIGIN` is `https://web.simetry.app`.
+- Microsoft uses the production registration. Google and LinkedIn currently
+  use the same client IDs as staging.
+- LinkedIn's gateway callback is
+  `https://api.simetry.app/v1/auth/linkedin/callback`.
+- Apple's Services ID is `app.simetry.web`, with the production web origin and
+  `/oauth/apple` callback.
+
+The production site offers all four providers. A complete sign-in with each
+one on `web.simetry.app` has not been recorded yet. Verify them with real test
+identities, along with Apple grant exchange and revocation.
 
 ## Staging access decision
 
@@ -53,7 +68,3 @@ staging domain public. Generated Preview URLs are public while that setting is
 off. Vercel lists custom environments for Pro and Enterprise. If the team gets
 access to that feature, a `staging` custom environment can allow the staging
 domain to be public while restoring authentication to Preview URLs.
-
-Before opening production, confirm the web app has been reviewed and merged to
-`main`, configure production-only API and OAuth values in Vercel, then remove
-the temporary `main` Ignore Build Step.
