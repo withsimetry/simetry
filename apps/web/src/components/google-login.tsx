@@ -14,8 +14,9 @@ type Identity = {
 };
 
 /**
- * Google only signs people in through a button it draws itself, in its own size
- * and language. That button lies unseen over ours and takes the click.
+ * Google only signs people in through a button it draws itself, and ignores
+ * clicks when that button is hidden. So this shows Google's own round logo
+ * button at the size of ours. Until it arrives, a faded logo holds the place.
  */
 export function GoogleLogin({
   label,
@@ -76,15 +77,17 @@ export function GoogleLogin({
       />
       <div
         title={label}
-        className={`${round} relative overflow-hidden focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent`}
+        className={`relative rounded-full focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent ${ready ? "size-14 overflow-hidden" : round}`}
       >
-        <span className={`transition-opacity ${ready ? "" : "opacity-40"}`}>
-          <ProviderMark name="google" />
-        </span>
+        {!ready && (
+          <span className="opacity-40">
+            <ProviderMark name="google" />
+          </span>
+        )}
         {/* Google's circle is 40px wide and ours is 56px. */}
         <div
           ref={button}
-          className="absolute inset-0 grid scale-140 place-items-center opacity-0"
+          className="absolute inset-0 grid scale-140 place-items-center [&_svg]:size-full"
         />
       </div>
     </>
