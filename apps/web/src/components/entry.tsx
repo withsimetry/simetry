@@ -22,9 +22,9 @@ import type { Provider } from "@/lib/providers";
 import { fromHash, home as screen } from "@/lib/routes";
 import { useStepBack, useStepFocus } from "@/lib/step";
 import { Campuses } from "./campuses";
-import { GoogleLogin } from "./google-login";
 import { Loader, LogOut, Refresh, Shield } from "./icons";
 import { LogoPlayground } from "./logo-playground";
+import { ProviderRow } from "./provider-row";
 import { StepFrame } from "./step-frame";
 import {
   Button,
@@ -35,7 +35,6 @@ import {
   Otp,
   Password,
   passwordLength,
-  pill,
   prominent,
   Title,
 } from "./ui";
@@ -61,12 +60,6 @@ type Stage =
   | "proofSend"
   | "locked"
   | "retry";
-const providerLabel = {
-  google: "loginGoogle",
-  apple: "loginApple",
-  microsoft: "loginMicrosoft",
-  linkedin: "loginLinkedIn",
-} as const;
 type Props = {
   initial: Language;
   words: Words;
@@ -560,27 +553,7 @@ export function Entry({ initial, words, signedIn, providers, next }: Props) {
                           !linking && (
                             <>
                               {providers.length > 0 && (
-                                <div className="space-y-2 mt-5">
-                                  <p className="text-center text-foreground-muted text-sm">
-                                    {t.loginOtherWays}
-                                  </p>
-                                  {providers.map((p) =>
-                                    p === "google" ? (
-                                      <GoogleLogin
-                                        key={p}
-                                        error={t.signInProviderRefused}
-                                      />
-                                    ) : (
-                                      <a
-                                        key={p}
-                                        className={`${pill("secondary")} w-full`}
-                                        href={`/oauth/${p}?start=1`}
-                                      >
-                                        {t[providerLabel[p]]}
-                                      </a>
-                                    ),
-                                  )}
-                                </div>
+                                <ProviderRow offered={providers} t={t} />
                               )}
                               <p className="text-center text-sm text-foreground-muted mt-6">
                                 {step === "login" ? t.new : t.returning}{" "}

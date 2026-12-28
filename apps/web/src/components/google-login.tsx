@@ -2,6 +2,7 @@
 
 import Script from "next/script";
 import { useRef, useState } from "react";
+import { ProviderMark, round } from "./provider-mark";
 
 type Identity = {
   initialize(settings: {
@@ -12,9 +13,19 @@ type Identity = {
   renderButton(node: HTMLElement, options: Record<string, string>): void;
 };
 
-export function GoogleLogin({ error }: { error: string }) {
+/**
+ * Google only signs people in through a button it draws itself, in its own size
+ * and language. That button lies unseen over ours and takes the click.
+ */
+export function GoogleLogin({
+  label,
+  fail,
+}: {
+  label: string;
+  fail: () => void;
+}) {
   const button = useRef<HTMLDivElement>(null);
-  const [failed, fail] = useState(false);
+  const [ready, show] = useState(false);
   async function render() {
     const node = button.current;
     try {
@@ -47,13 +58,13 @@ export function GoogleLogin({ error }: { error: string }) {
         },
       });
       id.renderButton(node, {
-        theme: "outline",
+        type: "icon",
         size: "large",
-        shape: "pill",
-        text: "continue_with",
+        shape: "circle",
       });
+      show(true);
     } catch {
-      fail(true);
+      fail();
     }
   }
   return (
@@ -61,14 +72,21 @@ export function GoogleLogin({ error }: { error: string }) {
       <Script
         src="https://accounts.google.com/gsi/client"
         onReady={() => void render()}
-        onError={() => fail(true)}
+        onError={fail}
       />
-      <div className="flex justify-center" ref={button} />
-      {failed && (
-        <p role="alert" className="text-center text-sm">
-          {error}
-        </p>
-      )}
+      <div
+        title={label}
+        className={`${round} relative overflow-hidden focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent`}
+      >
+        <span className={`transition-opacity ${ready ? "" : "opacity-40"}`}>
+          <ProviderMark name="google" />
+        </span>
+        {/* Google's circle is 40px wide and ours is 56px. */}
+        <div
+          ref={button}
+          className="absolute inset-0 grid scale-140 place-items-center opacity-0"
+        />
+      </div>
     </>
   );
 }
