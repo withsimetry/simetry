@@ -175,8 +175,6 @@
   "join": "Join Simetry",
   "welcome": "Welcome back",
   "when": "When’s your birthday?",
-  "repeat": "Confirm password",
-  "mismatch": "Passwords don’t match.",
   "invalid": "Check your details and try again.",
   "expired": "Your session has ended. Sign in again.",
   "resume": "Start again",
@@ -700,5 +698,14 @@
   "unsavedKept": "You have changes that aren’t saved yet.",
   "discardChanges": "Discard changes",
   "planOffSearch": "Search universities",
-  "interestsEdit": "What you’re into"
+  "interestsEdit": "What you’re into",
+  "storyDating": "Like someone on your campus. If they like you back, you can chat.",
+  "storyPlans": "Find company for anything. Post or join, then chat as a group.",
+  "chosenCount": "You have chosen {count} of {max}.",
+  "ageLine": "You are {age}.",
+  "birthDay": "Day",
+  "birthMonth": "Month",
+  "birthYear": "Year",
+  "characterCount": "{length} of {max}",
+  "birthdayHint": "Scroll to your birth date."
 }

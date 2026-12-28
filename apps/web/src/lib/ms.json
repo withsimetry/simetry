@@ -175,8 +175,6 @@
   "join": "Sertai Simetry",
   "welcome": "Selamat kembali",
   "when": "Bilakah hari lahir anda?",
-  "repeat": "Sahkan kata laluan",
-  "mismatch": "Kata laluan tidak sepadan.",
   "invalid": "Semak maklumat anda dan cuba lagi.",
   "expired": "Sesi anda tamat. Log masuk semula.",
   "resume": "Mula semula",
@@ -700,5 +698,14 @@
   "unsavedKept": "Ada perubahan yang belum disimpan.",
   "discardChanges": "Buang perubahan",
   "planOffSearch": "Cari universiti",
-  "interestsEdit": "Yang anda suka"
+  "interestsEdit": "Yang anda suka",
+  "storyDating": "Like seseorang di kampus anda. Kalau dia like balik, anda boleh bersembang.",
+  "storyPlans": "Cari teman untuk apa sahaja. Siarkan atau sertai, kemudian bersembang dalam kumpulan.",
+  "chosenCount": "Anda sudah pilih {count} daripada {max}.",
+  "ageLine": "Umur anda {age} tahun.",
+  "birthDay": "Hari",
+  "birthMonth": "Bulan",
+  "birthYear": "Tahun",
+  "characterCount": "{length} daripada {max}",
+  "birthdayHint": "Skrol ke tarikh lahir anda."
 }

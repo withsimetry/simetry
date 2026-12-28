@@ -1,4 +1,5 @@
 "use client";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import {
   type FormEvent,
@@ -19,10 +20,12 @@ import {
 } from "@/lib/client";
 import type { Provider } from "@/lib/providers";
 import { fromHash, home as screen } from "@/lib/routes";
+import { useStepBack, useStepFocus } from "@/lib/step";
 import { Campuses } from "./campuses";
 import { GoogleLogin } from "./google-login";
-import { Back, Check, LogOut, Shield } from "./icons";
-import { Setup } from "./setup";
+import { Loader, LogOut, Refresh, Shield } from "./icons";
+import { LogoPlayground } from "./logo-playground";
+import { StepFrame } from "./step-frame";
 import {
   Button,
   field,
@@ -31,10 +34,15 @@ import {
   link,
   Otp,
   Password,
+  passwordLength,
+  pill,
   prominent,
   Title,
 } from "./ui";
+import { DateWheel } from "./wheel";
 
+// Most visits end at signing in, so the questions wait until they are needed.
+const Setup = dynamic(() => import("./setup").then((m) => m.Setup));
 type Stage =
   | "welcome"
   | "login"
@@ -75,6 +83,7 @@ export function Entry({ initial, words, signedIn, providers, next }: Props) {
   const [campus, university] = useState("");
   const [reset, resetMode] = useState(false);
   const [birthday, birth] = useState("");
+  const [day, turn] = useState("");
   const [needsCampus, requireCampus] = useState(false);
   const [provider, fromProvider] = useState(false);
   const [linking, setLinking] = useState(false);
@@ -84,9 +93,12 @@ export function Entry({ initial, words, signedIn, providers, next }: Props) {
   const [notice, notify] = useState("");
   const [delay, countdown] = useState(0);
   const [attempt, key] = useState(0);
+  const [account, own] = useState<{ id: string; campus_id?: string }>();
+  const box = useRef<HTMLDivElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const start = useRef(false);
   function go(to: Stage) {
+    turn("");
     fail("");
     notify("");
     stage(to);
@@ -122,6 +134,7 @@ export function Entry({ initial, words, signedIn, providers, next }: Props) {
       go("retry");
       throw new Error();
     }
+    own(account);
     go(
       !account.guidelines_accepted
         ? "guidelines"
@@ -172,6 +185,9 @@ export function Entry({ initial, words, signedIn, providers, next }: Props) {
         fail(t.expired);
       } else {
         if (err instanceof ApiError && err.action === "account") go("retry");
+        // A wrong code is typed again from the start.
+        if (err instanceof ApiError && err.status < 500 && otp)
+          key((k) => k + 1);
         fail(err instanceof ApiError ? err.messageFor(t) : t.errorNetwork);
       }
     } finally {
@@ -312,7 +328,6 @@ export function Entry({ initial, words, signedIn, providers, next }: Props) {
           notify(t.campusRequestSentTitle);
           return;
         case "birthday": {
-          const day = value("birth");
           const today = new Date();
           const years = today.getUTCFullYear() - Number(day.slice(0, 4));
           if (
@@ -333,13 +348,9 @@ export function Entry({ initial, words, signedIn, providers, next }: Props) {
           return;
         }
         case "password":
-          if (password !== value("confirm")) {
-            fail(t.mismatch);
-            return;
-          }
           if (
-            Array.from(password).length < 12 ||
-            Array.from(password).length > 128
+            Array.from(password).length < passwordLength.min ||
+            Array.from(password).length > passwordLength.max
           ) {
             fail(t.passwordChooseAnother);
             return;
@@ -385,6 +396,7 @@ export function Entry({ initial, words, signedIn, providers, next }: Props) {
           } as Partial<Record<Stage, number>>
         )[step];
   const first = step === "welcome";
+  const waiting = step === "loading" || step === "setup";
   const otp = ["code", "proof", "campusCode"].includes(step);
   const codeTo = step === "campusCode" ? campus : email;
   const back: Partial<Record<Stage, Stage>> = {
@@ -400,13 +412,26 @@ export function Entry({ initial, words, signedIn, providers, next }: Props) {
     proof: "proofSend",
     proofSend: "welcome",
   };
+  const target = back[step];
+  const goBack =
+    target && !busy
+      ? () => {
+          if (target === "welcome") return home();
+          if (step === "reset") resetMode(false);
+          go(target);
+        }
+      : undefined;
+  useStepBack(step === "setup" ? undefined : goBack);
+  useStepFocus(box, `${step}${attempt}`, busy);
   const action =
     step === "login"
       ? t.passwordSignInAction
       : otp
         ? t.signInVerify
         : step === "password"
-          ? t.passwordSave
+          ? birthday && !reset
+            ? t.continueAction
+            : t.passwordSave
           : step === "guidelines"
             ? t.guidelinesAccept
             : step === "request"
@@ -421,25 +446,9 @@ export function Entry({ initial, words, signedIn, providers, next }: Props) {
   const logout = () => dialog.current?.showModal();
   return (
     <>
-      <main className="flex flex-col min-h-svh max-w-[1320px] mx-auto md:px-10 lg:px-12">
-        <header className="flex justify-between items-center px-6 py-4 md:px-0 md:py-7">
-          {back[step] ? (
-            <button
-              type="button"
-              className="rounded-full bg-surface-muted size-10 grid place-items-center"
-              disabled={busy}
-              aria-label={t.back}
-              onClick={() => {
-                if (back[step] === "welcome") home();
-                else {
-                  if (step === "reset") resetMode(false);
-                  go(back[step] ?? "welcome");
-                }
-              }}
-            >
-              <Back />
-            </button>
-          ) : (
+      <main className="min-h-svh bg-canvas lg:grid lg:grid-cols-[minmax(0,1fr)_44%]">
+        <div className="flex min-h-svh min-w-0 flex-col">
+          <header className="flex h-16 shrink-0 items-center justify-between gap-3 px-6 lg:h-[88px] lg:px-10">
             <Image
               src="/logo.svg"
               alt="Simetry"
@@ -447,122 +456,188 @@ export function Entry({ initial, words, signedIn, providers, next }: Props) {
               height={32}
               className="w-24 md:w-28"
             />
-          )}
-          {back[step] && !signupStep && (
-            <Image
-              src="/logo.svg"
-              alt="Simetry"
-              width={98}
-              height={28}
-              className="absolute left-1/2 -translate-x-1/2 hidden md:block"
-            />
-          )}
-          {signupStep && (
-            <div
-              className="mx-4 flex-1 flex gap-1.5 max-w-sm"
-              role="progressbar"
-              aria-label={t.onboardingProgress}
-              aria-valuemin={0}
-              aria-valuenow={signupStep}
-              aria-valuemax={5}
-            >
-              {[1, 2, 3, 4, 5].map((i) => (
-                <span
-                  key={i}
-                  className={`h-1 flex-1 rounded-full ${i <= signupStep ? "bg-accent" : "bg-surface-muted"}`}
-                />
-              ))}
-            </div>
-          )}
-          <div className="flex items-center gap-3">
-            <Locale lang={lang} change={change} t={t} />
-            {member && (
-              <button
-                type="button"
-                aria-label={t.signOut}
-                onClick={logout}
-                className="rounded-full p-2 hover:bg-canvas"
-              >
-                <LogOut size={19} />
-              </button>
-            )}
-          </div>
-        </header>
-        <div
-          className={`flex flex-1 flex-col md:pb-10 lg:pb-16 ${step === "setup" ? "" : "md:grid md:grid-cols-2 md:gap-10 lg:gap-20"}`}
-        >
-          {step !== "setup" && (
-            <div className={first ? "flex flex-1" : "hidden md:flex"}>
-              <Campuses />
-            </div>
-          )}
-          <section
-            className={`flex flex-col w-full mx-auto max-w-[500px] ${first ? "md:justify-center" : "max-md:flex-1"}`}
-          >
-            <div
-              className={`w-full px-6 md:px-0 lg:px-5 py-4 ${first ? "" : "md:my-auto"}`}
-            >
-              {notice && (
-                <p
-                  aria-live="polite"
-                  className="rounded-xl bg-accent-soft p-4 mb-5 text-sm"
+            <div className="flex items-center gap-1 sm:gap-2">
+              {!first && (
+                <a
+                  href={`${legal}/support`}
+                  aria-label={t.legalSupport}
+                  className="flex min-h-11 items-center gap-2 rounded-full px-3 text-sm hover:bg-surface-muted"
+                  target="_blank"
+                  rel="noreferrer"
                 >
-                  {notice}
-                </p>
+                  <Shield size={18} />
+                  <span className="max-sm:hidden">{t.legalSupport}</span>
+                </a>
               )}
-              {first ? (
-                <div className="text-center">
-                  <h1 className="text-[clamp(34px,10vw,40px)] md:text-[clamp(40px,4vw,56px)] leading-[1.1] tracking-[-.04em] text-balance">
-                    {t.welcomeHeadline}
-                  </h1>
-                  <p className="text-foreground-muted text-lg leading-[27px] tracking-[-.015em] mt-3 mb-6 text-balance">
-                    {t.welcomeBody}
-                  </p>
-                  <div className="space-y-2">
-                    <Button charcoal onClick={() => go("register")}>
-                      {t.welcomeAction}
-                    </Button>
-                    <Button secondary onClick={() => go("login")}>
-                      {t.welcomeReturningAction}
-                    </Button>
-                  </div>
-                </div>
-              ) : step === "setup" ? (
-                <Setup
-                  t={t}
-                  pendingName={name}
-                  display={(profile) => {
-                    signal();
-                    location.replace(
-                      next ??
-                        fromHash(location.hash) ??
-                        screen(profile.visible),
-                    );
-                  }}
-                  expired={() => {
-                    setMember(false);
-                    home();
-                    fail(t.expired);
-                  }}
-                />
-              ) : step === "loading" ? (
-                <p
-                  aria-live="polite"
-                  className="animate-pulse rounded-2xl bg-canvas p-10"
+              <Locale lang={lang} change={change} t={t} />
+              {member && (
+                <button
+                  type="button"
+                  aria-label={t.signOut}
+                  title={t.signOut}
+                  onClick={logout}
+                  className="grid size-11 place-items-center rounded-full hover:bg-surface-muted"
                 >
-                  {t.busy}
-                </p>
-              ) : (
-                <form
-                  key={attempt}
-                  onSubmit={submit}
-                  className="motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-right-4 duration-200"
+                  <LogOut size={19} />
+                </button>
+              )}
+            </div>
+          </header>
+          {step === "setup" && account ? (
+            <Setup
+              t={t}
+              lang={lang}
+              account={account}
+              pendingName={name}
+              change={change}
+              logout={logout}
+              display={(profile) => {
+                signal();
+                location.replace(
+                  next ?? fromHash(location.hash) ?? screen(profile.visible),
+                );
+              }}
+              expired={() => {
+                setMember(false);
+                home();
+                fail(t.expired);
+              }}
+            />
+          ) : (
+            <form className="flex flex-1 flex-col" onSubmit={submit}>
+              <fieldset disabled={busy} className="contents">
+                <StepFrame
+                  box={box}
+                  label={t.onboardingProgress}
+                  back={back[step] && { label: t.back, run: goBack }}
+                  progress={
+                    signupStep
+                      ? { at: signupStep, of: 5, parts: true }
+                      : undefined
+                  }
+                  footer={
+                    waiting ? undefined : (
+                      <>
+                        {error && (
+                          <div
+                            role="alert"
+                            className="mb-3 rounded-2xl bg-[#fdecea] p-4 text-center text-sm text-destructive"
+                          >
+                            {error}{" "}
+                            {!member && !first && (
+                              <button
+                                className="underline"
+                                type="button"
+                                onClick={home}
+                              >
+                                {t.resume}
+                              </button>
+                            )}
+                          </div>
+                        )}
+
+                        {first ? (
+                          <div className="space-y-3">
+                            <Button charcoal onClick={() => go("register")}>
+                              {t.welcomeAction}
+                            </Button>
+                            <Button secondary onClick={() => go("login")}>
+                              {t.welcomeReturningAction}
+                            </Button>
+                          </div>
+                        ) : (
+                          <Button
+                            busy={busy}
+                            disabled={
+                              (step === "login" && !email) ||
+                              (step === "birthday" && !day)
+                            }
+                          >
+                            {step === "register" ? t.continueAction : action}
+                          </Button>
+                        )}
+                        {(step === "login" || step === "register") &&
+                          !linking && (
+                            <>
+                              {providers.length > 0 && (
+                                <div className="space-y-2 mt-5">
+                                  <p className="text-center text-foreground-muted text-sm">
+                                    {t.loginOtherWays}
+                                  </p>
+                                  {providers.map((p) =>
+                                    p === "google" ? (
+                                      <GoogleLogin
+                                        key={p}
+                                        error={t.signInProviderRefused}
+                                      />
+                                    ) : (
+                                      <a
+                                        key={p}
+                                        className={`${pill("secondary")} w-full`}
+                                        href={`/oauth/${p}?start=1`}
+                                      >
+                                        {t[providerLabel[p]]}
+                                      </a>
+                                    ),
+                                  )}
+                                </div>
+                              )}
+                              <p className="text-center text-sm text-foreground-muted mt-6">
+                                {step === "login" ? t.new : t.returning}{" "}
+                                <button
+                                  type="button"
+                                  className={link}
+                                  disabled={busy}
+                                  onClick={() =>
+                                    go(step === "login" ? "register" : "login")
+                                  }
+                                >
+                                  {step === "login"
+                                    ? t.welcomeAction
+                                    : t.passwordSignInAction}
+                                </button>
+                              </p>
+                            </>
+                          )}
+                      </>
+                    )
+                  }
                 >
-                  <fieldset disabled={busy} className="min-w-0">
-                    <div
-                      className={`flex flex-col gap-2 ${step === "login" || step === "register" ? "" : "max-md:min-h-[calc(100svh-172px)]"}`}
+                  {notice && (
+                    <p
+                      aria-live="polite"
+                      className="mb-6 rounded-2xl bg-accent-soft px-4 py-3 text-[15px] text-accent-deep"
                     >
-                      {(step === "register" || otp) && (
+                      {notice}
+                    </p>
+                  )}
+
+                  {first ? (
+                    <div className="flex flex-1 flex-col text-center lg:justify-center">
+                      <div className="flex flex-1 items-center justify-center lg:hidden">
+                        <Campuses />
+                      </div>
+                      <h1 className="text-[40px] leading-[1.1] tracking-[-.04em] text-balance lg:text-[56px] lg:leading-[1.05]">
+                        {t.welcomeHeadline}
+                      </h1>
+                      <p className="mt-3 text-lg leading-[1.5] tracking-[-.015em] text-foreground-muted text-balance">
+                        {t.welcomeBody}
+                      </p>
+                    </div>
+                  ) : waiting ? (
+                    <p
+                      aria-live="polite"
+                      className="flex flex-1 items-center justify-center gap-3 text-foreground-muted"
+                    >
+                      <Loader className="motion-safe:animate-spin" />
+                      {t.busy}
+                    </p>
+                  ) : (
+                    <div
+                      key={attempt}
+                      className="flex flex-col gap-2 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-right-4 duration-200"
+                    >
+                      {(step === "register" || step === "campus" || otp) && (
                         <Image
                           src={
                             otp
@@ -572,7 +647,7 @@ export function Entry({ initial, words, signedIn, providers, next }: Props) {
                           alt=""
                           width={80}
                           height={80}
-                          className="size-20 [@media(max-height:530px)]:hidden"
+                          className="mb-2 size-20 [@media(max-height:640px)]:hidden"
                         />
                       )}
                       {["login", "register", "reset"].includes(step) && (
@@ -600,6 +675,7 @@ export function Entry({ initial, words, signedIn, providers, next }: Props) {
                             autoComplete="email"
                             value={email}
                             readOnly={linking}
+                            data-focus
                             onChange={(e) => address(e.target.value.trim())}
                             placeholder={t.signInEmailHint}
                             required
@@ -639,11 +715,12 @@ export function Entry({ initial, words, signedIn, providers, next }: Props) {
                           </Title>
                           <Otp label={t.signInCodeLabel} />
                           <button
-                            className={link}
+                            className={`${link} mx-auto mt-6 gap-2`}
                             type="button"
                             disabled={delay > 0}
                             onClick={() => run(() => send(step))}
                           >
+                            <Refresh size={20} />
                             {delay
                               ? t.resendIn.replace("{seconds}", String(delay))
                               : t.resendCode}
@@ -653,28 +730,25 @@ export function Entry({ initial, words, signedIn, providers, next }: Props) {
                       {step === "birthday" && (
                         <>
                           <Title desc={t.signInBirthDateNote}>{t.when}</Title>
-                          <input
-                            className={field}
-                            type="date"
-                            aria-label={t.when}
-                            name="birth"
-                            required
-                            min="1900-01-01"
-                            defaultValue={birthday}
-                          />
+                          <DateWheel t={t} lang={lang} change={turn} />
                         </>
                       )}
                       {step === "password" && (
                         <>
-                          <Title
-                            desc={t.passwordMinimum.replace("{minimum}", "12")}
-                          >
+                          <Title desc={t.passwordPassphraseTip}>
                             {reset
                               ? t.passwordResetTitle
                               : t.passwordCreateTitle}
                           </Title>
+                          {/* So a password manager saves it with its address. */}
+                          <input
+                            type="email"
+                            autoComplete="username"
+                            value={email}
+                            readOnly
+                            hidden
+                          />
                           <Password t={t} />
-                          <Password t={t} repeat />
                         </>
                       )}
                       {step === "campus" && (
@@ -687,6 +761,7 @@ export function Entry({ initial, words, signedIn, providers, next }: Props) {
                             value={campus}
                             onChange={(e) => university(e.target.value.trim())}
                             placeholder={t.campusEmailHint}
+                            data-focus
                             required
                             className={prominent}
                           />
@@ -705,7 +780,12 @@ export function Entry({ initial, words, signedIn, providers, next }: Props) {
                             {t.campusRequestOpen}
                           </Title>
                           <Label title={t.campusRequestName}>
-                            <input required name="name" className={field} />
+                            <input
+                              required
+                              data-focus
+                              name="name"
+                              className={field}
+                            />
                           </Label>
                           <Label title={t.campusRequestDomain}>
                             <input
@@ -720,6 +800,13 @@ export function Entry({ initial, words, signedIn, providers, next }: Props) {
                       )}
                       {step === "guidelines" && (
                         <>
+                          <Image
+                            src="/kindness_still.png"
+                            alt=""
+                            width={144}
+                            height={144}
+                            className="mb-2 size-28 [@media(max-height:640px)]:hidden"
+                          />
                           <Title>{t.guidelinesTitle}</Title>
                           {[
                             t.guidelinesRespect,
@@ -728,9 +815,8 @@ export function Entry({ initial, words, signedIn, providers, next }: Props) {
                           ].map((item) => (
                             <p
                               key={item}
-                              className="flex gap-3 text-foreground-secondary"
+                              className="mb-3 text-lg leading-[1.5] text-foreground-secondary"
                             >
-                              <Check className="text-accent" />
                               {item}
                             </p>
                           ))}
@@ -800,89 +886,14 @@ export function Entry({ initial, words, signedIn, providers, next }: Props) {
                           {t.signupLegalSuffix}
                         </p>
                       )}
-                      <div className="pt-4 max-md:mt-auto">
-                        <Button
-                          busy={busy}
-                          disabled={step === "login" && !email}
-                        >
-                          {step === "register" ? t.continueAction : action}
-                        </Button>
-                      </div>
                     </div>
-                  </fieldset>
-                  {(step === "login" || step === "register") && !linking && (
-                    <>
-                      {providers.length > 0 && (
-                        <div className="space-y-2 mt-5">
-                          <p className="text-center text-foreground-muted text-sm">
-                            {t.loginOtherWays}
-                          </p>
-                          {providers.map((p) =>
-                            p === "google" ? (
-                              <GoogleLogin
-                                key={p}
-                                error={t.signInProviderRefused}
-                              />
-                            ) : (
-                              <a
-                                key={p}
-                                className="block p-3 rounded-full border border-divider text-center hover:bg-canvas"
-                                href={`/oauth/${p}?start=1`}
-                              >
-                                {t[providerLabel[p]]}
-                              </a>
-                            ),
-                          )}
-                        </div>
-                      )}
-                      <p className="text-center text-sm text-foreground-muted mt-6">
-                        {step === "login" ? t.new : t.returning}{" "}
-                        <button
-                          type="button"
-                          className={link}
-                          disabled={busy}
-                          onClick={() =>
-                            go(step === "login" ? "register" : "login")
-                          }
-                        >
-                          {step === "login"
-                            ? t.welcomeAction
-                            : t.passwordSignInAction}
-                        </button>
-                      </p>
-                    </>
                   )}
-                </form>
-              )}
-              {error && (
-                <div
-                  role="alert"
-                  className="rounded-2xl text-sm bg-[#fdecea] text-destructive p-4 mt-4"
-                >
-                  {error}{" "}
-                  {!member && !first && (
-                    <button className="underline" type="button" onClick={home}>
-                      {t.resume}
-                    </button>
-                  )}
-                </div>
-              )}
-            </div>
-            {!first && (
-              <div className="flex mt-auto justify-center items-center gap-2 text-sm text-foreground-muted py-1">
-                <Shield size={16} />
-                <a
-                  href={`${legal}/support`}
-                  className="inline-flex min-h-11 items-center hover:underline"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {t.legalSupport}
-                </a>
-              </div>
-            )}
-          </section>
+                </StepFrame>
+              </fieldset>
+            </form>
+          )}
         </div>
+        <LogoPlayground />
       </main>
       <dialog
         ref={dialog}
@@ -902,6 +913,7 @@ export function Entry({ initial, words, signedIn, providers, next }: Props) {
                     return;
                   }
                 }
+                sessionStorage.clear();
                 signal();
                 location.replace("/");
               })

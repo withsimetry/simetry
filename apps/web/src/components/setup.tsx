@@ -1,9 +1,19 @@
-import { type FormEvent, useEffect, useEffectEvent, useState } from "react";
+"use client";
+import Image from "next/image";
 import {
+  type FormEvent,
+  type ReactNode,
+  useEffect,
+  useEffectEvent,
+  useRef,
+  useState,
+} from "react";
+import {
+  facultyMark,
   genders,
   goals,
   habits,
-  interests,
+  interestGroups,
   politics,
   religion,
   smoking,
@@ -13,23 +23,19 @@ import {
   api,
   complete,
   type Details,
+  type Language,
   type Profile,
   type Words,
 } from "@/lib/client";
-import { prepare } from "@/lib/image";
-import { Back, Close, Plus } from "./icons";
-import { Photo } from "./photo";
-import {
-  Button,
-  Chip,
-  field,
-  Label,
-  link,
-  NextButton,
-  OptionRow,
-  subtle,
-  Title,
-} from "./ui";
+import { fill } from "@/lib/format";
+import { campus } from "@/lib/social";
+import { useStepBack, useStepFocus } from "@/lib/step";
+import { App, Bones, Problem, round } from "./app/kit";
+import { ChevronRight, Close, Loader, Plus } from "./icons";
+import { PhotoEditor } from "./profile/photo-editor";
+import { StepFrame } from "./step-frame";
+import { Button, Choice, field, link, prominent, Title } from "./ui";
+import { Wheel } from "./wheel";
 
 const marks: Record<string, string> = {
   woman: "👩",
@@ -41,29 +47,60 @@ const marks: Record<string, string> = {
   new_friends: "🤝",
   unsure: "🤷",
 };
+const height = { min: 130, usual: 165, max: 220 };
+const tallness = Array.from(
+  { length: height.max - height.min + 1 },
+  (_, i) => height.min + i,
+);
+const maxInterests = 5;
+const maxPrompts = 3;
+type Step =
+  | "faculty"
+  | "name"
+  | "story"
+  | "gender"
+  | "show"
+  | "goal"
+  | "height"
+  | "interests"
+  | "habits"
+  | "beliefs"
+  | "prompt"
+  | "photos";
+const optional: Step[] = ["height", "interests", "habits", "prompt"];
 type Props = {
   t: Words;
+  lang: Language;
+  account: { id: string; campus_id?: string };
   pendingName: string;
   display: (profile: Profile) => void;
   expired: () => void;
+  change: (lang: Language) => void;
+  logout: () => void;
 };
-export function Setup({ t, pendingName, display, expired }: Props) {
+
+export function Setup(props: Props) {
+  const { t, lang, account, pendingName, display, expired } = props;
   const [profile, set] = useState<Profile>({});
   const [faculties, options] = useState<{ id: string; name: string }[]>([]);
-  const [index, at] = useState(0);
-
-  const [loading, load] = useState(true);
+  const [step, at] = useState<Step>("name");
+  const [state, become] = useState<"loading" | "ready" | "failed">("loading");
   const [busy, working] = useState(false);
   const [error, fail] = useState("");
+  const [picking, pick] = useState(false);
+  const [tall, measure] = useState(height.usual);
+  const box = useRef<HTMLDivElement>(null);
+  const saved = `draft:setup:${account.id}`;
   const d = profile.details ?? {};
   const photos = profile.photo_ids ?? [];
+  const prompts = d.prompts ?? [];
   const dates = !d.intents?.length || d.intents.includes("dating");
-  const steps = [
-    ...(faculties.length ? ["faculty"] : []),
+  const steps: Step[] = [
+    ...(faculties.length ? (["faculty"] as const) : []),
     "name",
     "story",
     "gender",
-    ...(dates ? ["show", "goal"] : []),
+    ...(dates ? (["show", "goal"] as const) : []),
     "height",
     "interests",
     "habits",
@@ -71,61 +108,90 @@ export function Setup({ t, pendingName, display, expired }: Props) {
     "prompt",
     "photos",
   ];
-  const step = steps[index];
-  function details(data: Partial<Details>) {
-    set({ ...profile, details: { ...d, ...data } });
+  const index = Math.max(0, steps.indexOf(step));
+  const details = (next: Partial<Details>) =>
+    set((now) => ({ ...now, details: { ...now.details, ...next } }));
+  function move(by: number) {
+    fail("");
+    pick(false);
+    at(steps[index + by]);
   }
+  const back = state === "ready" && index > 0 && !busy;
+  useStepBack(back ? () => move(-1) : undefined);
+  useStepFocus(box, state === "ready" ? step : "");
   function problem(e: unknown) {
-    if (e instanceof ApiError && e.status === 401) {
-      expired();
-      return;
-    }
+    if (e instanceof ApiError && e.status === 401) return expired();
     fail(e instanceof ApiError ? e.messageFor(t) : t.errorNetwork);
   }
   async function init() {
-    load(true);
+    become("loading");
     fail("");
     try {
-      const result = await api("profile").catch((e) => {
-        if (e instanceof ApiError && e.status === 404)
-          return { profile: undefined };
-        throw e;
-      });
-      const p = result.profile ?? { display_name: pendingName };
-      set(p);
-      if (complete(p)) {
-        success(true);
-        display(p);
-        return;
-      }
-      const list = (await api("faculties")).faculties ?? [];
-      options(list);
-      success(true);
+      const [mine, listed] = await Promise.all([
+        api("profile").catch((e) => {
+          if (e instanceof ApiError && e.status === 404)
+            return { profile: undefined };
+          throw e;
+        }),
+        api("faculties"),
+      ]);
+      let p: Profile = mine.profile ?? { display_name: pendingName };
+      if (complete(p)) return display(p);
+      const list = listed.faculties ?? [];
+      const has = p.details;
+      let open: Step = list.length ? "faculty" : "name";
       if (
-        p.details?.onboarding_draft &&
+        has?.onboarding_draft &&
         p.display_name &&
-        (!list.length || p.details.faculty) &&
-        p.details.gender &&
-        p.details.intents?.length &&
-        (!p.details.intents.includes("dating") ||
-          (p.details.interested_in?.length && p.details.looking_for?.length))
+        (!list.length || has.faculty) &&
+        has.gender &&
+        has.intents?.length &&
+        has.religion &&
+        has.politics &&
+        (!has.intents.includes("dating") ||
+          (has.interested_in?.length && has.looking_for?.length))
       )
-        at(
-          (list.length ? 1 : 0) +
-            (p.details.intents.includes("dating") ? 10 : 8),
-        );
+        open = "photos";
+      try {
+        // What this tab knew before a reload is newer than the server.
+        const kept = JSON.parse(sessionStorage.getItem(saved) ?? "null");
+        if (kept) {
+          p = {
+            ...p,
+            display_name: kept.display_name,
+            details: { ...p.details, ...kept.details },
+          };
+          if (list.length || kept.step !== "faculty") open = kept.step;
+        }
+      } catch {}
+      set(p);
+      if (p.details?.height_cm) measure(p.details.height_cm);
+      options(list);
+      at(open);
+      become("ready");
     } catch (e) {
+      become("failed");
       problem(e);
-      return;
-    } finally {
-      load(false);
     }
   }
-  const [loaded, success] = useState(false);
   const initialize = useEffectEvent(init);
   useEffect(() => {
     void initialize();
   }, []);
+  useEffect(() => {
+    if (state !== "ready") return;
+    try {
+      sessionStorage.setItem(
+        saved,
+        JSON.stringify({
+          step,
+          display_name: profile.display_name,
+          details: profile.details,
+        }),
+      );
+    } catch {}
+  }, [saved, state, step, profile]);
+
   async function save(final: boolean, skip = false) {
     const result = await api("draft", {
       display_name: profile.display_name?.trim(),
@@ -133,398 +199,484 @@ export function Setup({ t, pendingName, display, expired }: Props) {
       visible: final && dates,
       details: {
         ...d,
-        ...(skip ? { prompts: [] } : {}),
+        prompts: skip
+          ? []
+          : prompts.map((p) => ({ ...p, answer: p.answer.trim() })),
         onboarding_draft: !final,
       },
     });
     if (!result.profile) throw Error();
-    set(result.profile);
     return result.profile;
   }
-  async function submit(e: FormEvent) {
-    e.preventDefault();
+  async function advance(skip = false) {
     if (busy) return;
     fail("");
+    if (step === "height") details({ height_cm: skip ? 0 : tall });
+    if (skip && step === "interests") details({ interests: [] });
+    if (skip && step === "habits") details({ drinking: "", smoking: "" });
     if (step === "prompt" || step === "photos") {
       working(true);
       try {
-        const saved = await save(step === "photos");
+        const next = await save(step === "photos", skip);
         if (step === "photos") {
-          display(saved);
-          return;
+          try {
+            sessionStorage.removeItem(saved);
+          } catch {}
+          // Stays busy: the page is leaving.
+          return display(next);
         }
+        set(next);
       } catch (e) {
-        problem(e);
-        return;
-      } finally {
         working(false);
+        return problem(e);
       }
-    }
-    at(index + 1);
-  }
-  async function photo(input: File | string) {
-    if (busy) return;
-    working(true);
-    fail("");
-    try {
-      if (typeof input === "string") {
-        await api("remove", { id: input });
-        set({ ...profile, photo_ids: photos.filter((id) => id !== input) });
-      } else {
-        const id = (await api("upload", await prepare(input))).photo_id;
-        if (!id) throw Error();
-        set({ ...profile, photo_ids: [...photos, id] });
-      }
-    } catch (e) {
-      problem(e);
-    } finally {
       working(false);
     }
+    move(1);
   }
-  if (loading)
-    return (
-      <div
-        aria-live="polite"
-        className="bg-canvas animate-pulse p-8 rounded-3xl"
-      >
-        {t.busy}
-      </div>
-    );
-  if (!loaded && error)
-    return (
-      <div className="space-y-4">
-        <p role="alert">{error}</p>
-        <Button onClick={init}>{t.tryAgain}</Button>
-      </div>
-    );
   const label = (id: string) =>
     (t.choiceLabel as Record<string, string>)[id] ?? id;
-  function choices(
-    field: "interests" | "looking_for" | "interested_in",
-    values: string[],
-    max: number,
-  ) {
-    const selected = d[field] ?? [];
-    const Choice = field === "interests" ? Chip : OptionRow;
-    return (
-      <div className="flex gap-3 flex-wrap">
-        {values.map((id) => (
+  const group = (title: string, children: ReactNode, shown = true) => (
+    <fieldset className="min-w-0">
+      <legend className={shown ? "mb-3 text-lg" : "sr-only"}>{title}</legend>
+      {children}
+    </fieldset>
+  );
+  const one = (
+    key: "gender" | "drinking" | "smoking" | "religion" | "politics",
+    title: string,
+    ids: string[],
+  ) => {
+    const row = key === "gender";
+    return group(
+      title,
+      <div className={row ? answers : "flex flex-wrap gap-2"}>
+        {ids.map((id) => (
           <Choice
-            emoji={marks[id]}
             key={id}
-            selected={selected.includes(id)}
-            disabled={selected.length >= max && !selected.includes(id)}
-            onClick={() =>
+            look={row ? "row" : "chip"}
+            name={key}
+            mark={row ? marks[id] : undefined}
+            checked={d[key] === id}
+            onChange={() => details({ [key]: id })}
+          >
+            {label(id)}
+          </Choice>
+        ))}
+      </div>,
+      !row,
+    );
+  };
+  const many = (
+    key: "interests" | "looking_for" | "interested_in",
+    title: string,
+    ids: string[],
+    max: number,
+  ) => {
+    const chosen = d[key] ?? [];
+    const row = key !== "interests";
+    return group(
+      title,
+      <div className={row ? answers : "flex flex-wrap gap-2"}>
+        {ids.map((id) => (
+          <Choice
+            key={id}
+            many
+            look={row ? "row" : "chip"}
+            mark={row ? marks[id] : undefined}
+            checked={chosen.includes(id)}
+            disabled={chosen.length >= max && !chosen.includes(id)}
+            onChange={() =>
               details({
-                [field]: selected.includes(id)
-                  ? selected.filter((item) => item !== id)
-                  : [...selected, id],
+                [key]: chosen.includes(id)
+                  ? chosen.filter((v) => v !== id)
+                  : [...chosen, id],
               })
             }
           >
             {label(id)}
           </Choice>
         ))}
-      </div>
+      </div>,
+      !row,
     );
-  }
-  function select(
-    key: "drinking" | "smoking" | "religion" | "politics",
-    title: string,
-    values: string[],
-  ) {
-    return (
-      <Label title={title}>
-        <select
-          className={field}
-          value={d[key] ?? ""}
-          onChange={(e) => details({ [key]: e.target.value })}
-        >
-          <option value="">{t.choose}</option>
-          {values.map((id) => (
-            <option key={id} value={id}>
-              {label(id)}
-            </option>
-          ))}
-        </select>
-      </Label>
-    );
-  }
-  const optional = ["height", "interests", "habits", "prompt"].includes(step);
-  const valid: Record<string, unknown> = {
-    name: profile.display_name?.trim(),
+  };
+  const valid: Record<Step, unknown> = {
     faculty: d.faculty,
+    name: profile.display_name?.trim(),
     story: d.intents?.length,
     gender: d.gender,
     show: d.interested_in?.length,
     goal: d.looking_for?.length,
-    height: d.height_cm,
-    interests: d.interests?.length === 5,
+    height: true,
+    interests: d.interests?.length === maxInterests,
     habits: d.drinking || d.smoking,
     beliefs: d.religion && d.politics,
-    prompt: d.prompts?.[0]?.answer.trim(),
+    prompt: prompts.length && prompts.every((p) => p.answer.trim()),
     photos: photos.length,
   };
-  const prompt = d.prompts?.[0];
-  const titles: Record<string, [string, string?]> = {
-    faculty: [t.onboardingFacultyTitle, t.onboardingFacultyBody],
+  const university = campus(account.campus_id);
+  const titles: Record<Step, [string, string?]> = {
+    faculty: [
+      t.onboardingFacultyTitle,
+      university
+        ? fill(t.onboardingFacultyVerified, { university })
+        : t.onboardingFacultyBody,
+    ],
     name: [t.onboardingNameTitle, t.onboardingNameBody],
-    story: [t.story],
+    story: [t.story, t.onboardingGenderBody],
     gender: [t.onboardingGenderTitle, t.onboardingGenderBody],
     show: [t.onboardingShowTitle, t.onboardingShowBody],
     goal: [t.onboardingGoalTitle, t.onboardingGoalBody],
     height: [t.onboardingHeightTitle],
-    interests: [t.onboardingInterestsTitle.replace("{count}", "5")],
+    interests: [
+      fill(t.onboardingInterestsTitle, { count: maxInterests }),
+      fill(t.chosenCount, {
+        count: d.interests?.length ?? 0,
+        max: maxInterests,
+      }),
+    ],
     habits: [t.onboardingHabitsTitle, t.onboardingHabitsBody],
     beliefs: [t.onboardingBeliefsTitle, t.onboardingBeliefsBody],
     prompt: [t.onboardingPromptsTitle, t.onboardingPromptsBody],
-    photos: [t.onboardingPhotosTitle, t.upload],
+    photos: [t.onboardingPhotosTitle, t.photoTipsBody],
+  };
+  const questions = t.promptQuestion as Record<string, string>;
+  const free = Object.keys(questions).filter(
+    (id) => !prompts.some((p) => p.prompt_id === id),
+  );
+  const answers = "grid gap-3";
+  const progress = { at: index + 1, of: steps.length };
+  if (state !== "ready")
+    return (
+      <StepFrame label={t.onboardingProgress}>
+        {state === "loading" ? (
+          <div className="space-y-4">
+            <p className="sr-only" aria-live="polite">
+              {t.busy}
+            </p>
+            <Bones className="h-10 w-3/4 rounded-xl" />
+            <Bones className="mb-8 h-6 w-1/2 rounded-xl" />
+            {[0, 1, 2, 3].map((i) => (
+              <Bones key={i} className="h-16 rounded-[20px]" />
+            ))}
+          </div>
+        ) : (
+          <div className="space-y-5">
+            <Problem>{error}</Problem>
+            <Button onClick={init}>{t.tryAgain}</Button>
+          </div>
+        )}
+      </StepFrame>
+    );
+  const person = {
+    ...profile,
+    account_id: account.id,
+    campus_id: account.campus_id,
   };
   return (
-    <form onSubmit={submit}>
-      <fieldset disabled={busy} className="min-w-0">
-        <div className="flex flex-col max-md:min-h-[calc(100svh-172px)]">
-          <div className="flex gap-4 items-center mb-8">
-            {index > 0 && (
-              <button
-                className="size-10 rounded-full bg-surface-muted grid place-items-center shrink-0"
-                aria-label={t.back}
-                type="button"
-                onClick={() => {
-                  at(index - 1);
-                  fail("");
-                }}
-              >
-                <Back />
-              </button>
-            )}
-            <progress
-              aria-label={t.onboardingProgress}
-              className="w-full h-1.5 appearance-none rounded-full overflow-hidden [&::-webkit-progress-bar]:bg-surface-muted [&::-webkit-progress-value]:bg-accent [&::-moz-progress-bar]:bg-accent"
-              max={steps.length}
-              value={index + 1}
-            />
-            <span className="font-mono text-xs text-foreground-muted">
-              {index + 1}/{steps.length}
-            </span>
-          </div>
+    <App.Provider
+      value={{
+        me: person,
+        t,
+        lang,
+        go: (route) => location.assign(`/${route}`),
+        back: () => move(-1),
+        update: (next) => set((now) => ({ ...now, ...next })),
+        refresh: () => {},
+        toast: () => {},
+        change: props.change,
+        logout: props.logout,
+      }}
+    >
+      <form
+        className="flex flex-1 flex-col"
+        onSubmit={(e: FormEvent) => {
+          e.preventDefault();
+          if (valid[step]) void advance();
+        }}
+      >
+        <StepFrame
+          box={box}
+          label={t.onboardingProgress}
+          progress={progress}
+          back={
+            index > 0
+              ? { label: t.back, run: busy ? undefined : () => move(-1) }
+              : undefined
+          }
+          footer={
+            <>
+              {error && (
+                <div className="mb-3">
+                  <Problem>{error}</Problem>
+                </div>
+              )}
+              <div className="flex items-center justify-between">
+                {optional.includes(step) ? (
+                  <button
+                    type="button"
+                    disabled={busy}
+                    className={`${link} -ml-3 min-h-11 px-3 text-base`}
+                    onClick={() => advance(true)}
+                  >
+                    {t.skip}
+                  </button>
+                ) : (
+                  <span />
+                )}
+                <button
+                  type="submit"
+                  aria-label={
+                    step === "photos" ? t.onboardingFinish : t.continueAction
+                  }
+                  title={
+                    step === "photos" ? t.onboardingFinish : t.continueAction
+                  }
+                  aria-busy={busy}
+                  disabled={busy || !valid[step]}
+                  className="grid size-[60px] place-items-center rounded-full bg-accent text-white transition enabled:hover:bg-[#1c3be0] enabled:active:scale-95 disabled:bg-surface-muted disabled:text-foreground-muted"
+                >
+                  {busy ? (
+                    <Loader size={28} className="motion-safe:animate-spin" />
+                  ) : (
+                    <ChevronRight size={32} />
+                  )}
+                </button>
+              </div>
+            </>
+          }
+        >
           <div
             key={step}
-            className="space-y-4 motion-safe:animate-in motion-safe:fade-in duration-300"
+            className="motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-right-4 duration-200"
           >
-            <Title desc={titles[step][1]}>{titles[step][0]}</Title>
-            {step === "faculty" && (
-              <select
-                className={field}
-                aria-label={t.onboardingFacultyTitle}
-                value={d.faculty ?? ""}
-                onChange={(e) => details({ faculty: e.target.value })}
-              >
-                <option value="">{t.choose}</option>
-                {faculties.map((f) => (
-                  <option key={f.id} value={f.id}>
-                    {f.name}
-                  </option>
-                ))}
-              </select>
-            )}
+            <Title
+              desc={
+                titles[step][1] && (
+                  <span aria-live={step === "interests" ? "polite" : undefined}>
+                    {titles[step][1]}
+                  </span>
+                )
+              }
+            >
+              {titles[step][0]}
+            </Title>
+            {step === "faculty" &&
+              group(
+                t.onboardingFacultyTitle,
+                <div className="grid gap-3">
+                  {faculties.map((f) => (
+                    <Choice
+                      key={f.id}
+                      look="row"
+                      name="faculty"
+                      mark={facultyMark(f.name)}
+                      checked={d.faculty === f.id}
+                      onChange={() => details({ faculty: f.id })}
+                    >
+                      {f.name}
+                    </Choice>
+                  ))}
+                </div>,
+                false,
+              )}
             {step === "name" && (
-              <Label title={t.onboardingNameLabel}>
-                <input
-                  className={field}
-                  autoComplete="given-name"
-                  maxLength={70}
-                  required
-                  value={profile.display_name ?? ""}
-                  onChange={(e) =>
-                    set({ ...profile, display_name: e.target.value })
-                  }
-                />
-              </Label>
+              <input
+                className={prominent}
+                aria-label={t.onboardingNameLabel}
+                placeholder={t.onboardingNameLabel}
+                autoComplete="given-name"
+                maxLength={70}
+                required
+                data-focus
+                value={profile.display_name ?? ""}
+                onChange={(e) =>
+                  set({ ...profile, display_name: e.target.value })
+                }
+              />
             )}
-            {step === "story" && (
-              <div className="flex gap-3 flex-wrap">
-                {[true, false].map((date) => (
-                  <OptionRow
-                    emoji={date ? "💞" : "🤝"}
-                    key={String(date)}
-                    selected={!!d.intents?.length && dates === date}
-                    onClick={() =>
-                      details({
-                        intents: date ? ["plans", "dating"] : ["plans"],
-                      })
-                    }
-                  >
-                    {date ? t.both : t.plans}
-                  </OptionRow>
-                ))}
-              </div>
-            )}
-            {step === "gender" && (
-              <div className="flex flex-wrap gap-3">
-                {genders.map((id) => (
-                  <OptionRow
-                    emoji={marks[id]}
-                    key={id}
-                    selected={id === d.gender}
-                    onClick={() => details({ gender: id })}
-                  >
-                    {label(id)}
-                  </OptionRow>
-                ))}
-              </div>
-            )}
-            {step === "show" && choices("interested_in", genders, 3)}
-            {step === "goal" && choices("looking_for", goals, 2)}
+            {step === "story" &&
+              group(
+                t.story,
+                <div className="grid gap-4">
+                  {[true, false].map((date) => (
+                    <Choice
+                      key={String(date)}
+                      look="card"
+                      name="story"
+                      art={
+                        <Image
+                          src={`/${date ? "match_heart" : "plan_hangout"}_still.png`}
+                          alt=""
+                          width={128}
+                          height={128}
+                          className="order-last ml-auto size-20 shrink-0"
+                        />
+                      }
+                      note={date ? t.storyDating : t.storyPlans}
+                      checked={!!d.intents?.length && dates === date}
+                      onChange={() =>
+                        details({
+                          intents: date ? ["plans", "dating"] : ["plans"],
+                        })
+                      }
+                    >
+                      {date ? t.both : t.plans}
+                    </Choice>
+                  ))}
+                </div>,
+                false,
+              )}
+            {step === "gender" &&
+              one("gender", t.onboardingGenderTitle, genders)}
+            {step === "show" &&
+              many("interested_in", t.onboardingShowTitle, genders, 3)}
+            {step === "goal" &&
+              many("looking_for", t.onboardingGoalTitle, goals, 2)}
             {step === "height" && (
-              <Label title={`${t.heightTitle} (cm)`}>
-                <input
-                  type="number"
-                  min={130}
-                  max={220}
-                  className={field}
-                  value={d.height_cm || ""}
-                  onChange={(e) =>
-                    details({ height_cm: Number(e.target.value) })
-                  }
-                />
-              </Label>
+              <div className="text-center">
+                <p
+                  aria-hidden="true"
+                  className="mb-3 text-[40px] leading-[1.1] tracking-[-.04em]"
+                >
+                  {fill(t.heightValue, { height: tall })}
+                </p>
+                <div className="relative">
+                  <div className="absolute inset-x-0 top-1/2 h-[52px] -translate-y-1/2 rounded-2xl bg-surface-muted" />
+                  <Wheel
+                    focus
+                    row={52}
+                    rows={5}
+                    label={t.heightTitle}
+                    items={tallness.map((n) =>
+                      fill(t.heightValue, { height: n }),
+                    )}
+                    index={tall - height.min}
+                    change={(i) => measure(height.min + i)}
+                  />
+                </div>
+              </div>
             )}
-            {step === "interests" && choices("interests", interests, 5)}
+            {step === "interests" && (
+              <div className="space-y-7">
+                {Object.entries(interestGroups).map(([id, ids]) => (
+                  <div key={id}>
+                    {many("interests", label(id), ids, maxInterests)}
+                  </div>
+                ))}
+              </div>
+            )}
             {step === "habits" && (
-              <>
-                {select("drinking", t.drinkingTitle, habits)}
-                {select("smoking", t.smokingTitle, smoking)}
-              </>
+              <div className="space-y-8">
+                {one("drinking", t.drinkingTitle, habits)}
+                {one("smoking", t.smokingTitle, smoking)}
+              </div>
             )}
             {step === "beliefs" && (
-              <>
-                {select("religion", t.religionTitle, religion)}
-                {select("politics", t.politicsTitle, politics)}
-              </>
+              <div className="space-y-8">
+                {one("religion", t.religionTitle, religion)}
+                {one("politics", t.politicsTitle, politics)}
+              </div>
             )}
             {step === "prompt" && (
-              <>
-                <Label title={t.promptPick}>
-                  <select
-                    className={field}
-                    value={prompt?.prompt_id ?? ""}
-                    onChange={(e) =>
-                      details({
-                        prompts: e.target.value
-                          ? [{ prompt_id: e.target.value, answer: "" }]
-                          : [],
-                      })
-                    }
+              <div className="space-y-4">
+                {prompts.map((p) => (
+                  <div
+                    key={p.prompt_id}
+                    className="rounded-3xl border border-foreground/12 bg-surface p-5"
                   >
-                    <option value="">{t.choose}</option>
-                    {Object.entries(t.promptQuestion).map(([id, q]) => (
-                      <option value={id} key={id}>
-                        {q}
-                      </option>
-                    ))}
-                  </select>
-                </Label>
-                {prompt && (
-                  <Label title={t.answer}>
+                    <div className="mb-3 flex items-start justify-between gap-3">
+                      <label
+                        htmlFor={`prompt-${p.prompt_id}`}
+                        className="text-lg leading-snug"
+                      >
+                        {questions[p.prompt_id]}
+                      </label>
+                      <button
+                        type="button"
+                        className={`${round} -mt-1.5 -mr-1.5`}
+                        aria-label={`${t.planRemoveCover}: ${questions[p.prompt_id]}`}
+                        onClick={() =>
+                          details({
+                            prompts: prompts.filter((v) => v !== p),
+                          })
+                        }
+                      >
+                        <Close size={20} />
+                      </button>
+                    </div>
                     <textarea
-                      className={`${field} min-h-28 py-3`}
+                      id={`prompt-${p.prompt_id}`}
+                      // biome-ignore lint/a11y/noAutofocus: they have just picked this question.
+                      autoFocus={!p.answer}
+                      placeholder={t.answer}
+                      className={`${field} min-h-24 resize-none scroll-mb-32 py-3`}
                       maxLength={150}
-                      value={prompt.answer}
+                      value={p.answer}
                       onChange={(e) =>
                         details({
-                          prompts: [{ ...prompt, answer: e.target.value }],
+                          prompts: prompts.map((v) =>
+                            v === p ? { ...p, answer: e.target.value } : v,
+                          ),
                         })
                       }
                     />
-                  </Label>
+                    <p className="mt-1 text-right text-sm text-foreground-muted">
+                      {fill(t.characterCount, {
+                        length: p.answer.length,
+                        max: 150,
+                      })}
+                    </p>
+                  </div>
+                ))}
+                {!prompts.length || picking ? (
+                  <ul aria-label={t.promptPick} className="grid gap-3">
+                    {free.map((id) => (
+                      <li key={id} className="flex">
+                        <button
+                          type="button"
+                          className="flex min-h-16 w-full scroll-mb-32 items-center justify-between gap-3 rounded-[20px] border-[1.5px] border-foreground/12 bg-surface px-5 py-3 text-left transition-colors hover:border-foreground-muted/60"
+                          onClick={() => {
+                            details({
+                              prompts: [
+                                ...prompts,
+                                { prompt_id: id, answer: "" },
+                              ],
+                            });
+                            pick(false);
+                          }}
+                        >
+                          {questions[id]}
+                          <Plus
+                            size={20}
+                            className="shrink-0 text-foreground-muted"
+                          />
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  prompts.length < maxPrompts && (
+                    <Button secondary small onClick={() => pick(true)}>
+                      <Plus size={18} />
+                      {t.promptAdd}
+                    </Button>
+                  )
                 )}
-              </>
+              </div>
             )}
             {step === "photos" && (
               <>
-                <div className="grid grid-cols-3 gap-3">
-                  {photos.map((id) => (
-                    <div
-                      key={id}
-                      className="relative overflow-hidden rounded-2xl aspect-[4/5] bg-canvas grid place-items-center"
-                    >
-                      <Photo id={id} eager />
-                      <button
-                        type="button"
-                        aria-label={t.remove}
-                        className="absolute top-2 right-2 p-1 bg-white rounded-full"
-                        onClick={() => photo(id)}
-                      >
-                        <Close size={18} />
-                      </button>
-                    </div>
-                  ))}
-                  {photos.length < 6 && (
-                    <label className="relative cursor-pointer grid place-items-center aspect-[4/5] rounded-2xl border border-dashed border-accent bg-accent-soft text-accent focus-within:ring-2">
-                      <Plus />
-                      <input
-                        className="sr-only"
-                        type="file"
-                        aria-label={t.upload}
-                        accept="image/jpeg,image/png"
-                        onChange={(e) => {
-                          const input = e.target.files?.[0];
-                          if (input) void photo(input);
-                          e.target.value = "";
-                        }}
-                      />
-                    </label>
-                  )}
-                </div>
-                {dates && <p className={subtle}>{t.visible}</p>}
+                <PhotoEditor setup working={working} />
+                {dates && (
+                  <p className="mt-5 text-foreground-muted">{t.visible}</p>
+                )}
               </>
             )}
           </div>
-          {error && (
-            <p role="alert" className="text-destructive">
-              {error}
-            </p>
-          )}
-          <div className="flex items-center justify-between pt-6 max-md:mt-auto">
-            {optional && (
-              <button
-                type="button"
-                className={`${link} py-3 block`}
-                onClick={async () => {
-                  if (step === "prompt") {
-                    working(true);
-                    try {
-                      await save(false, true);
-                      at(index + 1);
-                    } catch (e) {
-                      problem(e);
-                    } finally {
-                      working(false);
-                    }
-                  } else {
-                    details(
-                      step === "height"
-                        ? { height_cm: 0 }
-                        : step === "interests"
-                          ? { interests: [] }
-                          : { drinking: "", smoking: "" },
-                    );
-                    at(index + 1);
-                  }
-                }}
-              >
-                {t.skip}
-              </button>
-            )}
-            <NextButton
-              label={step === "photos" ? t.onboardingFinish : t.continueAction}
-              busy={busy}
-              disabled={!valid[step]}
-            />
-          </div>
-        </div>
-      </fieldset>
-    </form>
+        </StepFrame>
+      </form>
+    </App.Provider>
   );
 }

@@ -44,11 +44,11 @@ export function Campuses() {
   return (
     <div
       aria-hidden="true"
-      className="flex items-center justify-center flex-1 min-h-0 overflow-hidden md:overflow-visible"
+      className="flex items-center justify-center flex-1 min-h-0 overflow-hidden lg:overflow-visible"
     >
       <div
         ref={field}
-        className="relative aspect-[402/420] w-[min(96vw,calc(90svh-318px),450px)] min-w-48 md:w-[min(42vw,64svh,560px)] select-none"
+        className="relative aspect-[402/420] w-[min(96vw,calc(90svh-318px),450px)] min-w-48 lg:w-[min(36vw,64svh,520px)] select-none"
         onPointerMove={(e) => move(e.clientX, e.clientY)}
         onPointerDown={(e) => move(e.clientX, e.clientY)}
         onPointerLeave={() => move()}

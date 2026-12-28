@@ -3,6 +3,7 @@ import {
   AlertCircleIcon,
   ArrowDown01Icon,
   ArrowDown02Icon,
+  ArrowLeft01Icon,
   ArrowLeft02Icon,
   ArrowRight01Icon,
   ArrowRight02Icon,
@@ -69,6 +70,7 @@ export const CalendarDays = icon(Calendar03Icon);
 export const Chat = icon(BubbleChatIcon);
 export const Check = icon(Tick02Icon);
 export const ChevronDown = icon(ArrowDown01Icon);
+export const ChevronLeft = icon(ArrowLeft01Icon);
 export const ChevronRight = icon(ArrowRight01Icon);
 export const Close = icon(Cancel01Icon);
 export const Copy = icon(Copy01Icon);

@@ -175,8 +175,6 @@
   "join": "Gabung Simetry",
   "welcome": "Selamat datang kembali",
   "when": "Kapan ulang tahunmu?",
-  "repeat": "Konfirmasi kata sandi",
-  "mismatch": "Kata sandi tidak sama.",
   "invalid": "Periksa datamu dan coba lagi.",
   "expired": "Sesimu sudah berakhir. Masuk kembali.",
   "resume": "Mulai lagi",
@@ -700,5 +698,14 @@
   "unsavedKept": "Ada perubahan yang belum disimpan.",
   "discardChanges": "Buang perubahan",
   "planOffSearch": "Cari universitas",
-  "interestsEdit": "Yang kamu suka"
+  "interestsEdit": "Yang kamu suka",
+  "storyDating": "Like seseorang di kampusmu. Kalau dia like balik, kalian bisa chat.",
+  "storyPlans": "Cari teman untuk apa saja. Buat atau ikut rencana, lalu ngobrol di grup.",
+  "chosenCount": "Kamu sudah pilih {count} dari {max}.",
+  "ageLine": "Umurmu {age} tahun.",
+  "birthDay": "Tanggal",
+  "birthMonth": "Bulan",
+  "birthYear": "Tahun",
+  "characterCount": "{length} dari {max}",
+  "birthdayHint": "Geser ke tanggal lahirmu."
 }
