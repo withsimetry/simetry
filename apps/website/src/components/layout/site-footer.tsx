@@ -11,7 +11,7 @@ export function SiteFooter() {
     <footer className="mx-auto max-w-7xl text-left text-foreground-secondary">
       <div className="flex items-center justify-between gap-4 max-[991px]:flex-col max-[991px]:items-start min-[768px]:max-[991px]:gap-4.5 max-[767px]:gap-5">
         <nav
-          className="flex flex-wrap gap-x-6 gap-y-2 whitespace-nowrap max-[767px]:[grid-template-columns:auto_auto] max-[767px]:grid max-[767px]:gap-x-6 max-[767px]:gap-y-2"
+          className="flex flex-wrap gap-x-6 gap-y-2 whitespace-nowrap max-[767px]:whitespace-normal max-[767px]:[grid-template-columns:auto_auto] max-[767px]:grid max-[767px]:gap-x-6 max-[767px]:gap-y-2"
           aria-label={t.footer.label}
         >
           <a className="hover:underline" href={path("/privacy")}>

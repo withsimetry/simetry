@@ -179,7 +179,7 @@ export function CampusAvailabilitySection({
       <div className="mx-auto max-w-7xl">
         <header>
           <h2 id="campuses-title">{words.title}</h2>
-          <p className="text-foreground-secondary mx-auto mt-3 max-w-[28rem] text-base md:mt-4 md:text-lg">
+          <p className="text-foreground-secondary mx-auto mt-3 max-w-[28rem] text-balance text-base md:mt-4 md:text-lg">
             {words.body}
           </p>
         </header>

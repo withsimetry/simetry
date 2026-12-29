@@ -11,17 +11,17 @@ import { prefersReducedMotion } from "@/lib/motion";
 
 const steps = [
   {
-    key: "see",
-    place: "left",
-    className: "bg-surface",
-    Toy: StepStudentCards,
-  },
-  {
     key: "profile",
-    place: "middle",
+    place: "left",
     className:
       "bg-surface bg-[radial-gradient(var(--color-accent-soft)_1.5px,transparent_1.5px)] bg-[length:16px_16px]",
     Toy: StepPolaroid,
+  },
+  {
+    key: "see",
+    place: "middle",
+    className: "bg-surface",
+    Toy: StepStudentCards,
   },
   {
     key: "match",
@@ -53,7 +53,7 @@ export function StepsSection() {
       id="how-it-works"
       ref={section}
     >
-      <h2 className="text-wrap">{words.title}</h2>
+      <h2 className="text-balance">{words.title}</h2>
       <StepStack>
         {steps.map(({ key, place, className, Toy }, index) => (
           <StepCard
@@ -70,7 +70,7 @@ export function StepsSection() {
               <h3 className="m-0 text-[26px] leading-[1.15] tracking-[-0.03em] max-[1199px]:text-[22px]">
                 {words[key].title}
               </h3>
-              <p className="mt-1.5 mb-0 text-[15px] leading-5 opacity-80">
+              <p className="mt-1.5 mb-0 text-balance text-[15px] leading-5 opacity-80">
                 {words[key].line}
               </p>
             </div>

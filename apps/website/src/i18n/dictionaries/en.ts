@@ -3,9 +3,9 @@
 // in app/[lang]/[document]/_content.
 export const en = {
   meta: {
-    title: "Simetry — The dating app for your campus",
+    title: "Simetry: the dating app for university students",
     description:
-      "Simetry is a dating app for students in Indonesia, Singapore, Malaysia and Australia. Verify your campus, like someone, and chat when they like you back.",
+      "Simetry is a dating app only for university students. Verify your campus email, see who’s looking to date at your university, and chat when you both like each other.",
     shareImageAlt: "Simetry: meet someone on your campus",
   },
   language: "Language",
@@ -16,7 +16,7 @@ export const en = {
     how: "How it works",
     features: "Features",
     campuses: "Campuses",
-    getApp: "Get the app",
+    getApp: "Find your campus",
   },
   footer: {
     label: "Footer",
@@ -28,48 +28,49 @@ export const en = {
     updates: "Updates",
   },
   store: {
+    soon: "Coming soon on",
     apple: "Download on the",
     google: "Get it on",
   },
   hero: {
     title: "The dating app for your campus",
-    body: "Like someone from your university. If they like you back, it’s a match.",
+    body: "Only for university students. Like someone, and chat if they like you back.",
     how: "See how it works",
   },
   closing: {
     title: "Ready for a date on campus?",
-    body: "Simetry is a dating app for university students. A like becomes a match, then a coffee after class.",
+    body: "Or go say hi to that person at the library.",
   },
   // One sentence cut where its lines may break: start, a changing place,
   // then "but", "you", the rest and the question.
   problem: {
-    start: "You had a crush at",
-    places: ["the library", "a lecture", "the café", "a club fair"],
+    start: "You keep seeing them at",
+    places: ["the library", "your lectures", "the café", "club events"],
     change: "Show another place",
     but: "but",
     you: "you",
     rest: "never said hi.",
-    next: "Next time?",
+    next: "Maybe they’re on Simetry.",
   },
   activities: {
     title: "First dates between classes",
-    body: "Matched? Start with something you both like. Even a free hour on campus can be a date.",
+    body: "Same campus, so nobody has to cross the city.",
     carousel: "carousel",
     label: "Campus date ideas",
     previous: "Previous date idea",
     following: "Next date idea",
     ideas: {
-      readingLists: "Swap reading lists",
-      library: "Meet at the library",
-      cafe: "Find a student-budget café",
-      playlist: "Make a shared playlist",
-      studyBreak: "Take a study break",
-      note: "Leave a handwritten note",
-      yoga: "Try a campus yoga class",
-      recCentre: "Meet at the rec centre",
-      writing: "Trade writing prompts",
+      readingLists: "Read on the library steps",
+      library: "Pick a book for each other",
+      cafe: "Get an iced coffee",
+      playlist: "Make a playlist together",
+      studyBreak: "Sit outside for an hour",
+      note: "Write them a note",
+      yoga: "Try a yoga class",
+      recCentre: "Play badminton",
+      writing: "Pretend to study",
       call: "Call after class",
-      market: "Browse a campus market",
+      market: "Eat your way round the market",
     },
     alts: {
       readingLists: "Students reading together on the library steps.",
@@ -98,18 +99,18 @@ export const en = {
     },
   },
   steps: {
-    title: "From campus to first date",
+    title: "Three steps to find out",
     see: {
-      title: "See who’s dating",
-      line: "Verified students from your campus.",
+      title: "See who’s there",
+      line: "Students from your campus.",
     },
     profile: {
-      title: "Make your profile",
-      line: "Photos, interests, what you want.",
+      title: "Set up your profile",
+      line: "Verify your campus email and add photos.",
     },
     match: {
-      title: "Match, then chat",
-      line: "Like each other, then plan the date.",
+      title: "Like each other, then chat",
+      line: "Only if it goes both ways.",
     },
     studentCard: "Student card",
     verified: "Verified",
@@ -142,8 +143,8 @@ export const en = {
     communication: "Communication",
   },
   social: {
-    title: "Something in common before the first date",
-    body: "Shared interests, a cause you both care about, or wanting the same thing. Dating profiles show what you share, so saying hello is easy.",
+    title: "You’ll have something to talk about",
+    body: "Every profile shows what you two have in common.",
     photoAlt: "Two students sitting on the floor, smiling at a laptop.",
     summary:
       "Simetry shows what you already have in common. For example, you and Riley both like running, coffee and reading.",
@@ -173,27 +174,27 @@ export const en = {
     },
   },
   features: {
-    title: "Dating that fits campus life",
-    body: "A look at the dating app we’re designing.",
+    title: "Here’s the app",
+    body: "Coming soon to iPhone and Android.",
     date: {
-      title: "Date people from your campus",
-      body: "Every profile shows their faculty and university logo.",
+      title: "Your campus comes first",
+      body: "Then other universities in your country.",
       alt: "The Date screen: a student’s photo with their name, faculty and university logo, and what you have in common below it.",
     },
     profile: {
-      title: "Profiles that start a chat",
-      body: "Prompts, interests and what they’re looking for give you something real to say.",
+      title: "Read before you like",
+      body: "See what they’re into and what they’re looking for.",
       alt: "A profile showing what you have in common and the answer to a prompt.",
     },
     friends: {
-      title: "Not a date? Find friends",
-      body: "The Friends tab is there too. Post or join a plan, then chat as a group.",
+      title: "Find friends too",
+      body: "Post a plan, like badminton on Friday, and see who joins.",
       alt: "The Friends screen, listing plans other students posted.",
     },
   },
   campuses: {
-    title: "Dating is coming to your campus",
-    body: "Universities shortlisted for the first rollout of our dating app in Indonesia, Singapore, Malaysia, and Australia.",
+    title: "Is your campus on the list?",
+    body: "We’re starting with these universities.",
     all: "All countries",
     countryButton: "Country: {name}",
     choose: "Choose a country",
@@ -237,7 +238,7 @@ export const en = {
   match: {
     title: "{name} liked you.",
     cardAlt: "{name}, a sample profile: a {major} student at {university}.",
-    body: "Swipe her card right to like her back.",
+    body: "Like her too? Swipe right.",
     like: "Like",
     pass: "Pass",
     likeBack: "Like {name} back",
@@ -250,57 +251,56 @@ export const en = {
     yourPhoto: "Your photo here",
   },
   questions: {
-    title: "Questions, answered",
+    title: "Any questions?",
     items: {
       launch: {
         question: "When can I use Simetry?",
         answer:
-          "Not yet. The app isn’t out, so you can’t sign up or download it today. It opens on the first campuses, on iPhone and Android.",
+          "When the apps are in the App Store and Google Play. We’ll start with the universities on this page.",
       },
       join: {
         question: "Who can join?",
         answer:
-          "University students aged 18 or older. Sign in with any email, then verify your university email. Date, Friends and chats open once you’re verified. We’re starting with {count} universities in Indonesia, Singapore, Malaysia and Australia.",
+          "University students aged 18 or older. You verify your university email before you can use Date, Friends or chats. We’re starting with {count} universities.",
       },
       missing: {
         question: "My university isn’t on the list. What now?",
         answer:
-          "Request it from the list of campuses on this page, and we’ll email you when it’s on Simetry.",
+          "Request it from the campus list above. We’ll email you when it’s on Simetry.",
       },
       people: {
         question: "Will I only see people from my campus?",
         answer:
-          "Your campus usually comes first, then other universities in your country, then the rest of Simetry.",
+          "No. Your campus usually comes first, then other universities in your country, then everyone else.",
       },
       price: {
         question: "Is it free?",
         answer:
-          "Yes. You can like up to 10 people a day, match and chat without paying. Plus and Prime are optional memberships with extras like unlimited likes and seeing who liked you.",
+          "Yes. You get 10 likes a day, and matching and chatting are free. Plus and Prime are optional paid extras.",
       },
       email: {
-        question: "Is my data safe if I use my university email?",
+        question: "Why do you need my university email?",
         answer:
-          "We use your university email to check that you’re a student and which university you’re at. Other members never see it, we don’t sell your data, and we never ask for your campus password. If you delete your account, the address is removed.",
+          "To check that you’re a student. Other members never see it, and we never ask for your campus password.",
       },
       privacy: {
         question: "What can other people see about me?",
         answer:
-          "Your first name, photos, university, faculty and what you add to your profile. Never your email. Your religion, political views and who you want to meet stay private.",
+          "Your first name, photos, university, faculty and what you add to your profile. Your email, religion, political views and who you want to meet stay private.",
       },
       safety: {
         question: "What if someone makes me uncomfortable?",
         answer:
-          "Report or block them from their profile or your chat. They aren’t told. After a block, you won’t see each other again.",
+          "Report or block them. We don’t tell them, and after a block you won’t see each other again.",
       },
       friends: {
         question: "Can I use it just to find friends?",
-        answer:
-          "Yes. Turn dating off in Settings and use the Friends tab to post or join a plan with other students.",
+        answer: "Yes. Turn dating off in Settings and use the Friends tab.",
       },
     },
     // Instead of `missing`, while the site has no request form.
     missingWithoutForm:
-      "You’ll be able to request it in the app. All we ask for is its name and email domain.",
+      "You’ll be able to request it in the app. We only need its name and email domain.",
     more: "More answers in Support",
   },
   // The pages a link from the app opens.

@@ -11,20 +11,16 @@ export async function StoreLinks({ onAccent = false }: { onAccent?: boolean }) {
   return (
     <ul className="m-0 flex list-none flex-wrap justify-center gap-4 p-0 max-[479px]:flex-col max-[479px]:items-center max-[479px]:gap-3">
       {storeLinks.map(({ store, name, url }) => {
-        const lead = leads[store];
-        const look = actionClass({
-          onAccent,
-          size: "h-14 rounded-full",
-          className:
-            "w-[208px] gap-3 text-left max-[479px]:w-[240px] max-[359px]:h-[52px]",
-        });
+        const lead = url ? leads[store] : leads.soon;
+        const size =
+          "h-14 w-[208px] gap-3 rounded-full text-left max-[479px]:w-[240px] max-[359px]:h-[52px]";
         const content = (
           <>
             <span className="grid size-7 shrink-0 place-items-center">
               {store === "apple" ? (
                 // Apple's logo is only ever plain black or white.
                 <AppleLogo
-                  className={`h-[26px] ${onAccent ? "text-black" : "text-white"}`}
+                  className={`h-[26px] ${url && !onAccent ? "text-white" : "text-black"}`}
                 />
               ) : (
                 <img
@@ -49,15 +45,30 @@ export async function StoreLinks({ onAccent = false }: { onAccent?: boolean }) {
           <li key={store}>
             {url ? (
               <a
-                className={`${look} hover:-translate-y-0.5`}
+                className={actionClass({
+                  onAccent,
+                  size,
+                  className: "hover:-translate-y-0.5",
+                })}
                 href={url}
                 aria-label={`${lead} ${name}`}
               >
                 {content}
               </a>
             ) : (
-              // No address yet: the same shape, without the press feedback.
-              <span className={`${look} cursor-default active:scale-100`}>
+              // Not out yet. On the blue panel it keeps the button's look, without
+              // the press feedback; elsewhere it is a flat label.
+              <span
+                className={
+                  onAccent
+                    ? actionClass({
+                        onAccent,
+                        size,
+                        className: "cursor-default active:scale-100",
+                      })
+                    : `inline-flex items-center justify-center whitespace-nowrap bg-[rgb(var(--scrim-rgb)/6%)] text-foreground-secondary ${size}`
+                }
+              >
                 {content}
               </span>
             )}
