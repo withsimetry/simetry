@@ -48,11 +48,13 @@ export default async function HomePage() {
         <HeroSection />
         <div className="relative isolate overflow-hidden" id="the-idea">
           <ProblemSection />
-          <ActivitiesSection />
         </div>
         <StepsSection />
         <SocialSection />
         <FeaturesSection />
+        <div className="relative isolate overflow-hidden">
+          <ActivitiesSection />
+        </div>
         <CampusAvailabilitySection
           countries={countries}
           waitlist={waitlistOpen}

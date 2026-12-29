@@ -168,7 +168,9 @@ export function MatchSection() {
     <section className="relative flex h-[clamp(560px,100svh,800px)] flex-col items-center justify-center gap-6 overflow-hidden px-4 pt-16 text-center">
       <div>
         <h2 className="m-0">{named(words.title)}</h2>
-        <p className="m-0 mt-3 text-foreground-secondary">{words.body}</p>
+        <p className="m-0 mt-3 text-balance text-foreground-secondary">
+          {words.body}
+        </p>
       </div>
       <div
         className="group/deck relative h-[clamp(260px,calc(100svh-300px),440px)] w-[300px] shrink-0"

@@ -1,6 +1,6 @@
 /**
  * The app's store pages. Put a listing's address in `url` to make its button a
- * link. While it is empty the button shows but leads nowhere.
+ * link. While it is empty it says "Coming soon".
  */
 export const storeLinks = [
   { store: "apple", name: "App Store", url: "" },

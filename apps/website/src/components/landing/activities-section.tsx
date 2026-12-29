@@ -132,7 +132,7 @@ export function ActivitiesSection() {
         <h2 className="mx-auto mb-6 max-w-[640px] max-[767px]:mb-3">
           {words.title}
         </h2>
-        <p>{words.body}</p>
+        <p className="text-balance">{words.body}</p>
       </div>
       <div
         ref={stage}

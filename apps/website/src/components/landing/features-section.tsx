@@ -75,7 +75,7 @@ export function FeaturesSection() {
     >
       <div className="mx-auto mb-20 max-w-[768px] min-[768px]:max-[991px]:mb-12 max-[767px]:mb-8">
         <h2 className="mb-6 max-[767px]:mb-3">{words.title}</h2>
-        <p className="text-foreground-secondary">{words.body}</p>
+        <p className="text-balance text-foreground-secondary">{words.body}</p>
       </div>
       <div
         className="mx-auto grid max-w-7xl grid-cols-3 gap-8 max-[991px]:grid-cols-1 max-[991px]:gap-6"

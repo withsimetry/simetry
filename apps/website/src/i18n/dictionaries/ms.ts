@@ -2,9 +2,9 @@ import type { Dictionary } from "./en";
 
 export const ms: Dictionary = {
   meta: {
-    title: "Simetry — Aplikasi dating untuk kampus anda",
+    title: "Simetry: aplikasi dating untuk pelajar universiti",
     description:
-      "Simetry ialah aplikasi dating untuk pelajar di Indonesia, Singapura, Malaysia dan Australia. Sahkan kampus anda, like seseorang, sembang bila dia like balik.",
+      "Simetry ialah aplikasi dating khas untuk pelajar universiti. Sahkan e-mel kampus anda, lihat siapa di universiti anda yang mencari pasangan, dan sembang bila anda saling like.",
     shareImageAlt: "Simetry: kenali seseorang di kampus anda",
   },
   language: "Bahasa",
@@ -15,7 +15,7 @@ export const ms: Dictionary = {
     how: "Cara guna",
     features: "Ciri",
     campuses: "Kampus",
-    getApp: "Dapatkan app",
+    getApp: "Semak kampus",
   },
   footer: {
     label: "Pengaki",
@@ -27,46 +27,47 @@ export const ms: Dictionary = {
     updates: "Berita terkini",
   },
   store: {
+    soon: "Akan datang di",
     apple: "Muat turun di",
     google: "Dapatkan di",
   },
   hero: {
     title: "Aplikasi dating untuk kampus anda",
-    body: "Like seseorang dari universiti anda. Kalau dia like balik, itu match.",
+    body: "Khas untuk pelajar universiti. Like seseorang, dan sembang kalau dia like balik.",
     how: "Lihat cara guna",
   },
   closing: {
     title: "Sedia untuk date di kampus?",
-    body: "Simetry ialah aplikasi dating untuk pelajar universiti. Satu like jadi match, kemudian minum kopi selepas kelas.",
+    body: "Atau pergi tegur dia yang di perpustakaan itu.",
   },
   problem: {
-    start: "Pernah suka seseorang di",
-    places: ["perpustakaan", "dewan kuliah", "kafe", "pesta kelab"],
+    start: "Selalu nampak dia di",
+    places: ["perpustakaan", "dewan kuliah", "kafe", "acara kelab"],
     change: "Tukar tempat",
     but: "tapi",
     you: "anda",
-    rest: "tak pernah tegur.",
-    next: "Lain kali?",
+    rest: "belum tegur.",
+    next: "Mungkin dia di Simetry.",
   },
   activities: {
     title: "Date pertama antara kelas",
-    body: "Sudah match? Mula dengan sesuatu yang anda berdua suka. Sejam masa lapang di kampus pun boleh jadi date.",
+    body: "Sama kampus, jadi tak perlu pergi jauh.",
     carousel: "karusel",
     label: "Idea date di kampus",
     previous: "Idea date sebelumnya",
     following: "Idea date seterusnya",
     ideas: {
-      readingLists: "Tukar senarai bacaan",
-      library: "Jumpa di perpustakaan",
-      cafe: "Cari kafe mesra poket",
+      readingLists: "Baca di tangga perpustakaan",
+      library: "Pilihkan buku untuk dia",
+      cafe: "Beli kopi ais",
       playlist: "Buat playlist bersama",
-      studyBreak: "Rehat belajar bersama",
-      note: "Tinggalkan nota tulisan tangan",
-      yoga: "Cuba kelas yoga kampus",
-      recCentre: "Jumpa di pusat rekreasi",
-      writing: "Tukar idea penulisan",
-      call: "Telefon selepas kelas",
-      market: "Ronda bazar kampus",
+      studyBreak: "Duduk di taman sejam",
+      note: "Tulis nota untuk dia",
+      yoga: "Cuba kelas yoga",
+      recCentre: "Main badminton",
+      writing: "Pura-pura belajar",
+      call: "Telefon lepas kelas",
+      market: "Cari makan di bazar",
     },
     alts: {
       readingLists: "Pelajar membaca bersama di tangga perpustakaan.",
@@ -96,18 +97,18 @@ export const ms: Dictionary = {
     },
   },
   steps: {
-    title: "Dari kampus ke date pertama",
+    title: "Tiga langkah untuk tahu",
     see: {
-      title: "Lihat siapa di Date",
-      line: "Pelajar disahkan dari kampus anda.",
+      title: "Lihat siapa yang ada",
+      line: "Pelajar dari kampus anda.",
     },
     profile: {
       title: "Bina profil anda",
-      line: "Gambar, minat dan apa yang anda cari.",
+      line: "Sahkan e-mel kampus dan tambah gambar.",
     },
     match: {
-      title: "Match, kemudian sembang",
-      line: "Saling like, lalu rancang date.",
+      title: "Saling like, baru sembang",
+      line: "Kalau sebelah pihak saja, belum boleh.",
     },
     studentCard: "Kad pelajar",
     verified: "Disahkan",
@@ -140,8 +141,8 @@ export const ms: Dictionary = {
     communication: "Komunikasi",
   },
   social: {
-    title: "Ada persamaan sebelum date pertama",
-    body: "Minat yang sama, isu yang anda berdua ambil berat, atau mahukan perkara yang sama. Profil Date menunjukkan persamaan anda, jadi mudah untuk bertegur sapa.",
+    title: "Bahan sembang sudah ada",
+    body: "Setiap profil menunjukkan persamaan anda berdua.",
     photoAlt: "Dua pelajar duduk di lantai, tersenyum melihat komputer riba.",
     summary:
       "Simetry menunjukkan persamaan yang sudah anda ada. Contohnya, anda dan Riley sama-sama suka berlari, kopi dan membaca.",
@@ -171,27 +172,27 @@ export const ms: Dictionary = {
     },
   },
   features: {
-    title: "Dating yang sesuai dengan hidup kampus",
-    body: "Intai aplikasi dating yang sedang kami reka.",
+    title: "Inilah aplikasinya",
+    body: "Akan datang untuk iPhone dan Android.",
     date: {
-      title: "Date orang sekampus",
-      body: "Setiap profil memaparkan fakulti dan logo universiti.",
+      title: "Kampus anda muncul dahulu",
+      body: "Kemudian universiti lain di negara anda.",
       alt: "Skrin Date: foto pelajar dengan nama, fakulti dan logo universitinya, serta persamaan anda dengannya di bawahnya.",
     },
     profile: {
-      title: "Profil yang mengundang sembang",
-      body: "Prompt, minat dan apa yang mereka cari memberi anda bahan untuk berbual.",
+      title: "Baca dahulu, baru like",
+      body: "Lihat apa yang dia suka dan apa yang dia cari.",
       alt: "Sebuah profil yang memaparkan persamaan anda dan jawapan kepada satu prompt.",
     },
     friends: {
-      title: "Bukan cari date? Cari kawan",
-      body: "Tab Friends pun ada. Buat atau sertai rancangan, kemudian sembang dalam kumpulan.",
+      title: "Cari kawan pun boleh",
+      body: "Buat rancangan, contohnya badminton hari Jumaat, dan lihat siapa yang sertai.",
       alt: "Skrin Friends, menyenaraikan rancangan daripada pelajar lain.",
     },
   },
   campuses: {
-    title: "Simetry akan tiba di kampus anda",
-    body: "Universiti yang disenarai pendek untuk pelancaran pertama aplikasi dating kami di Indonesia, Singapura, Malaysia dan Australia.",
+    title: "Kampus anda ada dalam senarai?",
+    body: "Kami bermula dengan universiti ini.",
     all: "Semua negara",
     countryButton: "Negara: {name}",
     choose: "Pilih negara",
@@ -236,7 +237,7 @@ export const ms: Dictionary = {
   match: {
     title: "{name} like anda.",
     cardAlt: "{name}, contoh profil: pelajar {major} di {university}.",
-    body: "Leret kadnya ke kanan untuk like balik.",
+    body: "Suka dia juga? Leret ke kanan.",
     like: "Like",
     pass: "Langkau",
     likeBack: "Like balik {name}",
@@ -249,56 +250,55 @@ export const ms: Dictionary = {
     yourPhoto: "Gambar anda di sini",
   },
   questions: {
-    title: "Soalan lazim",
+    title: "Ada soalan?",
     items: {
       launch: {
         question: "Bila saya boleh guna Simetry?",
         answer:
-          "Belum lagi. Aplikasi ini belum dilancarkan, jadi anda belum boleh mendaftar atau memuat turunnya hari ini. Simetry akan dibuka di kampus-kampus pertama, untuk iPhone dan Android.",
+          "Apabila aplikasinya ada di App Store dan Google Play. Kami bermula dengan universiti di halaman ini.",
       },
       join: {
         question: "Siapa yang boleh sertai?",
         answer:
-          "Pelajar universiti berumur 18 tahun ke atas. Log masuk dengan mana-mana e-mel, kemudian sahkan e-mel universiti anda. Date, Friends dan sembang dibuka selepas anda disahkan. Kami bermula dengan {count} universiti di Indonesia, Singapura, Malaysia dan Australia.",
+          "Pelajar universiti berumur 18 tahun ke atas. Sahkan e-mel universiti anda dahulu, baru boleh guna Date, Friends dan sembang. Kami bermula dengan {count} universiti.",
       },
       missing: {
         question: "Universiti saya tiada dalam senarai. Macam mana?",
         answer:
-          "Minta melalui senarai kampus di halaman ini, dan kami akan e-mel anda apabila universiti anda ada di Simetry.",
+          "Minta melalui senarai kampus di atas. Kami akan e-mel anda apabila universiti anda ada di Simetry.",
       },
       people: {
         question: "Adakah saya hanya nampak orang dari kampus saya?",
         answer:
-          "Kampus anda biasanya muncul dahulu, kemudian universiti lain di negara anda, kemudian yang selebihnya di Simetry.",
+          "Tidak. Biasanya kampus anda dahulu, kemudian universiti lain di negara anda, kemudian yang lain.",
       },
       price: {
-        question: "Adakah ia percuma?",
+        question: "Percuma ke?",
         answer:
-          "Ya. Anda boleh like sehingga 10 orang sehari, match dan sembang tanpa bayaran. Plus dan Prime ialah pelan pilihan dengan tambahan seperti like tanpa had dan melihat siapa yang suka anda.",
+          "Ya. Anda dapat 10 like sehari, match dan sembang pun percuma. Plus dan Prime ialah tambahan berbayar kalau anda mahu.",
       },
       email: {
-        question: "Adakah data saya selamat jika guna e-mel universiti?",
+        question: "Kenapa perlu e-mel universiti?",
         answer:
-          "Kami guna e-mel universiti anda untuk memastikan anda seorang pelajar dan dari universiti mana. Ahli lain tidak sekali-kali melihatnya, kami tidak menjual data anda, dan kami tidak pernah meminta kata laluan kampus anda. Jika anda memadam akaun, alamat itu turut dipadam.",
+          "Untuk memastikan anda seorang pelajar. Ahli lain tidak akan melihatnya, dan kami tidak pernah meminta kata laluan kampus anda.",
       },
       privacy: {
         question: "Apa yang orang lain boleh nampak tentang saya?",
         answer:
-          "Nama pertama, gambar, universiti, fakulti dan apa yang anda tambah pada profil. E-mel anda tidak sekali-kali dipaparkan. Agama, pandangan politik dan siapa yang anda mahu temui kekal rahsia.",
+          "Nama pertama, gambar, universiti, fakulti dan isi profil anda. E-mel, agama, pandangan politik dan siapa yang anda mahu temui kekal rahsia.",
       },
       safety: {
-        question: "Bagaimana jika seseorang buat saya tidak selesa?",
+        question: "Kalau ada orang buat saya tidak selesa?",
         answer:
-          "Laporkan atau sekat dia dari profilnya atau sembang anda. Dia tidak diberitahu. Selepas disekat, anda berdua tidak akan nampak satu sama lain lagi.",
+          "Lapor atau sekat dia. Kami tidak memberitahu dia, dan selepas disekat anda berdua tidak akan nampak satu sama lain lagi.",
       },
       friends: {
         question: "Boleh guna untuk cari kawan sahaja?",
-        answer:
-          "Boleh. Matikan Date dalam Tetapan, kemudian guna tab Friends untuk membuat atau menyertai rancangan dengan pelajar lain.",
+        answer: "Boleh. Matikan Date dalam Tetapan, kemudian guna tab Friends.",
       },
     },
     missingWithoutForm:
-      "Nanti anda boleh memintanya dalam aplikasi. Kami hanya meminta nama dan domain e-melnya.",
+      "Nanti anda boleh memintanya dalam aplikasi. Kami hanya perlukan nama dan domain e-melnya.",
     more: "Lebih banyak jawapan di Bantuan",
   },
   // The pages a link from the app opens.

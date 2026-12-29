@@ -148,7 +148,7 @@ export function SiteHeader() {
           </div>
           <div className="flex items-center gap-2">
             <LanguagePicker to="/" />
-            <MagneticAction small href="#bottom" onClick={scrollToSection}>
+            <MagneticAction small href="#campuses" onClick={scrollToSection}>
               {t.header.getApp}
             </MagneticAction>
           </div>
