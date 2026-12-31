@@ -18,7 +18,7 @@ export const privacy: DocumentPage = {
   description:
     "What Simetry collects, who can see it, how long it is kept and the choices you have.",
   lead: "A dating app holds personal things about you. This notice says what Simetry collects, who can see it, how long we keep it and what you can do about it.",
-  status: `Last updated ${privacyUpdated.en}. Simetry has not launched yet; this notice takes effect when the app opens.`,
+  status: `Last updated ${privacyUpdated.en}. Simetry has not launched yet; this notice takes effect when the app opens. For Simetry Talk it applies now.`,
   top: (
     <Highlights
       items={[
@@ -81,8 +81,8 @@ export const privacy: DocumentPage = {
           for it.
         </P>
         <P>
-          This notice covers the Simetry mobile app, the Simetry web app and
-          this website. For privacy questions, write to{" "}
+          This notice covers the Simetry mobile app, the Simetry web app,
+          Simetry Talk and this website. For privacy questions, write to{" "}
           <Mail address={operator.privacyEmail} />.
         </P>
       </Section>
@@ -145,6 +145,10 @@ export const privacy: DocumentPage = {
             [
               "Technical",
               "Sign-in sessions, when you signed up, verified your university and finished your profile, and your network (IP) address while we use it to limit repeated requests. The web server in front of our system may also keep ordinary access logs, with your network address and the address of each request. Our application logs do not record message content, email addresses or what you send in a request.",
+            ],
+            [
+              "Simetry Talk",
+              "When you signed in, when you looked for someone, who you had a conversation with, when, for how long and whether it was video or a chat. Also which evenings you said you would come. We do not record what you say, write or show.",
             ],
           ]}
         />
@@ -220,7 +224,7 @@ export const privacy: DocumentPage = {
             ],
             [
               "Understand how Simetry is doing",
-              "Universities, purchases, and the dates and times of sign-ups, profiles, likes, matches, plans and messages, but never what they say",
+              "Universities, purchases, and the dates and times of sign-ups, profiles, likes, matches, plans, messages and conversations in Simetry Talk, but never what is said",
               "Our legitimate interest in running and improving Simetry",
             ],
 
@@ -300,6 +304,11 @@ export const privacy: DocumentPage = {
           places. They do not see who takes part, the place or the university.
         </P>
 
+        <H3>Simetry Talk</H3>
+        <P>
+          The people you talk with see your university, and your video if you
+          choose video. They do not see your name, email address or profile.
+        </P>
         <H3>Your controls</H3>
         <List
           items={[
@@ -327,10 +336,17 @@ export const privacy: DocumentPage = {
           account number. They see the member’s first name, photos, university,
           bio and prompt answers, reports about them and who made those reports,
           account dates and status, and membership. Our staff tools do not show
-          your email addresses, likes, matches, religion, political views or who
-          you want to meet. We log each time staff search, open a member or make
-          a change, and why they hid a profile, suspended an account or gave a
-          membership.
+          your likes, matches, religion, political views or who you want to
+          meet. We log each time staff search, open a member or make a change,
+          and why they hid a profile, suspended an account or gave a membership.
+        </P>
+        <P>
+          For Simetry Talk, authorised staff can see the university email
+          address of everyone who signed in, who said they would come in the
+          evening, who is looking for someone, and who talked with whom, when
+          and for how long. They use this to run Simetry Talk, keep it safe and
+          see how it is used. They cannot see or hear a conversation. We log
+          when staff read these addresses.
         </P>
 
         <P>
@@ -425,6 +441,11 @@ export const privacy: DocumentPage = {
             ],
             ["Code request counts", "One day."],
             ["Sign-in sessions", "Seven days, or until you sign out."],
+            [
+              "Who talked with whom in Simetry Talk",
+              "30 days after the conversation began.",
+            ],
+            ["Evenings you said you would come", "One day after that evening."],
             [
               "Push registration",
               "We check your session before sending. Turning off alerts or signing out does not itself erase the registration. It can be replaced or removed when a token becomes invalid, and is removed during account deletion.",

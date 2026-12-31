@@ -21,7 +21,8 @@ export const privacy: DocumentPage = {
   status: (
     <>
       Terakhir diperbarui {privacyUpdated.id}. Simetry belum diluncurkan;
-      pemberitahuan ini berlaku saat app dibuka. Halaman ini terjemahan dari{" "}
+      pemberitahuan ini berlaku saat app dibuka. Untuk Simetry Talk,
+      pemberitahuan ini sudah berlaku. Halaman ini terjemahan dari{" "}
       <A href="/en/privacy">versi bahasa Inggris</A>.
     </>
   ),
@@ -88,8 +89,8 @@ export const privacy: DocumentPage = {
         </P>
         <P>
           Pemberitahuan ini mencakup aplikasi ponsel Simetry, aplikasi web
-          Simetry, dan situs ini. Untuk pertanyaan privasi, kirim email ke{" "}
-          <Mail address={operator.privacyEmail} />.
+          Simetry, Simetry Talk, dan situs ini. Untuk pertanyaan privasi, kirim
+          email ke <Mail address={operator.privacyEmail} />.
         </P>
       </Section>
 
@@ -151,6 +152,10 @@ export const privacy: DocumentPage = {
             [
               "Teknis",
               "Sesi masuk, kapan kamu mendaftar, memverifikasi kampus, dan menyelesaikan profil, serta alamat jaringan (IP) selama kami memakainya untuk membatasi permintaan berulang. Server web di depan sistem kami juga mungkin menyimpan log akses biasa, berisi alamat jaringanmu dan alamat setiap permintaan. Log aplikasi kami tidak mencatat isi pesan, alamat email, atau apa yang kamu kirim dalam sebuah permintaan.",
+            ],
+            [
+              "Simetry Talk",
+              "Kapan kamu masuk, kapan kamu mencari teman ngobrol, dengan siapa kamu ngobrol, kapan, berapa lama, dan lewat video atau chat. Juga malam mana yang kamu bilang akan ikut. Kami tidak merekam apa yang kamu katakan, tulis, atau tunjukkan.",
             ],
           ]}
         />
@@ -228,7 +233,7 @@ export const privacy: DocumentPage = {
             ],
             [
               "Memahami perkembangan Simetry",
-              "Kampus, pembelian, serta tanggal dan waktu pendaftaran, profil, like, match, rencana, dan pesan, tetapi tidak pernah isinya",
+              "Kampus, pembelian, serta tanggal dan waktu pendaftaran, profil, like, match, rencana, pesan, dan obrolan di Simetry Talk, tetapi tidak pernah isinya",
               "Kepentingan sah kami untuk menjalankan dan memperbaiki Simetry",
             ],
 
@@ -311,6 +316,11 @@ export const privacy: DocumentPage = {
           atau kampusnya.
         </P>
 
+        <H3>Simetry Talk</H3>
+        <P>
+          Orang yang ngobrol denganmu melihat kampusmu, dan videomu kalau kamu
+          memilih video. Mereka tidak melihat nama, alamat email, atau profilmu.
+        </P>
         <H3>Kendalimu</H3>
         <List
           items={[
@@ -337,11 +347,19 @@ export const privacy: DocumentPage = {
           atau nomor akun. Mereka melihat nama depan, foto, kampus, bio, dan
           jawaban prompt anggota itu, laporan tentangnya beserta pelapornya,
           tanggal dan status akun, serta keanggotaannya. Alat staf kami tidak
-          menampilkan alamat emailmu, like, match, agama, pandangan politik,
-          atau siapa yang ingin kamu temui. Kami mencatat setiap kali staf
-          mencari, membuka data anggota, atau mengubah sesuatu, dan alasannya
-          saat mereka menyembunyikan profil, menangguhkan akun, atau memberi
-          keanggotaan.
+          menampilkan like, match, agama, pandangan politik, atau siapa yang
+          ingin kamu temui. Kami mencatat setiap kali staf mencari, membuka data
+          anggota, atau mengubah sesuatu, dan alasannya saat mereka
+          menyembunyikan profil, menangguhkan akun, atau memberi keanggotaan.
+        </P>
+        <P>
+          Untuk Simetry Talk, staf berwenang bisa melihat alamat email kampus
+          semua orang yang pernah masuk, siapa yang bilang akan ikut malam itu,
+          siapa yang sedang mencari teman ngobrol, serta siapa yang ngobrol
+          dengan siapa, kapan, dan berapa lama. Ini dipakai untuk menjalankan
+          Simetry Talk, menjaganya tetap aman, dan melihat bagaimana Simetry
+          Talk dipakai. Mereka tidak bisa melihat atau mendengar obrolannya.
+          Kami mencatat saat staf membaca alamat ini.
         </P>
 
         <P>
@@ -439,6 +457,14 @@ export const privacy: DocumentPage = {
             ],
             ["Hitungan permintaan kode", "Satu hari."],
             ["Sesi masuk", "Tujuh hari, atau sampai kamu keluar."],
+            [
+              "Siapa ngobrol dengan siapa di Simetry Talk",
+              "30 hari sejak obrolan dimulai.",
+            ],
+            [
+              "Malam yang kamu bilang akan ikut",
+              "Satu hari setelah malam itu.",
+            ],
             [
               "Pendaftaran notifikasi",
               "Kami memeriksa sesi sebelum mengirim notifikasi. Mematikan notifikasi atau keluar dari akun tidak otomatis menghapus pendaftaran. Pendaftaran bisa diganti atau dihapus jika token tidak valid, dan dihapus saat akun dihapus.",
