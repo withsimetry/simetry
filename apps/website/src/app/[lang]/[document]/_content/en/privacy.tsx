@@ -135,6 +135,10 @@ export const privacy: DocumentPage = {
               "Likes, passes, matches, which of your photos was first when someone decided, your filters and visibility settings.",
             ],
             [
+              "Messages from Simetry",
+              "What we wrote to you in the app, how far you read, your replies and whether you stopped these messages.",
+            ],
+            [
               "Safety",
               "People you block, reports you make and reports about you, and what our staff did with your account or profile.",
             ],
@@ -228,6 +232,11 @@ export const privacy: DocumentPage = {
               "Our legitimate interest in running and improving Simetry",
             ],
 
+            [
+              "Tell you about Simetry",
+              "Your university, language, and what changed on your account or report",
+              "Providing the service you asked for; our legitimate interest in keeping you informed. You can stop these messages",
+            ],
             [
               "Open new universities",
               "University requests, from the app or this website",
@@ -350,6 +359,15 @@ export const privacy: DocumentPage = {
         </P>
 
         <P>
+          Simetry can write to you in the app, as a chat called Simetry. Some
+          messages are automatic, for example when our staff change your
+          university or have looked at your report. Others are written by staff
+          to everyone, a country or a university, never to one chosen person.
+          Staff see who got an automatic message, whether it was read, and how
+          many people read the others. Nobody reads the replies. Unmatch or
+          block Simetry in the app to stop these messages.
+        </P>
+        <P>
           Our moderation tools do not show private messages. Messages are not
           end-to-end encrypted, so people who run our systems could technically
           reach them; we allow that only when it is needed to keep the service
@@ -376,7 +394,7 @@ export const privacy: DocumentPage = {
             ],
             [
               "Email delivery",
-              "An email service sends sign-in and verification codes, password reset instructions and updates on universities you asked about.",
+              "An email service sends sign-in and verification codes, password reset instructions, a notice that our staff changed your university and updates on universities you asked about.",
             ],
             [
               "Apple",
@@ -462,6 +480,10 @@ export const privacy: DocumentPage = {
             [
               "Chats",
               "Until you or the other person deletes their account. Unmatching or blocking removes a chat from both screens but not from our servers. You cannot delete single messages yet.",
+            ],
+            [
+              "Messages from Simetry",
+              "Until you delete your account. We keep what we wrote to a group, without who received it.",
             ],
             ["Reports about an active account", "While the account exists."],
             [

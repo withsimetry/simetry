@@ -143,6 +143,10 @@ export const privacy: DocumentPage = {
               "Like, langkauan, match, gambar mana yang dipaparkan dahulu semasa seseorang membuat keputusan, penapis dan tetapan keterlihatan anda.",
             ],
             [
+              "Mesej daripada Simetry",
+              "Apa yang kami tulis kepada anda dalam app, setakat mana anda membacanya, balasan anda dan sama ada anda menghentikan mesej ini.",
+            ],
+            [
               "Keselamatan",
               "Orang yang anda sekat, laporan yang anda buat, laporan tentang anda dan tindakan kakitangan kami terhadap akaun atau profil anda.",
             ],
@@ -240,6 +244,11 @@ export const privacy: DocumentPage = {
               "Kepentingan sah kami untuk mengendalikan dan menambah baik Simetry",
             ],
 
+            [
+              "Memberitahu anda tentang Simetry",
+              "Universiti dan bahasa anda, serta apa yang berubah pada akaun atau laporan anda",
+              "Menyediakan perkhidmatan yang anda minta; kepentingan sah kami untuk memaklumkan anda. Anda boleh menghentikan mesej ini",
+            ],
             [
               "Membuka universiti baharu",
               "Permintaan universiti, daripada app atau laman web ini",
@@ -372,6 +381,17 @@ export const privacy: DocumentPage = {
         </P>
 
         <P>
+          Simetry boleh menulis kepada anda dalam app, sebagai sembang bernama
+          Simetry. Sesetengah mesej adalah automatik, contohnya apabila
+          kakitangan kami menukar universiti anda atau telah menyemak laporan
+          anda. Yang lain ditulis oleh kakitangan kepada semua orang, sebuah
+          negara atau sebuah universiti, tidak sekali-kali kepada seorang yang
+          dipilih. Kakitangan melihat siapa yang menerima mesej automatik dan
+          sama ada ia telah dibaca, serta berapa orang membaca mesej yang lain.
+          Balasannya tidak dibaca oleh sesiapa. Unmatch atau sekat Simetry dalam
+          app untuk menghentikan mesej ini.
+        </P>
+        <P>
           Alat moderasi kami tidak memaparkan mesej peribadi. Mesej tidak
           disulitkan hujung ke hujung, jadi orang yang menjalankan sistem kami
           secara teknikal boleh mencapainya; kami hanya membenarkannya apabila
@@ -399,7 +419,7 @@ export const privacy: DocumentPage = {
             ],
             [
               "Penghantaran e-mel",
-              "Perkhidmatan e-mel menghantar kod log masuk dan pengesahan, arahan penetapan semula kata laluan serta berita tentang universiti yang anda tanyakan.",
+              "Perkhidmatan e-mel menghantar kod log masuk dan pengesahan, arahan penetapan semula kata laluan, pemberitahuan bahawa kakitangan kami menukar universiti anda serta berita tentang universiti yang anda tanyakan.",
             ],
             [
               "Apple",
@@ -497,6 +517,10 @@ export const privacy: DocumentPage = {
             [
               "Sembang",
               "Sehingga anda atau orang itu memadam akaun. Unmatch atau menyekat membuang sembang daripada kedua-dua skrin tetapi tidak daripada pelayan kami. Anda belum boleh memadam mesej satu demi satu.",
+            ],
+            [
+              "Mesej daripada Simetry",
+              "Sehingga anda memadam akaun anda. Apa yang kami tulis kepada sesuatu kumpulan kekal disimpan, tanpa siapa penerimanya.",
             ],
             ["Laporan tentang akaun aktif", "Selagi akaun itu wujud."],
             [

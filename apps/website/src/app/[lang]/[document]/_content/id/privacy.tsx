@@ -142,6 +142,10 @@ export const privacy: DocumentPage = {
               "Like, lewati, match, foto mana yang tampil pertama saat seseorang memutuskan, filter, dan pengaturan visibilitasmu.",
             ],
             [
+              "Pesan dari Simetry",
+              "Apa yang kami tulis kepadamu di app, sampai mana kamu membacanya, balasanmu, dan apakah kamu menghentikan pesan ini.",
+            ],
+            [
               "Keamanan",
               "Orang yang kamu blokir, laporan yang kamu buat, laporan tentangmu, dan tindakan staf kami terhadap akun atau profilmu.",
             ],
@@ -237,6 +241,11 @@ export const privacy: DocumentPage = {
               "Kepentingan sah kami untuk menjalankan dan memperbaiki Simetry",
             ],
 
+            [
+              "Memberi tahu kamu soal Simetry",
+              "Kampusmu, bahasamu, serta apa yang berubah pada akun atau laporanmu",
+              "Menyediakan layanan yang kamu minta; kepentingan sah kami untuk memberi tahu kamu. Kamu bisa menghentikan pesan ini",
+            ],
             [
               "Membuka kampus baru",
               "Pengajuan kampus, dari app atau situs ini",
@@ -363,6 +372,16 @@ export const privacy: DocumentPage = {
         </P>
 
         <P>
+          Simetry bisa menulis kepadamu di app, sebagai chat bernama Simetry.
+          Sebagian pesan otomatis, misalnya saat staf kami mengganti kampusmu
+          atau sudah meninjau laporanmu. Sebagian lain ditulis staf untuk semua
+          orang, satu negara, atau satu kampus, tidak pernah untuk satu orang
+          pilihan. Staf melihat siapa yang menerima pesan otomatis dan apakah
+          sudah dibaca, serta berapa orang yang membaca pesan lainnya.
+          Balasannya tidak dibaca siapa pun. Unmatch atau blokir Simetry di app
+          untuk menghentikan pesan ini.
+        </P>
+        <P>
           Alat moderasi kami tidak menampilkan pesan pribadi. Pesan tidak
           terenkripsi ujung ke ujung, jadi orang yang menjalankan sistem kami
           secara teknis bisa menjangkaunya; itu hanya kami izinkan bila
@@ -389,7 +408,7 @@ export const privacy: DocumentPage = {
             ],
             [
               "Pengiriman email",
-              "Layanan email mengirim kode masuk dan verifikasi, petunjuk pengaturan ulang kata sandi, serta kabar soal kampus yang kamu tanyakan.",
+              "Layanan email mengirim kode masuk dan verifikasi, petunjuk pengaturan ulang kata sandi, pemberitahuan bahwa staf kami mengganti kampusmu, serta kabar soal kampus yang kamu tanyakan.",
             ],
             [
               "Apple",
@@ -481,6 +500,10 @@ export const privacy: DocumentPage = {
             [
               "Chat",
               "Sampai kamu atau lawan bicaramu menghapus akun. Unmatch atau blokir menghilangkan chat dari kedua layar, tetapi tidak dari server kami. Kamu belum bisa menghapus pesan satu per satu.",
+            ],
+            [
+              "Pesan dari Simetry",
+              "Sampai kamu menghapus akunmu. Yang kami tulis ke sebuah kelompok tetap kami simpan, tanpa siapa penerimanya.",
             ],
             ["Laporan tentang akun aktif", "Selama akunnya ada."],
             [
