@@ -172,8 +172,8 @@ export const privacy: DocumentPage = {
         <H3>Pemberitahuan</H3>
         <P>
           App Android belum menghantar pemberitahuan. Pada iOS, dengan kebenaran
-          anda, kami boleh menghantar pemberitahuan tentang match, mesej dan
-          rancangan Friends, serta promosi dan berita jika anda bersetuju,
+          anda, kami boleh menghantar pemberitahuan tentang match, suka, mesej
+          dan rancangan Friends, serta promosi dan berita jika anda bersetuju,
           melalui Apple Push Notification service (APNs). Kami memautkan token
           APNs, ID peranti rawak, nilai cincangan token sesi, platform, bahasa
           dan tetapan pemberitahuan kepada akaun anda.
@@ -184,10 +184,14 @@ export const privacy: DocumentPage = {
           menunjukkan nama penghantar, tajuk rancangan bagi sembang kumpulan dan
           permulaan mesej, atau bahawa ia gambar atau video. Dalam versi app
           terbaharu anda boleh mematikannya di Tetapan → Pemberitahuan, lalu
-          pemberitahuan hanya menyebut ada mesej baharu. Promosi dan berita
-          hanya dihantar jika anda bersetuju dalam app, paling banyak sekali
-          sehari, dan boleh dimatikan di tempat yang sama. Anda boleh mematikan
-          semua pemberitahuan dalam Tetapan iOS melalui Pemberitahuan → Simetry.
+          pemberitahuan hanya menyebut ada mesej baharu. Pemberitahuan match
+          mungkin menyebut nama orang yang match dengan anda, kecuali anda
+          mematikan pratonton mesej. Pemberitahuan bahawa seseorang menyukai
+          anda tidak menyebut sesiapa, dan boleh dimatikan di tempat yang sama.
+          Promosi dan berita hanya dihantar jika anda bersetuju dalam app,
+          paling banyak sekali sehari, dan boleh dimatikan di tempat yang sama.
+          Anda boleh mematikan semua pemberitahuan dalam Tetapan iOS melalui
+          Pemberitahuan → Simetry.
         </P>
         <P>
           Kami membuang butiran lokasi dan peranti daripada gambar yang anda
