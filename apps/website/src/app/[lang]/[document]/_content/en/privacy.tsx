@@ -163,16 +163,24 @@ export const privacy: DocumentPage = {
         <H3>Notifications</H3>
         <P>
           The Android app does not send notifications yet. On iOS, with your
-          permission, we can send alerts about matches, messages and Friends
-          plans through Apple Push Notification service (APNs). We link the APNs
+          permission, we can send alerts about matches, likes, messages and
+          Friends plans, and about promos and news if you agree to those,
+          through Apple Push Notification service (APNs). We link the APNs
           token, a random device ID, a hash of your session token, platform,
           language and alert settings to your account.
         </P>
         <P>
-          Apple receives the device token, a generic alert, the event type and
-          relevant match, plan or message IDs. The alert does not include your
-          name or message text. You can turn off alerts in iOS Settings under
-          Notifications → Simetry.
+          Apple receives the device token, the alert, the event type and
+          relevant match, plan or message IDs. A message alert shows the
+          sender’s name, the plan’s title for a group chat and the start of the
+          message, or that it is a photo or video. In the newest app version you
+          can turn this off under Settings → Notifications, and the alert then
+          only says there is a new message. A match alert may name the person
+          you matched with, unless you turned message previews off. An alert
+          that someone liked you names nobody, and you can turn it off in the
+          same place. Promos and news are sent only if you say yes in the app,
+          at most once a day, and you can turn them off in the same place. You
+          can turn off all alerts in iOS Settings under Notifications → Simetry.
         </P>
         <P>
           We remove location and device details from photos you upload. For
