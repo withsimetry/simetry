@@ -170,16 +170,21 @@ export const privacy: DocumentPage = {
         <H3>Notifikasi</H3>
         <P>
           App Android belum mengirim notifikasi. Di iOS, dengan izinmu, kami
-          bisa mengirim notifikasi tentang match, pesan, dan rencana Friends
-          lewat Apple Push Notification service (APNs). Kami mengaitkan token
-          APNs, ID perangkat acak, hash token sesi, platform, bahasa, dan
-          pengaturan notifikasi dengan akunmu.
+          bisa mengirim notifikasi tentang match, pesan, dan rencana Friends,
+          juga promo dan kabar kalau kamu setuju, lewat Apple Push Notification
+          service (APNs). Kami mengaitkan token APNs, ID perangkat acak, hash
+          token sesi, platform, bahasa, dan pengaturan notifikasi dengan akunmu.
         </P>
         <P>
-          Apple menerima token perangkat, notifikasi umum, jenis peristiwa, dan
-          ID match, rencana, atau pesan yang terkait. Notifikasi tidak memuat
-          namamu atau isi pesan. Kamu bisa mematikannya di Pengaturan iOS
-          melalui Pemberitahuan → Simetry.
+          Apple menerima token perangkat, isi notifikasi, jenis peristiwa, dan
+          ID match, rencana, atau pesan yang terkait. Notifikasi pesan
+          menampilkan nama pengirim, judul rencana untuk grup chat, dan awal
+          pesannya, atau keterangan bahwa itu foto atau video. Di versi app
+          terbaru kamu bisa mematikannya di Pengaturan → Notifikasi, lalu
+          notifikasinya hanya bilang ada pesan baru. Promo dan kabar hanya
+          dikirim kalau kamu setuju di app, paling banyak sehari sekali, dan
+          bisa dimatikan di tempat yang sama. Kamu bisa mematikan semua
+          notifikasi di Pengaturan iOS melalui Pemberitahuan → Simetry.
         </P>
         <P>
           Kami menghapus detail lokasi dan perangkat dari foto yang kamu unggah.
